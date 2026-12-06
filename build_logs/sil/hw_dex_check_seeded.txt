@@ -1,0 +1,7 @@
+hw APK dex scan after seeding change (52ca5a1eb89b)
+SimulatedPathAdapter: 0
+SilProfiles: 0
+SilMqttWrapper: 0
+SIL_CMD: 0
+sil.seed.effective: 0
+BleGattAdapter: 78

@@ -129,7 +129,8 @@ def run(profile, selection, tag, out, rep, failed_out="analysis_in/failed", meas
     sid, status, err, files = None, "DRIVER_ERROR", "", []
     try:
         sid = call("startSession", {"metadata": meta})
-        cfg = dict(RUN_CFG, name=f"{profile}-{selection.lower()}-r{rep}", conditionLabels=labels,
+        # randomSeed = replicate number: mixed into the SIL profile seed in the app (varied, reproducible draws)
+        cfg = dict(RUN_CFG, name=f"{profile}-{selection.lower()}-r{rep}", conditionLabels=labels, randomSeed=rep,
                    operatorNotes=meta["operator.notes"], selectionMode=selection,
                    multipathDeclared=selection != "FIXED",
                    measuredCount=measured or (RUN_CFG["measuredCount"] if selection == "FIXED" else MULTIPATH_MEASURED))
@@ -154,7 +155,7 @@ def run(profile, selection, tag, out, rep, failed_out="analysis_in/failed", meas
                 err += f" | export failed: {e!r}"
                 if status == "COMPLETED": status = "EXPORT_FAILED"
     res = {"profile": profile, "selection": selection, "rep": rep, "sessionId": sid, "status": status,
-           "measured": measured or (RUN_CFG["measuredCount"] if selection == "FIXED" else MULTIPATH_MEASURED),
+           "randomSeed": rep, "measured": measured or (RUN_CFG["measuredCount"] if selection == "FIXED" else MULTIPATH_MEASURED),
            "error": err, "wall_s": round(time.time() - t0, 1), "loadavg_before": [round(x, 2) for x in load],
            "files": files, "finished": time.strftime("%Y-%m-%dT%H:%M:%S")}
     print(json.dumps(res), flush=True)
@@ -221,7 +222,7 @@ def main():
     r.add_argument("--out", default="analysis_in")
     b = sp.add_parser("batch")
     b.add_argument("--reps", type=int, default=3); b.add_argument("--out", default="analysis_in")
-    b.add_argument("--log", default="build_logs/sil/batch_runs.jsonl")
+    b.add_argument("--log", default="build_logs/sil/batch_runs_seeded.jsonl")
     a = ap.parse_args()
     if a.cmd == "setup": setup()
     elif a.cmd == "status": status()

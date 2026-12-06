@@ -1,4 +1,3 @@
-SIMULATED: MQTT_V5 records (pilot + 36 sessions, incl. warm-up): 2386
-MQTT_V5 successes: 2272 | with a matching command in the device simulator log: 2272
-MQTT_V5 failures: 114 | of which reached the device simulator: 0
-device simulator cmd events: 2272 | events by fault: {'none': 2272}
+SIMULATED: seeded batch, 36 sessions; MQTT_V5 records incl. warm-up: 2386
+MQTT_V5 successes: 2270 | with a matching command in the device simulator log: 2270
+MQTT_V5 failures: 116 | of which reached the device simulator: 0

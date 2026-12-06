@@ -1,0 +1,9 @@
+MQTT saveConfig: {"config": {"host": "10.0.2.2", "port": 1883, "useTls": false, "clientId": "iotbench-sil", "keepAliveSeconds": 60, "cleanStart": true, "sessionExpirySeconds": 0, "commandTopic": "thesis/sil/cmd", "ackTopic": "thesis/sil/ack", "stateTopic": "", "qos": 1, "username": "", "hasStoredPassword": false, "allowInsecureLab": true, "useMqtt5RequestResponse": true, "codec": {"writeTemplate": "{\"id\":\"{op_id}\",\"op\":\"{op}\",\"v\":{value},\"pad\":\"{pad}\"}", "readTemplate": "{\"id\":\"{op_id}\",\"op\":\"{op}\",\"pad\":\"{pad}\"}", "ackOpIdField": "id", "ackStatusField": "st", "ackOkValue": "ok", "ackValueField": "v"}}, "missing": [], "initError": null}
+MQTT connect: {"phasesNs": {"mqtt.connect_ns": 1241661334, "mqtt.subscribe_ns": 16291458, "mqtt.total_setup_ns": 1258032126}, "diagnostics": {"mqtt.negotiatedVersion": "MQTT_5_0", "mqtt.connackReason": "SUCCESS", "mqtt.sessionPresent": "false", "mqtt.serverMaximumQos": "EXACTLY_ONCE", "mqtt.ackSubscribeReason": "GRANTED_QOS_1"}}
+BLE discover: [{"logicalId": "sil-device", "displayName": "SIL simulated device", "address": "sil://ble", "protocols": ["BLE"], "rssiDbm": null, "hardwareIdentity": null, "firmwareVersion": null}]
+BLE connect: {"phasesNs": {"sil_connect": 72902166}, "diagnostics": {"sil": "simulated connect"}}
+MATTER discover: [{"logicalId": "sil-device", "displayName": "SIL simulated device", "address": "sil://matter", "protocols": ["MATTER"], "rssiDbm": null, "hardwareIdentity": null, "firmwareVersion": null}]
+MATTER connect: {"phasesNs": {"sil_connect": 66819251}, "diagnostics": {"sil": "simulated connect"}}
+  BLE      state=CONNECTED mode=SIMULATED device=sil-device
+  MQTT_V5  state=CONNECTED mode=SIMULATED device=thesis/sil/cmd
+  MATTER   state=CONNECTED mode=SIMULATED device=sil-device

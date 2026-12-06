@@ -56,9 +56,11 @@ class SimulatedPathAdapter(
     private var profile: SilProfile = SilProfiles.get("sil_baseline")!!
     private var rnd = Random(profile.seed + protocol.ordinal)
 
+    private fun streamSeed(p: SilProfile) = p.seed + protocol.ordinal * 7919L
+
     fun reset(p: SilProfile) {
         profile = p
-        rnd = Random(p.seed + protocol.ordinal * 7919L)
+        rnd = Random(streamSeed(p))
     }
 
     override fun observeState(): StateFlow<ConnectionState> = state
@@ -66,7 +68,8 @@ class SimulatedPathAdapter(
         "sil.${protocol.name}.mode" to "SIMULATED",
         "sil.${protocol.name}.base_latency" to SilProfiles.baseLatency(protocol).toString(),
         "sil.profile" to profile.name,
-    )
+        "sil.${protocol.name}.rng_seed" to streamSeed(profile).toString(),
+    ) + profile.seedMetadata()
     override suspend fun initialize(config: AdapterConfig) {}
     override suspend fun discover(timeoutMs: Long) = listOf(
         DeviceDescriptor("sil-device", "SIL simulated device", setOf(protocol), address = "sil://${protocol.name.lowercase()}"),
@@ -134,12 +137,17 @@ class SilMqttWrapper(private val inner: ConnectivityAdapter, private val clock: 
     private var profile: SilProfile = SilProfiles.get("sil_baseline")!!
     private var rnd = Random(profile.seed + 1)
 
+    private fun streamSeed(p: SilProfile) = p.seed + ProtocolType.MQTT_V5.ordinal * 7919L
+
     fun reset(p: SilProfile) {
         profile = p
-        rnd = Random(p.seed + ProtocolType.MQTT_V5.ordinal * 7919L)
+        rnd = Random(streamSeed(p))
     }
 
-    override fun configMetadata() = inner.configMetadata() + mapOf("sil.MQTT_V5.mode" to "SIMULATED device", "sil.profile" to profile.name)
+    override fun configMetadata() = inner.configMetadata() + mapOf(
+        "sil.MQTT_V5.mode" to "SIMULATED device", "sil.profile" to profile.name,
+        "sil.MQTT_V5.rng_seed" to streamSeed(profile).toString(),
+    ) + profile.seedMetadata()
 
     override suspend fun execute(request: OperationRequest): OperationResult {
         val d = SilProfiles.decide(profile, ProtocolType.MQTT_V5, request.sequence, rnd)

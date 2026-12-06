@@ -7,8 +7,14 @@ local SQLite persistence, and versioned CSV/JSON export.
 
 It is a research instrument: every number comes from the Kotlin core using
 `SystemClock.elapsedRealtimeNanos()`, failures and timeouts are recorded, raw per-operation data is
-kept, and nothing is simulated in the app (test doubles exist only in unit tests and are labelled
-`SIMULATED`).
+kept. Two build variants, selected at build time:
+
+- **Hardware build (default, `silMode=false`)** contains no simulation code: real BLE/GATT, MQTT v5
+  and Matter adapters only (test doubles exist only in unit tests and are labelled `SIMULATED`).
+- **SIL build (`--android-project-arg=silMode=true`)** contains simulation: BLE and Matter are
+  simulated adapters and MQTT talks to a Python device simulator through a real broker. Every record
+  it produces is labelled `SIMULATED`. It is for harness validation (Thesis Part 1), not
+  connectivity evidence; see `docs/SIL.md` and `docs/SIL_RESULTS.md`.
 
 ## Current status (2026-11-23)
 
@@ -68,10 +74,14 @@ android/app/src/main/kotlin/com/thesis/iotconnbench/
   platform/               Android: ble/, mqtt/, matter/ (contract), persistence/, bridge/
 android/app/src/matter/   real Matter controller adapter (connectedhomeip CHIPController)
 android/app/src/noMatter/ fallback that only reports UNAVAILABLE (enableMatter=false)
+android/app/src/hw/       hardware path factory (default build; no simulation code)
+android/app/src/sil/      SIL path factory, SIMULATED adapters, debug adb hook (silMode=true only)
+tools/sil/                SIL profiles, MQTT device simulator, adb driver
 android/app/src/test/     core unit tests + SIMULATED FakeAdapter
 test/                     Flutter tests
 tools/verify.sh           run all checks → build_logs/
-tools/analysis/           recompute_metrics.py (independent recomputation of summaries)
+tools/analysis/           recompute_metrics.py (independent recomputation of summaries),
+                          sil_selector.py, sil_report_tables.py (SIL analysis)
 docs/                     architecture, contract, broker, Matter, experiments, schema, testing, acceptance
 ```
 

@@ -34,11 +34,17 @@ object PathFactory {
      * Selects the impairment profile from the run's condition labels: the first label starting
      * with "sil_" (see tools/sil/profiles.json). No sil_ label = sil_baseline. Unknown sil_ label =
      * the run is rejected, so a label can never claim an impairment that was not injected.
+     *
+     * Seeding: effective seed = profile seed (profiles.json seed + profile name hash) + the run's
+     * ExperimentConfig.randomSeed, so replicates with different randomSeed values get different but
+     * reproducible injected draws. The seeds are recorded in the run's adapter metadata
+     * (sil.seed.profile / sil.seed.run / sil.seed.effective, sil.<PATH>.rng_seed).
      */
-    fun applyConditions(labels: List<String>) {
+    fun applyConditions(labels: List<String>, randomSeed: Long) {
         val name = labels.firstOrNull { it.startsWith("sil_") } ?: "sil_baseline"
-        val profile = SilProfiles.get(name)
+        val base = SilProfiles.get(name)
             ?: throw IllegalArgumentException("Unknown SIL profile '$name'. Known: ${SilProfiles.names().joinToString()}")
+        val profile = base.copy(seed = base.seed + randomSeed, profileSeed = base.seed, runSeed = randomSeed)
         SilProfiles.active = profile
         sims.forEach { it.reset(profile) }
         wrappers.forEach { it.reset(profile) }

@@ -18,7 +18,7 @@
     "MQTT_V5"
   ],
   "window_rounds": 5,
-  "timeout_penalty_ms": 1112.767209,
+  "timeout_penalty_ms": 1031.503292,
   "trained_on_conditions": [
     "sil_baseline",
     "sil_delay",
@@ -32,6 +32,6 @@
   "execution_modes": [
     "SIMULATED"
   ],
-  "rules_text": "|--- f_med_MATTER <= 191.65\n|   |--- f_med_MQTT_V5 <= 6.64\n|   |   |--- f_last_ok_MQTT_V5 <= 0.50\n|   |   |   |--- class: BLE\n|   |   |--- f_last_ok_MQTT_V5 >  0.50\n|   |   |   |--- class: MQTT_V5\n|   |--- f_med_MQTT_V5 >  6.64\n|   |   |--- f_med_BLE <= 192.74\n|   |   |   |--- class: MQTT_V5\n|   |   |--- f_med_BLE >  192.74\n|   |   |   |--- class: MATTER\n|--- f_med_MATTER >  191.65\n|   |--- f_med_BLE <= 583.74\n|   |   |--- f_med_MQTT_V5 <= 183.57\n|   |   |   |--- class: BLE\n|   |   |--- f_med_MQTT_V5 >  183.57\n|   |   |   |--- class: BLE\n|   |--- f_med_BLE >  583.74\n|   |   |--- class: MQTT_V5\n",
+  "rules_text": "|--- f_med_MATTER <= 209.82\n|   |--- f_last_ok_MATTER <= 0.50\n|   |   |--- f_last_ok_MQTT_V5 <= 0.50\n|   |   |   |--- class: BLE\n|   |   |--- f_last_ok_MQTT_V5 >  0.50\n|   |   |   |--- class: MQTT_V5\n|   |--- f_last_ok_MATTER >  0.50\n|   |   |--- f_med_MATTER <= 140.99\n|   |   |   |--- class: MQTT_V5\n|   |   |--- f_med_MATTER >  140.99\n|   |   |   |--- class: MQTT_V5\n|--- f_med_MATTER >  209.82\n|   |--- f_last_ok_BLE <= 0.50\n|   |   |--- class: MQTT_V5\n|   |--- f_last_ok_BLE >  0.50\n|   |   |--- f_med_MATTER <= 219.60\n|   |   |   |--- class: BLE\n|   |   |--- f_med_MATTER >  219.60\n|   |   |   |--- class: BLE\n",
   "warning": "trained on SIL data: reflects injected profiles, not radio behaviour"
 }

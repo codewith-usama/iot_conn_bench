@@ -97,6 +97,14 @@ Restart the simulator with `--dup-ack-prob 0.2`, `--wrong-id-prob 0.1` or `--wro
 and confirm in the export: duplicates never create a second success, wrong ids time out, wrong
 states are recorded as `VALIDATION_FAILED`.
 
+## Seeding
+
+Each simulated path draws from its own RNG, seeded at run start with
+`profiles.json seed + hash(profile name) + run randomSeed` (+ a per-path offset). Replicates must use
+different `randomSeed` values (the driver uses 1, 2, 3) to get different, reproducible injected draws.
+The seeds are stored in the run's adapter metadata: `sil.seed.profile`, `sil.seed.run`,
+`sil.seed.effective`, `sil.<PATH>.rng_seed`.
+
 ## Editing profiles
 
 Edit `tools/sil/profiles.json`, run `python3 tools/sil/sync_profiles.py`, rebuild with `silMode=true`.

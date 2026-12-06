@@ -1,0 +1,8 @@
+IoT connectivity benchmark — session 96494aa1-223f-48b4-af61-c32297cdd7a4
+Schema 1.0.0; RTT = Android-observed application-level round trip (monotonic clock).
+Percentiles: nearest-rank: rank=ceil(p/100*n), value=sorted[rank-1]. Failures are excluded from latency statistics.
+Phone: Google sdk_gphone64_arm64, Android 16 (API 36)
+
+Run 479c0353-9435-481d-ac65-16d4ca3d1acf [COMPLETED] op=WRITE_STATE labels=[sil_scen_wifi_congestion, sel_naive_failover] order=ROUND_ROBIN n=200 warmup=10
+  BLE: attempts=200 ok=200 fail=0 timeouts=0 success=1.000 p50=25.87ms p95=64.22ms p99=71.27ms max=79.41ms
+    WARNING: contains SIMULATED records

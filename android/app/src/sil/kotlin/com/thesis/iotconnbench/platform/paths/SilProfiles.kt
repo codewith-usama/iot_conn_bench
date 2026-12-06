@@ -19,7 +19,20 @@ data class SilSegment(
     val outage: Boolean,
 )
 
-data class SilProfile(val name: String, val seed: Long, val segments: List<SilSegment>) {
+/** [seed] is the effective seed (= [profileSeed] + [runSeed]); see PathFactory.applyConditions. */
+data class SilProfile(
+    val name: String,
+    val seed: Long,
+    val segments: List<SilSegment>,
+    val profileSeed: Long = seed,
+    val runSeed: Long = 0,
+) {
+    fun seedMetadata() = mapOf(
+        "sil.seed.profile" to profileSeed.toString(),
+        "sil.seed.run" to runSeed.toString(),
+        "sil.seed.effective" to seed.toString(),
+    )
+
     fun active(p: ProtocolType, sequence: Int) = segments.filter { p in it.paths && sequence >= it.from && sequence < it.to }
 }
 

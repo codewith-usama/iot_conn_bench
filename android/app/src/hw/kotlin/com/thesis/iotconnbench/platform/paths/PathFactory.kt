@@ -24,5 +24,6 @@ object PathFactory {
         MatterFactory.create(context, clock, events)
 
     /** Hardware builds never inject impairments; condition labels are operator annotations only. */
-    fun applyConditions(labels: List<String>) {}
+    @Suppress("UNUSED_PARAMETER")
+    fun applyConditions(labels: List<String>, randomSeed: Long) {}
 }

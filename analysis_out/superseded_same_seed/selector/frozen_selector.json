@@ -1,0 +1,37 @@
+{
+  "model": "DecisionTreeClassifier",
+  "max_depth": 3,
+  "features": [
+    "f_med_BLE",
+    "f_fail_BLE",
+    "f_last_ok_BLE",
+    "f_med_MQTT_V5",
+    "f_fail_MQTT_V5",
+    "f_last_ok_MQTT_V5",
+    "f_med_MATTER",
+    "f_fail_MATTER",
+    "f_last_ok_MATTER"
+  ],
+  "classes": [
+    "BLE",
+    "MATTER",
+    "MQTT_V5"
+  ],
+  "window_rounds": 5,
+  "timeout_penalty_ms": 1112.767209,
+  "trained_on_conditions": [
+    "sil_baseline",
+    "sil_delay",
+    "sil_loss",
+    "sil_outage_ble",
+    "sil_outage_wifi",
+    "sil_scen_alternating",
+    "sil_scen_ble_degrade",
+    "sil_scen_wifi_congestion"
+  ],
+  "execution_modes": [
+    "SIMULATED"
+  ],
+  "rules_text": "|--- f_med_MATTER <= 191.65\n|   |--- f_med_MQTT_V5 <= 6.64\n|   |   |--- f_last_ok_MQTT_V5 <= 0.50\n|   |   |   |--- class: BLE\n|   |   |--- f_last_ok_MQTT_V5 >  0.50\n|   |   |   |--- class: MQTT_V5\n|   |--- f_med_MQTT_V5 >  6.64\n|   |   |--- f_med_BLE <= 192.74\n|   |   |   |--- class: MQTT_V5\n|   |   |--- f_med_BLE >  192.74\n|   |   |   |--- class: MATTER\n|--- f_med_MATTER >  191.65\n|   |--- f_med_BLE <= 583.74\n|   |   |--- f_med_MQTT_V5 <= 183.57\n|   |   |   |--- class: BLE\n|   |   |--- f_med_MQTT_V5 >  183.57\n|   |   |   |--- class: BLE\n|   |--- f_med_BLE >  583.74\n|   |   |--- class: MQTT_V5\n",
+  "warning": "trained on SIL data: reflects injected profiles, not radio behaviour"
+}

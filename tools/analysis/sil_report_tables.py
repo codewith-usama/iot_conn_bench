@@ -61,6 +61,31 @@ L.append("| Profile | Selection | Runs | Measured ops per run | Paths per run |\
 for (c, s), g in inv.groupby(["cond", "selection_mode"]):
     L.append(f"| `{c}` | {s} | {len(g)} | {', '.join(map(str, sorted(set(g.measured))))} | {', '.join(map(str, sorted(set(g.paths))))} |")
 
+# ---- 1b. replicate seeding check ---------------------------------------------------------
+import re
+seed_of = {}
+for c in a.csv:
+    j = pathlib.Path(c.replace(".records.csv", ".session.json"))
+    if j.exists():
+        txt = j.read_text()
+        eff = re.findall(r'"sil\.seed\.effective"\s*:\s*"(-?\d+)"', txt)
+        run_seed = re.findall(r'"sil\.seed\.run"\s*:\s*"(-?\d+)"', txt)
+        for rid in pd.read_csv(c, usecols=["run_id"]).run_id.unique():
+            seed_of[rid] = (run_seed[0] if run_seed else "not recorded", eff[0] if eff else "not recorded")
+L.append("\n### Replicate seeding check (SIMULATED)\n")
+L.append("Run seed / effective seed from each run's adapter metadata. 'Distinct failure patterns' = number of different "
+         "sets of failed (path, sequence) among the runs; 'distinct BLE model draws' compares the per-operation model latency "
+         "`sil.base_ms` recorded in diagnostics_json (the seeded draw, independent of emulator timing).\n")
+L.append("| Profile | Selection | Run seeds (rep 1, 2, 3) | Effective seeds | Distinct failure patterns | Distinct BLE model draws |\n|---|---|---|---|---|---|")
+for (c, sel), g in m.groupby(["cond", "selection_mode"]):
+    runs = g.sort_values("rep").drop_duplicates("run_id")[["rep", "run_id"]]
+    fails = {r: frozenset(map(tuple, g[(g.run_id == r) & ~g.success][["protocol", "sequence"]].values)) for r in runs.run_id}
+    ble = {r: tuple(g[(g.run_id == r) & (g.protocol == "BLE")].sort_values("sequence").diagnostics_json
+                    .str.extract(r'"sil\.base_ms"\s*:\s*"([0-9.]+)"')[0]) for r in runs.run_id}
+    L.append(f"| `{c}` | {sel} | {', '.join(seed_of.get(r, ('?', '?'))[0] for r in runs.run_id)} | "
+             f"{', '.join(seed_of.get(r, ('?', '?'))[1] for r in runs.run_id)} | {len(set(fails.values()))} of {len(runs)} | "
+             f"{len(set(ble.values()))} of {len(runs)} |")
+
 # ---- 2. FIXED summary per profile x path (mean and min–max over the 3 runs) -------------
 fx = m[m.selection_mode == "FIXED"]
 per_run = []

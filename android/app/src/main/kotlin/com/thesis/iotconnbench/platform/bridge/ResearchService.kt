@@ -244,7 +244,8 @@ class ResearchService(private val context: Context, private val emit: (Map<Strin
         val problems = cfg.validate()
         require(problems.isEmpty()) { problems.joinToString("; ") }
         // SIL builds: the condition label selects the injected impairment profile (no-op in hardware builds).
-        PathFactory.applyConditions(cfg.conditionLabels)
+        // SIL: the run's randomSeed is mixed into the profile seed (varied, reproducible replicates).
+        PathFactory.applyConditions(cfg.conditionLabels, cfg.randomSeed)
         running = true
         runJob = scope.launch {
             emit(mapOf("type" to "runStarted"))
