@@ -1,0 +1,6 @@
+hw APK dex scan (6dc454faebda)
+SimulatedPathAdapter: 0
+SilProfiles: 0
+SilMqttWrapper: 0
+SIL_CMD: 0
+BleGattAdapter: 78

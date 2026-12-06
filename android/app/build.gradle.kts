@@ -7,6 +7,10 @@ plugins {
 // ---- Thesis build switches --------------------------------------------------------------
 // enableMatter=true links the real connectedhomeip Android controller (see docs/MATTER.md).
 val enableMatter: Boolean = (findProperty("enableMatter") as String?)?.toBoolean() ?: true
+// silMode=true builds the software-in-the-loop (SIL) variant: BLE and Matter become SIMULATED
+// adapters and the MQTT path is labelled SIMULATED (real client + broker, simulated device).
+// Hardware builds (default) contain no simulation code at all. See docs/SIL.md.
+val silMode: Boolean = (findProperty("silMode") as String?)?.toBoolean() ?: false
 
 // Pinned, verified dependency versions (see docs/DEPENDENCIES.md for rationale).
 val coroutinesVersion = "1.10.2"
@@ -46,6 +50,7 @@ android {
         )
         buildConfigField("String", "MQTT_CLIENT", "\"com.hivemq:hivemq-mqtt-client:$hivemqVersion\"")
         buildConfigField("boolean", "MATTER_ENABLED", enableMatter.toString())
+        buildConfigField("boolean", "SIL_MODE", silMode.toString())
     }
 
     buildFeatures {
@@ -55,6 +60,7 @@ android {
     sourceSets {
         getByName("main") {
             java.srcDir(if (enableMatter) "src/matter/kotlin" else "src/noMatter/kotlin")
+            java.srcDir(if (silMode) "src/sil/kotlin" else "src/hw/kotlin")
         }
     }
 

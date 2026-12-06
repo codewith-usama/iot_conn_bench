@@ -1,0 +1,135 @@
+INFO         | Android emulator version 36.6.11.0 (build_id 15507667) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+INFO         | Found systemPath /Users/maarijabdulqadir/Library/Android/sdk/system-images/android-36/google_apis_playstore/arm64-v8a/
+INFO         | Guest usage of host flag 'VulkanVirtualQueue' will be ignored.
+INFO         | Increasing RAM size to 2560MB
+INFO         | Guest GLES Driver: Auto (ext controls)
+WARNING      | Software GL rendering will be used due to system memory pressure, performance will be affected! (Available Memory: 1681 MB, Required: 5120 MB)
+INFO         | emuglConfig_init: vulkan_mode_selected:lavapipe gles_mode_selected:swangle
+INFO         | Checking system compatibility:
+INFO         |   Checking: hasSufficientDiskSpace
+INFO         |      Ok: Disk space requirements to run avd: `Medium_Phone_API_36` are met
+INFO         |   Checking: hasSufficientHwGpu
+INFO         |      Ok: Hardware GPU compatibility checks are not required
+INFO         |   Checking: hasSufficientSystem
+INFO         |      Ok: System requirements to run avd: `Medium_Phone_API_36` are met
+INFO         | Warning: QMetaObject::connectSlotsByName: No matching signal for on_default_environment_selected() (:0, )
+INFO         | Warning: QMetaObject::connectSlotsByName: No matching signal for on_none_selected() (:0, )
+INFO         | Warning: QMetaObject::connectSlotsByName: No matching signal for on_custom_image_selected() (:0, )
+INFO         | Warning: QMetaObject::connectSlotsByName: No matching signal for on_custom_video_selected() (:0, )
+INFO         | Warning: QMetaObject::connectSlotsByName: No matching signal for on_custom_360_image_selected() (:0, )
+INFO         | Storing crashdata in: /tmp/android-maarijabdulqadir/emu-crash-36.6.11.db, detection is enabled for process: 7247
+INFO         | Initializing gfxstream backend
+INFO         | startOpenglesRendererImpl: gpu info
+INFO         | 
+INFO         | initIcdPaths: ICD set to 'lavapipe', using Lavapipe ICD
+INFO         | Setting ICD filenames for the loader = /Users/maarijabdulqadir/Library/Android/sdk/emulator/lib64/vulkan/lvp_icd.json
+INFO         | SharedLibrary::open for [/Users/maarijabdulqadir/Library/Android/sdk/emulator/qemu/darwin-aarch64/lib64/vulkan/libvulkan.dylib]
+INFO         | Added library: /Users/maarijabdulqadir/Library/Android/sdk/emulator/qemu/darwin-aarch64/lib64/vulkan/libvulkan.dylib
+INFO         | Enabling Vulkan portability.
+INFO         | Selecting Vulkan device: llvmpipe (LLVM 21.1.4, 128 bits), Version: 1.4.330
+INFO         | Using Vulkan externalMemoryMode: OpaqueFd for VkEmulation
+INFO         | Initializing VkEmulation features:
+INFO         |     glInteropSupported: false
+INFO         |     useDeferredCommands: true
+INFO         |     createResourceWithRequirements: true
+INFO         |     useVulkanComposition: false
+INFO         |     useVulkanNativeSwapchain: false
+INFO         |     enable guestRenderDoc: false
+INFO         |     ASTC LDR emulation mode: Gpu
+INFO         |     enable ETC2 emulation: true
+INFO         |     enable Ycbcr emulation: false
+INFO         |     guestVulkanOnly: false
+INFO         |     useDedicatedAllocations: false
+INFO         |     guestVulkanMaxApiVersion: 1.3.0
+INFO         |     enableProtectedMemoryEmulation: false
+INFO         | Graphics Adapter Vendor Google (Google Inc. (Google))
+INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver-5.0.0))
+INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.1.0 (ANGLE 2.1.1 git hash: fbf66f49c7cc))
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_OVR_multiview2 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 GL_EXT_draw_buffers_indexed GL_EXT_clip_cull_distance 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAAOU81f0T341zCb3gxIRqUAr+Xe3vT0ScG8vR5YepRJix6syqtXK24JGLUMyYgBo048rcZsLH8OfQ0wfmEVtxbHOEo0MtKQAyts1IfRUeZY4JHcdL0sFHqsvt5V8Ac1oyhmEe0IPM/aPHkx69hLb6prGriCYho37ZaVMeGjngfX1rKkmK8JDviCBZVRep+ZpLwgg13ceH+KwNgX9mhJnMXtkxOIV2KmsqxGbfTyWf6Hw+jZOrZc/BzIsjiGCjw6Xf/VdDC6n1X59LdptxDnOGYDjt+4gPOYBFRt0nGkA8C3OlhkNwEBF6zvCytmR28R9wjRKVe6n5qIIbbK5IGVjVbPSELKefPsHM7DxunLe7fofulfPZY4dFacD47Sfwzm0Q1W6mp92cLkWg62lJ5SV014Jvj6cZixKhFBcarVhc6L9F+5NiItewfXk0Gl4XEw+dbf9EMbigMk9clFylUQCGl3oV+1oEyECw9NNM0fyFIAhGfJle5nPfmVI6PlwkkxPn2WMGX8iNpRH8nxEpUV/fkbdWafJiAitChaWz56Vpum9ea5b5Fl7GSxc/ABMNRzTavvSAcU4zXSRwwKJrpycstVxhR22bGJ63Bb/zoauUikJZACXp9eV3LI09hWmOVtTqMgDjgc0khOJmywlMZdWrpOLHH5nBDVb3vIq/Gkjr0/bl8u5JNgEAAQA= maarijabdulqadir@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=a003600.virtio_mmio
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196609
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAOU81f0T341zCb3gxIRqUAr+Xe3vT0ScG8vR5YepRJix6syqtXK24JGLUMyYgBo048rcZsLH8OfQ0wfmEVtxbHOEo0MtKQAyts1IfRUeZY4JHcdL0sFHqsvt5V8Ac1oyhmEe0IPM/aPHkx69hLb6prGriCYho37ZaVMeGjngfX1rKkmK8JDviCBZVRep+ZpLwgg13ceH+KwNgX9mhJnMXtkxOIV2KmsqxGbfTyWf6Hw+jZOrZc/BzIsjiGCjw6Xf/VdDC6n1X59LdptxDnOGYDjt+4gPOYBFRt0nGkA8C3OlhkNwEBF6zvCytmR28R9wjRKVe6n5qIIbbK5IGVjVbPSELKefPsHM7DxunLe7fofulfPZY4dFacD47Sfwzm0Q1W6mp92cLkWg62lJ5SV014Jvj6cZixKhFBcarVhc6L9F+5NiItewfXk0Gl4XEw+dbf9EMbigMk9clFylUQCGl3oV+1oEyECw9NNM0fyFIAhGfJle5nPfmVI6PlwkkxPn2WMGX8iNpRH8nxEpUV/fkbdWafJiAitChaWz56Vpum9ea5b5Fl7GSxc/ABMNRzTavvSAcU4zXSRwwKJrpycstVxhR22bGJ63Bb/zoauUikJZACXp9eV3LI09hWmOVtTqMgDjgc0khOJmywlMZdWrpOLHH5nBDVb3vIq/Gkjr0/bl8u5JNgEAAQA= maarijabdulqadir@unknown
+INFO         |   androidboot.qemu.avd_name=Medium_Phone_API_36
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR36X6X11X0
+INFO         |   androidboot.vbmeta.digest=6b98218b46c523e17f8b4a810c5a51b4af28f327c436ce0d286bf937f545cfd7
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6720
+INFO         |   androidboot.veritymode=enforcing
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /Users/maarijabdulqadir/Library/Android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /Users/maarijabdulqadir/Library/Caches/TemporaryItems/avd/running/7247/jwks/2da67160-7f44-425a-af96-555540327384/active.jwk
+INFO         | Scanning /Users/maarijabdulqadir/Library/Caches/TemporaryItems/avd/running/7247/jwks/2da67160-7f44-425a-af96-555540327384 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /Users/maarijabdulqadir/Library/Caches/TemporaryItems/avd/running/pid_7247.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for uwb emulation
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
+INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
+INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
+INFO         | Checking system compatibility:
+INFO         |   Checking: hasSufficientDiskSpace
+INFO         |      Ok: Disk space requirements to run avd: `Medium_Phone_API_36` are met
+INFO         |   Checking: hasSufficientHwGpu
+INFO         |      Ok: Hardware GPU compatibility checks are not required
+INFO         |   Checking: hasSufficientSystem
+INFO         |      Ok: System requirements to run avd: `Medium_Phone_API_36` are met
+INFO         | Warning: QMetaObject::connectSlotsByName: No matching signal for on_rgbcSensorValueWidget_valueChanged() (:0, )
+INFO         | Warning: QMetaObject::connectSlotsByName: No matching signal for on_posture_valueChanged(int) (:0, )
+INFO         | Warning: QObject::connect: Cannot queue arguments of type 'std::vector<android::emulation::control::SnapshotInfo>'
+(Make sure 'std::vector<android::emulation::control::SnapshotInfo>' is registered using qRegisterMetaType().) (:0, )
+INFO         | AVD supportsNativeGLES=1, supportsGuestAngle=1
+INFO         | Guest Angle is still unstable for API > 35.
+INFO         | Created extended window in 113.007ms
+INFO         | GPU Vendor=[Google (Google Inc. (Google))]
+INFO         | GPU Renderer=[Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver-5.0.0))]
+INFO         | GPU Version=[OpenGL ES 3.0 (OpenGL ES 3.1.0 (ANGLE 2.1.1 git hash: fbf66f49c7cc))]
+INFO         | Loading snapshot 'default_boot'...
+INFO         | Successfully loaded snapshot 'default_boot' using 1322 ms
+INFO         | GPU Vendor=[Google (Google Inc. (Google))]
+INFO         | GPU Renderer=[Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver-5.0.0))]
+INFO         | GPU Version=[OpenGL ES 3.0 (OpenGL ES 3.1.0 (ANGLE 2.1.1 git hash: fbf66f49c7cc))]
+WARNING      | adb command '/Users/maarijabdulqadir/Library/Android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed ' failed: 'adb: device offline'
+WARNING      | adb command '/Users/maarijabdulqadir/Library/Android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed ' failed: 'adb: device offline'
+INFO         | Boot completed in 38252 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+INFO         | Warning: skipping QEventPoint(id=1 ts=0 pos=0,0 scn=298.342,446.663 gbl=298.342,446.663 Released ellipse=(1x1 ∡ 0) vel=0,0 press=-298.342,-446.663 last=-298.342,-446.663 Δ 298.342,446.663) : no target window (:0, )
+INFO         | Warning: skipping QEventPoint(id=3 ts=0 pos=0,0 scn=193.813,387.272 gbl=193.813,387.272 Released ellipse=(1x1 ∡ 0) vel=0,0 press=-193.813,-387.272 last=-193.813,-387.272 Δ 193.813,387.272) : no target window (:0, )
+ERROR        | adb protocol fault (couldn't read status length)
+INFO         | Warning: skipping QEventPoint(id=1 ts=0 pos=0,0 scn=222.874,356.055 gbl=222.874,356.055 Released ellipse=(1x1 ∡ 0) vel=0,0 press=-222.874,-356.055 last=-222.874,-356.055 Δ 222.874,356.055) : no target window (:0, )
+INFO         | Wait for emulator (pid 7247) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+
+USER_INFO    | Snapshots have been disabled by the user, save request is ignored.
+INFO         | Saving snapshot 'default_boot' using 1 ms
+INFO         | removeScene: scene=0x776021140
+INFO         | removeAll
+ERROR        | Failed to restore previous context: 12297
+WARNING      | Netsim Wifi localhost:49855 is gone due to CANCELLED

@@ -1,0 +1,550 @@
+--------- beginning of main
+11-23 23:06:48.137  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.137  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.138  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.138  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.138  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.138  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.138  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.138  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.138  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.138  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.138  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.138  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.138  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.138  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.138  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.138  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.138  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.138  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.139  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.139  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.139  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.139  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:48.190  2138  2160 W IPCThreadState: Sending oneway calls to frozen process.
+--------- beginning of system
+11-23 23:06:48.191  2138  2160 W ProcessStats: Tracking association SourceState{6a6e3e0 com.google.android.apps.nexuslauncher/10182 BFgs #10300} whose proc state 4 is better than process ProcessState{dbd7699 com.google.android.apps.wellbeing/10147 pkg=com.google.android.apps.wellbeing (sub)} proc state 14 (6 skipped)
+11-23 23:06:48.316  2517  2517 D BaseDepthController: setSurface:
+11-23 23:06:48.316  2517  2517 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+11-23 23:06:48.316  2517  2517 D BaseDepthController: 	mBaseSurface: null
+11-23 23:06:48.329  2517  2517 D BaseDepthController: mSurface is null and mCurrentBlur is: 0
+11-23 23:06:48.329  2517  2517 I ActivityThread: Schedule relaunch activity: com.google.android.apps.nexuslauncher.NexusLauncherActivity
+11-23 23:06:48.340  2517  2517 I ActivityThread: Schedule relaunch activity: com.google.android.apps.nexuslauncher.NexusLauncherActivity
+11-23 23:06:48.340  2517  2517 I ActivityThread: Schedule relaunch activity: com.google.android.apps.nexuslauncher.NexusLauncherActivity
+11-23 23:06:48.340  2517  2517 I ActivityThread: Schedule relaunch activity: com.google.android.apps.nexuslauncher.NexusLauncherActivity
+11-23 23:06:48.359  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da500f38) locale list changing from [] to [en-US]
+11-23 23:06:48.405  2138  2158 W Looper  : Slow dispatch took 214ms android.ui app=system_server main=false group=TOP_APP h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@74ebef4 m=0
+11-23 23:06:48.550  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da5034b8) locale list changing from [] to [en-US]
+11-23 23:06:48.648  9634  9634 I NearbyUWB: (REDACTED) Initiating shutdown of ServiceControllerRouter %s.
+11-23 23:06:48.698  2517  2517 D StateManager: goToState - fromState: Normal, toState: Normal, partial trace:
+11-23 23:06:48.698  2517  2517 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:4)
+11-23 23:06:48.698  2517  2517 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:1)
+11-23 23:06:48.698  2517  2517 D StateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:34)
+11-23 23:06:48.715  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4ed9d8) locale list changing from [] to [en-US]
+11-23 23:06:48.896 12224 12336 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]#1) as ready
+11-23 23:06:48.897 12224 12336 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[MainActivity]#2) as ready
+11-23 23:06:48.944  2138  2204 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10215 pid=0
+11-23 23:06:48.944  2138  2204 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10215 => denied (149 us)
+11-23 23:06:48.944  2138  2204 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10215 pid=0
+11-23 23:06:48.944  2138  2204 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10215 => denied (16 us)
+11-23 23:06:48.944  2138  2204 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10215 pid=0
+11-23 23:06:48.944  2138  2204 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10215 => denied (12 us)
+11-23 23:06:48.965 12224 12334 I HWUI    : Davey! duration=2312ms; Flags=1, FrameTimelineVsyncId=42860, IntendedVsync=1632475000439, Vsync=1633741667055, InputEventId=0, HandleInputStart=1633749772278, AnimationStart=1633749774111, PerformTraversalsStart=1633749782569, DrawStart=1633917586986, FrameDeadline=1632491667105, FrameStartTime=1633749491361, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=1634044660820, SyncStart=1634112470695, IssueDrawCommandsStart=1634112836361, SwapBuffers=1634705971778, FrameCompleted=1634855178403, DequeueBufferDuration=7411541, QueueBufferDuration=30134208, GpuCompleted=1634847720445, SwapBuffersCompleted=1634855178403, DisplayPresentTime=0, CommandSubmissionCompleted=1634705971778, 
+11-23 23:06:49.028  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4fc438) locale list changing from [] to [en-US]
+11-23 23:06:49.034  2517  2517 D StatsLog: LAUNCHER_ONSTOP
+11-23 23:06:49.095  2378  2378 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+11-23 23:06:49.151  9634 11883 I NearbyUWB: (REDACTED) Completed shutdown of ServiceControllerRouter %s.
+11-23 23:06:49.183  9634  9634 I Nearby  : (REDACTED) Successfully shutdown executor %s.
+11-23 23:06:49.183  9634  9634 I Nearby  : (REDACTED) Successfully shutdown executor %s.
+11-23 23:06:49.189  2517  2517 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+11-23 23:06:49.314  2517  2517 D CannedAnimCoordinator: Wrong controller access from H2.w@f5058b, actual provider null
+11-23 23:06:49.321  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4e5698) locale list changing from [] to [en-US]
+11-23 23:06:49.542  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4fb7b8) locale list changing from [] to [en-US]
+11-23 23:06:49.703  2138  2157 I ActivityTaskManager: Displayed com.thesis.iotconnbench/.MainActivity for user 0: +32s20ms
+11-23 23:06:49.703  2138  2157 W Looper  : Slow dispatch took 509ms android.fg app=system_server main=false group=FOREGROUND h=android.os.Handler c=com.android.server.wm.ActivityMetricsLogger$$ExternalSyntheticLambda0@4eef87a m=0
+11-23 23:06:49.703  2138  2157 I ActivityTaskManager: Fully drawn com.thesis.iotconnbench/.MainActivity: +32s20ms
+11-23 23:06:49.703  2138  2157 W Looper  : Slow delivery took 512ms android.fg app=system_server main=false group=FOREGROUND h=android.os.Handler c=com.android.server.wm.ActivityMetricsLogger$$ExternalSyntheticLambda2@c8d6488 m=0
+11-23 23:06:50.312  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4fb498) locale list changing from [] to [en-US]
+11-23 23:06:50.356  2517  2517 D RecentsView: destroy
+11-23 23:06:50.528  2517  2517 D TaskbarManager: onActivityDestroyed: displayId=0 isDefaultDisplay=true
+11-23 23:06:50.528  2517  2517 D TaskbarManager: onActivityDestroyed: unregistering callbacks displayId=0 isDefaultDisplay=true
+11-23 23:06:50.528  2517  2517 D TaskbarManager: onActivityDestroyed: setting taskbarUIController displayId=0 isDefaultDisplay=true
+11-23 23:06:50.684  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f7618) locale list changing from [] to [en-US]
+11-23 23:06:50.871  4872  5096 I HWUI    : Davey! duration=1085ms; Flags=0, FrameTimelineVsyncId=43053, IntendedVsync=1635675000311, Vsync=1635958333633, InputEventId=0, HandleInputStart=1635968673237, AnimationStart=1635968673362, PerformTraversalsStart=1636091367446, DrawStart=1636091399112, FrameDeadline=1636108333627, FrameStartTime=1635968625404, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=1636091456404, SyncStart=1636091466029, IssueDrawCommandsStart=1636091481362, SwapBuffers=1636643925362, FrameCompleted=1636760513112, DequeueBufferDuration=1584, QueueBufferDuration=92291, GpuCompleted=1636760513112, SwapBuffersCompleted=1636653173946, DisplayPresentTime=17592186048512, CommandSubmissionCompleted=1636643925362, 
+11-23 23:06:50.907  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f59f8) locale list changing from [] to [en-US]
+11-23 23:06:50.915  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f4d78) locale list changing from [] to [en-US]
+11-23 23:06:50.983  2138  2233 I ImeTracker: com.thesis.iotconnbench:d0816134: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-23 23:06:51.031  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f3158) locale list changing from [] to [en-US]
+11-23 23:06:51.039 12224 12224 D InsetsController: hide(ime(), fromIme=false)
+11-23 23:06:51.040 12224 12224 I ImeTracker: com.thesis.iotconnbench:d0816134: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-23 23:06:51.042 12224 12311 I SQLiteConnection: Long db operation: /data/user/0/com.thesis.iotconnbench/databases/iotconnbench.db
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: destroy task fragment
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: java.lang.Exception
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at com.google.android.apps.nexuslauncher.overlay.TaskFragmentOverlayManager.onActivityDestroyed(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:60)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at com.android.launcher3.Launcher.onDestroy(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:107)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at com.android.launcher3.uioverrides.QuickstepLauncher.onDestroy(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:77)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at com.google.android.apps.nexuslauncher.NexusLauncherActivity.onDestroy(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:35)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at android.app.Activity.performDestroy(Activity.java:9460)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at android.app.Instrumentation.callActivityOnDestroy(Instrumentation.java:1556)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at android.app.ActivityThread.performDestroyActivity(ActivityThread.java:6256)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at android.app.ActivityThread.handleDestroyActivity(ActivityThread.java:6301)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:6586)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:6501)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:106)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:63)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:133)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:103)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:80)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at android.app.ClientTransactionHandler.executeTransaction(ClientTransactionHandler.java:69)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at android.app.ActivityThread.handleRelaunchActivityLocally(ActivityThread.java:6567)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2829)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at android.os.Looper.loopOnce(Looper.java:248)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at android.os.Looper.loop(Looper.java:338)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at java.lang.reflect.Method.invoke(Native Method)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+11-23 23:06:51.099  2517  2517 D TaskFragmentComponent: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+11-23 23:06:51.147  2138  2218 D ActivityManager: freezing 11606 com.android.chrome
+11-23 23:06:51.153  2138  2267 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-23 23:06:51.159  2138  2267 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-23 23:06:51.159  2138  2267 D InetDiagMessage: Destroyed live tcp sockets for uids={10150} in 6ms
+11-23 23:06:51.163  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da501258) locale list changing from [] to [en-US]
+11-23 23:06:51.168  2138  2204 D ActivityTaskManager: Remove task fragment: deleteTaskFragment
+11-23 23:06:51.183  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f9b98) locale list changing from [] to [en-US]
+11-23 23:06:51.240  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f9558) locale list changing from [] to [en-US]
+11-23 23:06:51.246  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f5d18) locale list changing from [] to [en-US]
+11-23 23:06:51.249  4872  4896 V WindowManagerShell: Transition requested (#13): android.os.BinderProxy@970b862 TransitionRequestInfo { type = CLOSE, triggerTask = null, pipChange = null, remoteTransition = RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@af88df3, appThread = null, debugName = TaskFragmentComponent }, displayChange = null, flags = 0, debugId = 13 }
+11-23 23:06:51.249  4872  4896 V WindowManagerShell: RemoteTransition directly requested for (#13) android.os.BinderProxy@970b862: RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@af88df3, appThread = null, debugName = TaskFragmentComponent }
+11-23 23:06:51.249  4872  4896 V WindowManagerShell: Transition (#13): request handled by RemoteTransitionHandler
+11-23 23:06:51.304  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f56d8) locale list changing from [] to [en-US]
+11-23 23:06:51.305  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4e9838) locale list changing from [] to [en-US]
+11-23 23:06:51.414  2138  2218 D ActivityManager: freezing 7852 com.google.android.partnersetup
+11-23 23:06:51.418  2138  2267 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-23 23:06:51.422  2138  2267 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-23 23:06:51.422  2138  2267 D InetDiagMessage: Destroyed live tcp sockets for uids={10141} in 4ms
+11-23 23:06:51.480  2138  2718 D SearchUiPerUserService: Removing callback for session Id=com.google.android.apps.nexuslauncher:c9218761-b0af-4524-abde-6eaf005a277b,0 and callback=android.os.BinderProxy@ff7258a
+11-23 23:06:51.482  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4eaaf8) locale list changing from [] to [en-US]
+11-23 23:06:51.535  2138  2718 D SearchUiPerUserService: Removing all callbacks for session Id=com.google.android.apps.nexuslauncher:c9218761-b0af-4524-abde-6eaf005a277b,0 and 0 callbacks.
+11-23 23:06:51.538  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f7c58) locale list changing from [] to [en-US]
+11-23 23:06:51.704  2517  2517 D RecentsView: reset - mEnableDrawingLiveTile: false, mRecentsAnimationController: null
+11-23 23:06:51.710  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f2e38) locale list changing from [] to [en-US]
+11-23 23:06:51.752  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4e5cd8) locale list changing from [] to [en-US]
+11-23 23:06:51.794  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4fa818) locale list changing from [] to [en-US]
+11-23 23:06:51.798  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4ea198) locale list changing from [] to [en-US]
+11-23 23:06:51.924  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f1858) locale list changing from [] to [en-US]
+11-23 23:06:51.942  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f5098) locale list changing from [] to [en-US]
+11-23 23:06:51.982  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4eff58) locale list changing from [] to [en-US]
+11-23 23:06:52.020  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f0ef8) locale list changing from [] to [en-US]
+11-23 23:06:52.072  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4ed6b8) locale list changing from [] to [en-US]
+11-23 23:06:52.081  2517  2517 D UnlockComponentFactory: instantiateActivity() com.google.android.apps.nexuslauncher.NexusLauncherActivity isUserLocked: false
+11-23 23:06:52.082  2517  2517 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.android.launcher3.uioverrides.QuickstepLauncher$3@36594d
+11-23 23:06:52.084  2138  2204 D CoreBackPreview: Window{819c925 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback null
+11-23 23:06:52.096  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4fe698) locale list changing from [] to [en-US]
+11-23 23:06:52.113  2138  3496 I ImeTracker: system_server:1f0ccb11: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+11-23 23:06:52.154  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4e9e78) locale list changing from [] to [en-US]
+11-23 23:06:52.165  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da503198) locale list changing from [] to [en-US]
+11-23 23:06:52.167  2138  2160 I ImeTracker: system_server:1f0ccb11: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-23 23:06:52.318  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4e59b8) locale list changing from [] to [en-US]
+11-23 23:06:52.337  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4ff638) locale list changing from [] to [en-US]
+11-23 23:06:52.390  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da502e78) locale list changing from [] to [en-US]
+11-23 23:06:52.396  7999  7999 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2043 
+11-23 23:06:52.431  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4fa1d8) locale list changing from [] to [en-US]
+11-23 23:06:52.435  2138  2204 D CoreBackPreview: Window{819c925 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7f0078d, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+11-23 23:06:52.435  2138  2204 D CoreBackPreview: Window{819c925 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@78e5d42, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+11-23 23:06:52.517  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f7f78) locale list changing from [] to [en-US]
+11-23 23:06:52.573  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f85b8) locale list changing from [] to [en-US]
+11-23 23:06:52.582  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f8298) locale list changing from [] to [en-US]
+11-23 23:06:52.587  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f8bf8) locale list changing from [] to [en-US]
+11-23 23:06:52.692  2138  2267 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-23 23:06:52.694  2138  2267 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-23 23:06:52.694  2138  2267 D InetDiagMessage: Destroyed live tcp sockets for uids={10133} in 2ms
+11-23 23:06:52.694  2138  2267 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-23 23:06:52.694  2138  2267 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-23 23:06:52.694  2138  2267 D InetDiagMessage: Destroyed live tcp sockets for uids={20133} in 0ms
+11-23 23:06:52.759  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f88d8) locale list changing from [] to [en-US]
+11-23 23:06:52.766  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4fff98) locale list changing from [] to [en-US]
+11-23 23:06:52.813  2517  2517 W Resources: Drawable com.google.android.apps.nexuslauncher:drawable/ic_chevron_end has unresolved theme attributes! Consider using Resources.getDrawable(int, Theme) or Context.getDrawable(int).
+11-23 23:06:52.813  2517  2517 W Resources: java.lang.RuntimeException
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.content.res.Resources.getDrawable(Resources.java:926)
+11-23 23:06:52.813  2517  2517 W Resources: 	at com.android.launcher3.pageindicators.PageIndicatorDots.<init>(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:16)
+11-23 23:06:52.813  2517  2517 W Resources: 	at com.android.launcher3.pageindicators.PageIndicatorDots.<init>(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:2)
+11-23 23:06:52.813  2517  2517 W Resources: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+11-23 23:06:52.813  2517  2517 W Resources: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.view.LayoutInflater.createView(LayoutInflater.java:743)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:895)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:850)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1012)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:973)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1015)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:973)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:571)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:462)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:413)
+11-23 23:06:52.813  2517  2517 W Resources: 	at com.android.launcher3.statemanager.StatefulActivity.inflateRootView(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:6)
+11-23 23:06:52.813  2517  2517 W Resources: 	at com.android.launcher3.Launcher.setupViews(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:10)
+11-23 23:06:52.813  2517  2517 W Resources: 	at com.android.launcher3.uioverrides.QuickstepLauncher.setupViews(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:13)
+11-23 23:06:52.813  2517  2517 W Resources: 	at com.google.android.apps.nexuslauncher.NexusLauncherActivity.setupViews(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:19)
+11-23 23:06:52.813  2517  2517 W Resources: 	at com.android.launcher3.Launcher.onCreate(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:181)
+11-23 23:06:52.813  2517  2517 W Resources: 	at com.android.launcher3.uioverrides.QuickstepLauncher.onCreate(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:1)
+11-23 23:06:52.813  2517  2517 W Resources: 	at com.google.android.apps.nexuslauncher.NexusLauncherActivity.onCreate(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:1)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.app.Activity.performCreate(Activity.java:9155)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.app.Activity.performCreate(Activity.java:9133)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1521)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4262)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4467)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:6610)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:6501)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:106)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:63)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:133)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:103)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:80)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.app.ClientTransactionHandler.executeTransaction(ClientTransactionHandler.java:69)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.app.ActivityThread.handleRelaunchActivityLocally(ActivityThread.java:6567)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2829)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.os.Looper.loopOnce(Looper.java:248)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.os.Looper.loop(Looper.java:338)
+11-23 23:06:52.813  2517  2517 W Resources: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+11-23 23:06:52.813  2517  2517 W Resources: 	at java.lang.reflect.Method.invoke(Native Method)
+11-23 23:06:52.814  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f6cb8) locale list changing from [] to [en-US]
+11-23 23:06:52.815  2517  2517 W Resources: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+11-23 23:06:52.815  2517  2517 W Resources: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+11-23 23:06:52.821  2517  2517 W Resources: Drawable com.google.android.apps.nexuslauncher:drawable/ic_chevron_start has unresolved theme attributes! Consider using Resources.getDrawable(int, Theme) or Context.getDrawable(int).
+11-23 23:06:52.821  2517  2517 W Resources: java.lang.RuntimeException
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.content.res.Resources.getDrawable(Resources.java:926)
+11-23 23:06:52.821  2517  2517 W Resources: 	at com.android.launcher3.pageindicators.PageIndicatorDots.<init>(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:17)
+11-23 23:06:52.821  2517  2517 W Resources: 	at com.android.launcher3.pageindicators.PageIndicatorDots.<init>(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:2)
+11-23 23:06:52.821  2517  2517 W Resources: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+11-23 23:06:52.821  2517  2517 W Resources: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.view.LayoutInflater.createView(LayoutInflater.java:743)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:895)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:850)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1012)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:973)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1015)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:973)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:571)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:462)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:413)
+11-23 23:06:52.821  2517  2517 W Resources: 	at com.android.launcher3.statemanager.StatefulActivity.inflateRootView(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:6)
+11-23 23:06:52.821  2517  2517 W Resources: 	at com.android.launcher3.Launcher.setupViews(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:10)
+11-23 23:06:52.821  2517  2517 W Resources: 	at com.android.launcher3.uioverrides.QuickstepLauncher.setupViews(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:13)
+11-23 23:06:52.821  2517  2517 W Resources: 	at com.google.android.apps.nexuslauncher.NexusLauncherActivity.setupViews(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:19)
+11-23 23:06:52.821  2517  2517 W Resources: 	at com.android.launcher3.Launcher.onCreate(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:181)
+11-23 23:06:52.821  2517  2517 W Resources: 	at com.android.launcher3.uioverrides.QuickstepLauncher.onCreate(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:1)
+11-23 23:06:52.821  2517  2517 W Resources: 	at com.google.android.apps.nexuslauncher.NexusLauncherActivity.onCreate(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:1)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.app.Activity.performCreate(Activity.java:9155)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.app.Activity.performCreate(Activity.java:9133)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1521)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4262)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4467)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:6610)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:6501)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:106)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:63)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:133)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:103)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:80)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.app.ClientTransactionHandler.executeTransaction(ClientTransactionHandler.java:69)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.app.ActivityThread.handleRelaunchActivityLocally(ActivityThread.java:6567)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2829)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.os.Looper.loopOnce(Looper.java:248)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.os.Looper.loop(Looper.java:338)
+11-23 23:06:52.821  2517  2517 W Resources: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+11-23 23:06:52.821  2517  2517 W Resources: 	at java.lang.reflect.Method.invoke(Native Method)
+11-23 23:06:52.822  2517  2517 W Resources: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+11-23 23:06:52.822  2517  2517 W Resources: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+11-23 23:06:52.859  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f4418) locale list changing from [] to [en-US]
+11-23 23:06:53.172  7999  7999 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 0, locked = false
+11-23 23:06:53.173  7999  7999 W NotificationCenter: NotificationCenter$NotificationQueue.notifyPendingNotificationsOnExecutor():877 Heavy notify work detected on UI thread: [kig->fef, kig->khc, kig->ilu, kig->ilu, kig->jnx, kig->ilu, kig->ilu, kig->fcb, kig->ilu, kig->fro, kig->ilu, kig->lux, kig->ijm, kig->ilu, kig->ilu, kig->ilu, kig->ilu, kig->ilu, kig->ilu, kig->ilu, kig->khg, kig->imt] takes 310ms
+11-23 23:06:53.233  7999  7999 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.thesis.iotconnbench, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+11-23 23:06:53.263  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4fecd8) locale list changing from [] to [en-US]
+11-23 23:06:53.326  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f6998) locale list changing from [] to [en-US]
+11-23 23:06:53.344  4872  4923 W Looper  : Slow dispatch took 5517ms SysUiBg app=com.android.systemui main=false group=TOP_APP h=android.os.Handler c=android.telephony.TelephonyCallback$IPhoneStateListenerStub$$ExternalSyntheticLambda52@2f87d29 m=0
+11-23 23:06:53.361  2138  2157 W Looper  : Drained
+11-23 23:06:53.439  2517 12342 D ViewPool: initPool complete
+11-23 23:06:53.444 12224 12311 W is.iotconnbench: Verification of kotlin.sequences.Sequence kotlin.sequences.SequencesKt__SequencesKt.emptySequence() took 333.978ms (14.97 bytecodes/s) (0B arena alloc)
+11-23 23:06:53.466  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f3798) locale list changing from [] to [en-US]
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: EmojiCompatManager.getEmojiCompatIfLoaded():343 EmojiCompat.init() was never called.
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: java.lang.IllegalStateException: EmojiCompat is not initialized. Please call EmojiCompat.init() first
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at asx.p(PG:6)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at axb.b(PG:13)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at jnr.b(PG:2)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at jnr.c(PG:4)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at jnr.f(PG:3)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at jnx.c(PG:3)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at kif.cz(PG:47)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at lhl.run(PG:1025)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at jaf.execute(PG:12)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at nco.v(PG:13)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at lhn.m(PG:96)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at lhn.k(PG:25)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at kgn.onStartInput(PG:250)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at android.inputmethodservice.InputMethodService.doStartInput(InputMethodService.java:3521)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at android.inputmethodservice.InputMethodService$InputMethodImpl.startInput(InputMethodService.java:879)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at android.inputmethodservice.InputMethodService$InputMethodImpl.dispatchStartInput(InputMethodService.java:908)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at android.inputmethodservice.IInputMethodWrapper.executeMessage(IInputMethodWrapper.java:201)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at android.os.Looper.loopOnce(Looper.java:248)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at android.os.Looper.loop(Looper.java:338)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at java.lang.reflect.Method.invoke(Native Method)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+11-23 23:06:53.467  7999  7999 I EmojiCompatManager: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+11-23 23:06:53.504  2138  2267 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-23 23:06:53.506  2138  2267 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-23 23:06:53.506  2138  2267 D InetDiagMessage: Destroyed live tcp sockets for uids={10147} in 2ms
+11-23 23:06:53.508  2138  2267 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-23 23:06:53.509  2138  2267 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-23 23:06:53.509  2138  2267 D InetDiagMessage: Destroyed live tcp sockets for uids={20147} in 2ms
+11-23 23:06:53.511  2517 12343 D ViewPool: initPool complete
+11-23 23:06:53.514  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4edcf8) locale list changing from [] to [en-US]
+11-23 23:06:53.520  7999  7999 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 1, locked = false
+11-23 23:06:53.521  7999  7999 W NotificationCenter: NotificationCenter$NotificationQueue.notifyPendingNotificationsOnExecutor():877 Heavy notify work detected on UI thread: [kig->fef, kig->khc, kig->ilu, kig->ilu, kig->jnx, kig->ilu, kig->ilu, kig->fcb, kig->ilu, kig->fro, kig->ilu, kig->lux, kig->ijm, kig->ilu, kig->ilu, kig->ilu, kig->ilu, kig->ilu, kig->ilu, kig->ilu, kig->khg, kig->imt] takes 174ms
+11-23 23:06:53.589  2138  2204 W PackageConfigPersister: App-specific configuration not found for packageName: com.thesis.iotconnbench and userId: 0
+11-23 23:06:53.589  7999  7999 W NotificationCenter: NotificationCenter$NotificationQueue.notifyPendingNotificationsOnExecutor():877 Heavy notify work detected on UI thread: [kig->jjs] takes 67ms
+11-23 23:06:53.632  4872  4923 W Looper  : Slow delivery took 3142ms SysUiBg app=com.android.systemui main=false group=FOREGROUND h=android.os.Handler c=com.android.systemui.shade.NotificationShadeWindowControllerImpl$$ExternalSyntheticLambda1@a5f8ae m=0
+11-23 23:06:53.759  2517  2517 E RecyclerView: Cannot scroll to position a LayoutManager set. Call setLayoutManager with a non-null argument.
+11-23 23:06:53.759  2517  2517 D ActivityAllAppsContainerView: rebindAdapters: force: true
+11-23 23:06:53.759  2517  2517 D ActivityAllAppsContainerView: replaceAppsRVContainer: showTabs: false
+11-23 23:06:53.760  2517  2517 D AlphabeticalAppsList: Clearing FastScrollerSections.
+11-23 23:06:53.760  2517  2517 D AlphabeticalAppsList: Adding apps with sections. HasPrivateApps: true
+11-23 23:06:53.760  2517  2517 E RecyclerView: Cannot scroll to position a LayoutManager set. Call setLayoutManager with a non-null argument.
+11-23 23:06:53.760  2517  2517 D DeviceSearchAlg: search timeout = %d200
+11-23 23:06:53.782  2517  2517 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-23 23:06:53.784  2517  2517 W BcSmartspaceView: Current card is not present in the Adapter; cannot log.
+11-23 23:06:53.784  2517  2517 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.google.android.apps.nexuslauncher.qsb.SmartspaceViewContainer{3c70ffd V.E...... ......I. 0,0-0,0 #7f0a032d app:id/search_container_workspace}
+11-23 23:06:53.786  2517  2517 D OverviewActionsView: updateActionButtonsVisibility() called: showSingleTaskActions = [true], showGroupActions = [false]
+11-23 23:06:53.836  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f1538) locale list changing from [] to [en-US]
+11-23 23:06:53.851  2517  2517 D KeyboardInsetsHandler: setState, toState:Normal StateManager(mLastStableState:Normal, mCurrentStableState:Normal, mState:Normal, mRestState:null, isInTransition:false)
+11-23 23:06:53.859  2517  2517 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.google.android.apps.nexuslauncher.qsb.SmartspaceViewContainer{3c70ffd V.E...... ......I. 0,0-0,0 #7f0a032d app:id/search_container_workspace}
+11-23 23:06:53.859  2517  2517 D ModelCallbacks: startBinding: hotseat layout was vertical: false and is setting to false
+11-23 23:06:53.864  2517  2517 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 0 and y = 0
+11-23 23:06:53.866  2517  2517 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.android.launcher3.views.DoubleShadowBubbleTextView{8bc761c VFED..C.. ......ID 0,0-0,0 #1}
+11-23 23:06:53.866  2517  2517 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 1 and y = 0
+11-23 23:06:53.866  2517  2517 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.android.launcher3.views.DoubleShadowBubbleTextView{9e30225 VFED..C.. ......ID 0,0-0,0 #2}
+11-23 23:06:53.866  2517  2517 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 2 and y = 0
+11-23 23:06:53.866  2517  2517 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.android.launcher3.views.DoubleShadowBubbleTextView{ded5ffa VFED..C.. ......ID 0,0-0,0 #3}
+11-23 23:06:53.866  2517  2517 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.android.launcher3.views.DoubleShadowBubbleTextView{6ac39ab VFED..C.. ......ID 0,0-0,0 #4}
+11-23 23:06:53.866  2517  2517 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.android.launcher3.views.DoubleShadowBubbleTextView{628d808 VFED..C.. ......ID 0,0-0,0 #5}
+11-23 23:06:53.866  2517  2517 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.android.launcher3.views.DoubleShadowBubbleTextView{f669ba1 VFED..C.. ......ID 0,0-0,0 #6}
+11-23 23:06:53.866  2517  2517 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.android.launcher3.views.DoubleShadowBubbleTextView{1a181c6 VFED..C.. ......ID 0,0-0,0 #7}
+11-23 23:06:53.866  2517  2517 D b/387844520: getOutlineOffsetX: measured width = 0, mNormalizedIconSize = 159, last updated width = 0
+11-23 23:06:53.866  2517  2517 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 3 and y = 0
+11-23 23:06:53.866  2517  2517 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.android.launcher3.uioverrides.PredictedAppIcon{73050dd VFED..C.. ......ID 0,0-0,0}
+11-23 23:06:53.875  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4ef2d8) locale list changing from [] to [en-US]
+11-23 23:06:53.897  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f24d8) locale list changing from [] to [en-US]
+11-23 23:06:53.901  2517  2517 D LauncherBinder: Starting async inflation
+11-23 23:06:53.904  2517  2517 D AllAppsStore: setApps: apps.length=23
+11-23 23:06:53.904  2517  2517 D AllAppsStore: notifyUpdate: notifying listeners
+11-23 23:06:53.904  2517  2517 D ActivityAllAppsContainerView: onAppsUpdated; number of apps: 23
+11-23 23:06:53.904  2517  2517 D ActivityAllAppsContainerView: rebindAdapters: force: false
+11-23 23:06:53.904  2517  2517 D ActivityAllAppsContainerView: rebindAdapters: Not needed.
+11-23 23:06:53.904  2517  2517 D StatsLog: LAUNCHER_ALLAPPS_COUNT
+11-23 23:06:53.906  2517  2517 D AlphabeticalAppsList: Clearing FastScrollerSections.
+11-23 23:06:53.906  2517  2517 D AlphabeticalAppsList: Adding apps with sections. HasPrivateApps: false
+11-23 23:06:53.906  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: C with appInfoTitle: Calendar
+11-23 23:06:53.906  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Drive
+11-23 23:06:53.906  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: F with appInfoTitle: Files
+11-23 23:06:53.906  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: G with appInfoTitle: Gmail
+11-23 23:06:53.906  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: I with appInfoTitle: IoT Conn Bench
+11-23 23:06:53.906  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: M with appInfoTitle: Maps
+11-23 23:06:53.906  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: N with appInfoTitle: NetPulse
+11-23 23:06:53.906  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: P with appInfoTitle: Phone
+11-23 23:06:53.906  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: S with appInfoTitle: Safety
+11-23 23:06:53.906  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: T with appInfoTitle: TMoble
+11-23 23:06:53.906  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: V with appInfoTitle: Voice Access
+11-23 23:06:53.906  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: Y with appInfoTitle: YouTube
+11-23 23:06:53.906  2517  2517 D AlphabeticalAppsList: Adding FastScrollSection duplicate to scroll to the bottom.
+11-23 23:06:53.906  2517  2517 D AlphabeticalAppsList: Clearing FastScrollerSections.
+11-23 23:06:53.909  2517  2517 D AlphabeticalAppsList: Adding apps with sections. HasPrivateApps: false
+11-23 23:06:53.909  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: C with appInfoTitle: Calendar
+11-23 23:06:53.909  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Drive
+11-23 23:06:53.909  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: F with appInfoTitle: Files
+11-23 23:06:53.909  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: G with appInfoTitle: Gmail
+11-23 23:06:53.909  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: I with appInfoTitle: IoT Conn Bench
+11-23 23:06:53.909  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: M with appInfoTitle: Maps
+11-23 23:06:53.909  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: N with appInfoTitle: NetPulse
+11-23 23:06:53.909  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: P with appInfoTitle: Phone
+11-23 23:06:53.909  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: S with appInfoTitle: Safety
+11-23 23:06:53.909  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: T with appInfoTitle: TMoble
+11-23 23:06:53.909  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: V with appInfoTitle: Voice Access
+11-23 23:06:53.909  2517  2517 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: Y with appInfoTitle: YouTube
+11-23 23:06:53.909  2517  2517 D AlphabeticalAppsList: Adding FastScrollSection duplicate to scroll to the bottom.
+11-23 23:06:53.910  2138  3496 D SearchUiPerUserService: Creating SearchSessionInfo for session Id=com.google.android.apps.nexuslauncher:d1da5951-4e76-4a83-89a6-a3ae1950a4d0,0
+11-23 23:06:53.916  2138  3157 D SearchUiPerUserService: Storing callback for session Id=com.google.android.apps.nexuslauncher:d1da5951-4e76-4a83-89a6-a3ae1950a4d0,0 and callback=android.os.BinderProxy@9ae529a
+11-23 23:06:53.921  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f53b8) locale list changing from [] to [en-US]
+11-23 23:06:53.925  4831  4831 I AiAiEcho: SearchContextManagerImpl::setSearchContext resultTypes=[139867] extras=[Bundle[{launcher.maxInlineIcons=3, dynamic_ranking_m3_enabled=true, qs_tiles_asi_enabled=true, allowlist_enabled=false, one_search_enabled=true, system_clock=true, version_code=12, gms_play_query_lower_bound=2, gms_play_query_upper_bound=20, recent_search_block_enabled=true, gms_play_feature_supported=true, launcher.gridSize=4, showhiddentargets_enabled=false, ose_info=1}]] sessionId=[com.google.android.apps.nexuslauncher:d1da5951-4e76-4a83-89a6-a3ae1950a4d0,0]
+11-23 23:06:53.932  2517  2555 D SearchTargetUtil: queryLength=0 size=1
+11-23 23:06:53.932  2517  2555 D SearchTargetUtil: layoutType=icon_row resultType=4096 packageName=
+11-23 23:06:53.959  2517  2517 D AlphabeticIndexCompat: computeSectionName: cs: Settings sectionName: S
+11-23 23:06:53.964  2517  2517 D AlphabeticIndexCompat: computeSectionName: cs: Photos sectionName: P
+11-23 23:06:53.964  2517  2517 D AlphabeticIndexCompat: computeSectionName: cs: Battery sectionName: B
+11-23 23:06:53.964  2517  2517 D AlphabeticIndexCompat: computeSectionName: cs: Chrome sectionName: C
+11-23 23:06:53.964  2517  2517 D AlphabeticIndexCompat: computeSectionName: cs: Gmail sectionName: G
+11-23 23:06:53.964  2517  2517 D AlphabeticIndexCompat: computeSectionName: cs: Drive sectionName: D
+11-23 23:06:53.964  2517  2517 D AlphabeticIndexCompat: computeSectionName: cs: Clock sectionName: C
+11-23 23:06:53.965  2517  2517 D AlphabeticIndexCompat: computeSectionName: cs: Contacts sectionName: C
+11-23 23:06:53.965  2517  2517 D AlphabeticIndexCompat: computeSectionName: cs: Calendar sectionName: C
+11-23 23:06:53.965  2517  2517 D AlphabeticIndexCompat: computeSectionName: cs: Maps sectionName: M
+11-23 23:06:53.965  2517  2517 D AlphabeticIndexCompat: computeSectionName: cs: YouTube Music sectionName: Y
+11-23 23:06:53.965  2517  2517 D AlphabeticIndexCompat: computeSectionName: cs: YouTube sectionName: Y
+11-23 23:06:53.965  2517  2517 D AlphabeticIndexCompat: computeSectionName: cs: Google sectionName: G
+11-23 23:06:53.965  2517  2517 D AlphabeticIndexCompat: computeSectionName: cs: Android System Intelligence sectionName: A
+11-23 23:06:53.965  2517  2517 D AlphabeticIndexCompat: computeSectionName: cs: Digital Wellbeing sectionName: D
+11-23 23:06:53.965  2517  2517 D AlphabeticIndexCompat: computeSectionName: cs: Conversations sectionName: C
+11-23 23:06:53.973  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f21b8) locale list changing from [] to [en-US]
+11-23 23:06:54.016  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4fcd98) locale list changing from [] to [en-US]
+11-23 23:06:54.021  2517  2517 D OverviewActionsView: updateActionButtonsVisibility() called: showSingleTaskActions = [true], showGroupActions = [false]
+11-23 23:06:54.026  2517  2517 D KeyboardInsetsHandler: setState, toState:Normal StateManager(mLastStableState:Normal, mCurrentStableState:Normal, mState:Normal, mRestState:null, isInTransition:false)
+11-23 23:06:54.029  2517  2517 D OverviewActionsView: updateActionButtonsVisibility() called: showSingleTaskActions = [true], showGroupActions = [false]
+11-23 23:06:54.035  2138  3157 V WindowManager: Queueing transition: TransitionRecord{44995a7 id=-1 type=CHANGE flags=0x0}
+11-23 23:06:54.035  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4efc38) locale list changing from [] to [en-US]
+11-23 23:06:54.045  2517  2517 D b/380940677: [mStateHandlerRequest=0, mCurrentStateRequest=0, mLastActivityFlags=5, mIgnoreAutoRotateSettings=false, mHomeRotationEnabled=false, mForceAllowRotationForTesting=false, mDestroyed=false, mIsFixedLandscape=false]
+11-23 23:06:54.091  2517  2517 D ActivityAllAppsContainerView: rebindAdapters: force: false
+11-23 23:06:54.091  2517  2517 D ActivityAllAppsContainerView: rebindAdapters: Not needed.
+11-23 23:06:54.099  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f3dd8) locale list changing from [] to [en-US]
+11-23 23:06:54.132  2517  2555 D InputMonitorCompat: Input monitor (minus-one-disp0) created
+11-23 23:06:54.133  2517  2517 D ViewRootImpl: Skipping stats log for color mode
+11-23 23:06:54.133  2517  2517 W SplitSelectStateCtor: Missing session instanceIds
+11-23 23:06:54.133  2517  2517 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+11-23 23:06:54.133  2517  2517 D ViewRootImpl: Skipping stats log for color mode
+11-23 23:06:54.134  2517  2517 D StateManager: goToState - fromState: Normal, toState: Normal, partial trace:
+11-23 23:06:54.134  2517  2517 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:4)
+11-23 23:06:54.134  2517  2517 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:1)
+11-23 23:06:54.134  2517  2517 D StateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme 72a59688580715d19f0e415c69e80376c2f062d1648c80db6730905005a27c20:34)
+11-23 23:06:54.162  2517  2555 D InputMonitorCompat: Input event receiver for monitor (minus-one-disp0) created
+11-23 23:06:54.167  4872  4896 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=true, height=527
+11-23 23:06:54.200  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f0bd8) locale list changing from [] to [en-US]
+11-23 23:06:54.205  2517  2517 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+11-23 23:06:54.205  2517  2517 I Choreographer: Skipped 306 frames!  The application may be doing too much work on its main thread.
+11-23 23:06:54.214  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4eec98) locale list changing from [] to [en-US]
+11-23 23:06:54.218  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4ee018) locale list changing from [] to [en-US]
+11-23 23:06:54.247  2517  2534 I HWUI    : Davey! duration=5115ms; Flags=0, FrameTimelineVsyncId=42912, IntendedVsync=1635058333669, Vsync=1640158333465, InputEventId=0, HandleInputStart=1640161921281, AnimationStart=1640161921781, PerformTraversalsStart=1640164121031, DrawStart=1640164243322, FrameDeadline=1635075000335, FrameStartTime=1640161857072, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=1640164418031, SyncStart=1640164453364, IssueDrawCommandsStart=1640167753697, SwapBuffers=1640169313989, FrameCompleted=1640173426906, DequeueBufferDuration=2333, QueueBufferDuration=3695625, GpuCompleted=1640173379572, SwapBuffersCompleted=1640173426906, DisplayPresentTime=0, CommandSubmissionCompleted=1640169313989, 
+11-23 23:06:54.262  2517  2517 I SsCardPagerAdapter: [rmv] Rendering flag - enabled: true rmv: null
+11-23 23:06:54.262  2517  2517 I SsCardPagerAdapter: Use UI template for the feature: 1
+11-23 23:06:54.271  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4ef5f8) locale list changing from [] to [en-US]
+11-23 23:06:54.283  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f40f8) locale list changing from [] to [en-US]
+11-23 23:06:54.284  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4f27f8) locale list changing from [] to [en-US]
+11-23 23:06:54.290  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4fae58) locale list changing from [] to [en-US]
+11-23 23:06:54.295  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da5005d8) locale list changing from [] to [en-US]
+11-23 23:06:54.299  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da503af8) locale list changing from [] to [en-US]
+11-23 23:06:54.311  2517  2517 D SsBaseTemplateCard: No text view can be set up
+11-23 23:06:54.311  2517  2517 D SsBaseTemplateCard: Passed-in item info is null
+11-23 23:06:54.311  2517  2517 D SsBaseTemplateCard: Passed-in item info is null
+11-23 23:06:54.311  2517  2517 D SsBaseTemplateCard: Passed-in item info is null
+11-23 23:06:54.311  2517  2517 I SsBaseTemplateCard: Secondary card pane is null
+11-23 23:06:54.325  2517  2517 D b/387844520: calling updateRingPath from onSizeChanged
+11-23 23:06:54.325  2517  2517 D b/387844520: getOutlineOffsetX: measured width = 173, mNormalizedIconSize = 159, last updated width = 173
+11-23 23:06:54.332  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da5021f8) locale list changing from [] to [en-US]
+11-23 23:06:54.357  2138  3496 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:54.359  2138  2346 D BackgroundInstallControlService: Package event received: 0
+11-23 23:06:54.362  2517  2517 D InputMonitorCompat: Input event receiver for monitor (minus-one-disp0) disposed
+11-23 23:06:54.364  2517  2517 D InputMonitorCompat: Input monitor (minus-one-disp0) disposed
+11-23 23:06:54.364  2517  2517 D TISBindHelper: TIS service connected
+11-23 23:06:54.364  2517  2517 D TaskbarManager: setActivity: mActivity=null displayId=0 isDefaultDisplay=true
+11-23 23:06:54.364  2517  2517 D TaskbarManager: setActivity: registering activity lifecycle callbacks. displayId=0 isDefaultDisplay=true
+11-23 23:06:54.364  2517  2517 D TaskbarManager: getUnfoldTransitionProgressProviderForActivity displayId=0 isDefaultDisplay=true
+11-23 23:06:54.364  2517  2517 D TaskbarManager: setRecentsViewContainer displayId=0 isDefaultDisplay=true
+11-23 23:06:54.364  2517  2517 D TaskbarManager: createTaskbarUIControllerForRecentsViewContainer displayId=0 isDefaultDisplay=true
+11-23 23:06:54.370  2138  3496 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:54.472  2138  2157 V WindowManager: Sent Transition (#13) createdAt=11-23 23:06:51.161 via request=TransitionRequestInfo { type = CLOSE, triggerTask = null, pipChange = null, remoteTransition = RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@835743e, appThread = null, debugName = TaskFragmentComponent }, displayChange = null, flags = 0, debugId = 13 }
+11-23 23:06:54.472  2138  2157 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] errorCallbackToken=null taskFragmentOrganizer=null }
+11-23 23:06:54.472  2138  2157 V WindowManager:     info={id=13 t=CLOSE f=0x0 trk=0 r=[] c=[]}
+11-23 23:06:54.472  4872  5096 V WindowManagerShell: onTransitionReady(transaction=9182640079528)
+11-23 23:06:54.472  4872  4896 V WindowManagerShell: onTransitionReady (#13) android.os.BinderProxy@970b862: {id=13 t=CLOSE f=0x0 trk=0 r=[] c=[]}
+11-23 23:06:54.473  4872  4896 V WindowManagerShell: No transition roots in (#13) android.os.BinderProxy@970b862@0 so abort
+11-23 23:06:54.473  4872  4896 V WindowManagerShell: Transition animation finished (aborted=true), notifying core (#13) android.os.BinderProxy@970b862@0
+11-23 23:06:54.478  2517  2517 D LauncherBinder: Calling onCompleteSignal
+11-23 23:06:54.478  2517  2517 D ViewOnDrawExecutor: markCompleted: executing tasks
+11-23 23:06:54.478  2517  2517 D ActivityAllAppsContainerView: rebindAdapters: force: false
+11-23 23:06:54.479  2517  2517 D ActivityAllAppsContainerView: rebindAdapters: Not needed.
+11-23 23:06:54.485   482   482 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+11-23 23:06:54.528  2138  2157 V WindowManager: Finish Transition (#13): created at 11-23 23:06:51.161 collect-started=0.145ms request-sent=16.786ms started=143.191ms ready=3202.544ms sent=3304.732ms commit=54.086ms finished=3366.201ms
+11-23 23:06:54.530  4872  4896 V WindowManagerShell: Track 0 became idle
+11-23 23:06:54.530  4872  4896 V WindowManagerShell: All active transition animations finished
+11-23 23:06:54.530  4872  4896 V WindowManagerShell: Transition requested (#14): android.os.BinderProxy@295c86b TransitionRequestInfo { type = CHANGE, triggerTask = null, pipChange = null, remoteTransition = RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a991fc8, appThread = null, debugName = TaskFragmentComponent }, displayChange = null, flags = 0, debugId = 14 }
+11-23 23:06:54.530  4872  4896 V WindowManagerShell: RemoteTransition directly requested for (#14) android.os.BinderProxy@295c86b: RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a991fc8, appThread = null, debugName = TaskFragmentComponent }
+11-23 23:06:54.530  4872  4896 V WindowManagerShell: Transition (#14): request handled by RemoteTransitionHandler
+11-23 23:06:54.531  2138  2718 I ActivityTaskManager: Activity reported stop, but no longer stopping: ActivityRecord{260189712 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t2} STOPPED
+11-23 23:06:54.531  2517  2517 D TaskFragmentComponent: release and clear taskSurface
+11-23 23:06:54.531  2517  2517 D TaskFragmentComponent: Setting valid task fragment surface control in TYPE_TASK_FRAGMENT_APPEARED
+11-23 23:06:54.534   482   504 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+11-23 23:06:54.535   482   482 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+11-23 23:06:54.564  2138  2722 V WindowManager: Queueing transition: TransitionRecord{410964a id=-1 type=CLOSE flags=0x0}
+11-23 23:06:54.580  2138  2157 V WindowManager: Sent Transition (#14) createdAt=11-23 23:06:54.035 via request=TransitionRequestInfo { type = CHANGE, triggerTask = null, pipChange = null, remoteTransition = RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@16b9bb, appThread = null, debugName = TaskFragmentComponent }, displayChange = null, flags = 0, debugId = 14 }
+11-23 23:06:54.580  2138  2157 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] errorCallbackToken=null taskFragmentOrganizer=null }
+11-23 23:06:54.580  2138  2157 V WindowManager:     info={id=14 t=CHANGE f=0x0 trk=1 r=[] c=[]}
+11-23 23:06:54.580  4872  5016 V WindowManagerShell: onTransitionReady(transaction=9182640079541)
+11-23 23:06:54.580  4872  4896 V WindowManagerShell: onTransitionReady (#14) android.os.BinderProxy@295c86b: {id=14 t=CHANGE f=0x0 trk=1 r=[] c=[]}
+11-23 23:06:54.580  4872  4896 V WindowManagerShell: No transition roots in (#14) android.os.BinderProxy@295c86b@1 so abort
+11-23 23:06:54.580  4872  4896 V WindowManagerShell: Transition animation finished (aborted=true), notifying core (#14) android.os.BinderProxy@295c86b@1
+11-23 23:06:54.580  4872  4896 V WindowManagerShell: Track 1 became idle
+11-23 23:06:54.580  4872  4896 V WindowManagerShell: All active transition animations finished
+11-23 23:06:54.581  2138  2157 V WindowManager: Finish Transition (#14): created at 11-23 23:06:54.035 collect-started=431.699ms request-sent=492.763ms started=495.98ms ready=531.916ms sent=541.687ms finished=545.709ms
+11-23 23:06:54.596  4872  4896 V WindowManagerShell: Transition requested (#15): android.os.BinderProxy@791a861 TransitionRequestInfo { type = CLOSE, triggerTask = null, pipChange = null, remoteTransition = RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@6586f86, appThread = null, debugName = TaskFragmentComponent }, displayChange = null, flags = 0, debugId = 15 }
+11-23 23:06:54.596  4872  4896 V WindowManagerShell: RemoteTransition directly requested for (#15) android.os.BinderProxy@791a861: RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@6586f86, appThread = null, debugName = TaskFragmentComponent }
+11-23 23:06:54.596  4872  4896 V WindowManagerShell: Transition (#15): request handled by RemoteTransitionHandler
+11-23 23:06:54.596   482   504 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+11-23 23:06:54.614  2138  2157 V WindowManager: Sent Transition (#15) createdAt=11-23 23:06:54.564 via request=TransitionRequestInfo { type = CLOSE, triggerTask = null, pipChange = null, remoteTransition = RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@7e63ed8, appThread = null, debugName = TaskFragmentComponent }, displayChange = null, flags = 0, debugId = 15 }
+11-23 23:06:54.614  2138  2157 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] errorCallbackToken=null taskFragmentOrganizer=null }
+11-23 23:06:54.614  2138  2157 V WindowManager:     info={id=15 t=CLOSE f=0x0 trk=2 r=[] c=[]}
+11-23 23:06:54.617  4872  5016 V WindowManagerShell: onTransitionReady(transaction=9182640079550)
+11-23 23:06:54.617  4872  4896 V WindowManagerShell: onTransitionReady (#15) android.os.BinderProxy@791a861: {id=15 t=CLOSE f=0x0 trk=2 r=[] c=[]}
+11-23 23:06:54.617  4872  4896 V WindowManagerShell: No transition roots in (#15) android.os.BinderProxy@791a861@2 so abort
+11-23 23:06:54.617  4872  4896 V WindowManagerShell: Transition animation finished (aborted=true), notifying core (#15) android.os.BinderProxy@791a861@2
+11-23 23:06:54.617  4872  4896 V WindowManagerShell: Track 2 became idle
+11-23 23:06:54.617  4872  4896 V WindowManagerShell: All active transition animations finished
+11-23 23:06:54.618  2138  2157 V WindowManager: Finish Transition (#15): created at 11-23 23:06:54.564 collect-started=12.859ms request-sent=26.701ms started=46.224ms ready=46.216ms sent=49.572ms finished=53.343ms
+11-23 23:06:54.750  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4ff958) locale list changing from [] to [en-US]
+11-23 23:06:54.763  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da501898) locale list changing from [] to [en-US]
+11-23 23:06:54.803  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4ffc78) locale list changing from [] to [en-US]
+11-23 23:06:54.847  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da505718) locale list changing from [] to [en-US]
+11-23 23:06:54.869  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da500c18) locale list changing from [] to [en-US]
+11-23 23:06:54.933 12345 12345 W dumpsys : Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: package
+11-23 23:06:54.952  8563  8578 I .apps.wellbeing: AssetManager2(0xb4000079da4fc758) locale list changing from [] to [en-US]
+11-23 23:06:55.246  2283  3119 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~tjhYVGQYiZYPPAuUF9c2iw==/com.google.android.gms-w2fX7-dUnHpo_A0YujyGvA==/oat/arm64/base.odex) is kOatUpToDate with filter 'speed-profile' executable 'false'
+11-23 23:06:55.254  2283  3119 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~tjhYVGQYiZYPPAuUF9c2iw==/com.google.android.gms-w2fX7-dUnHpo_A0YujyGvA==/oat/arm64/split_AdsDynamite_installtime.odex) is kOatUpToDate with filter 'speed' executable 'false'
+11-23 23:06:55.256  2283  3119 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~tjhYVGQYiZYPPAuUF9c2iw==/com.google.android.gms-w2fX7-dUnHpo_A0YujyGvA==/oat/arm64/split_CronetDynamite_installtime.odex) is kOatUpToDate with filter 'speed' executable 'false'
+11-23 23:06:55.260  2283  3119 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~tjhYVGQYiZYPPAuUF9c2iw==/com.google.android.gms-w2fX7-dUnHpo_A0YujyGvA==/oat/arm64/split_DynamiteLoader_installtime.odex) is kOatUpToDate with filter 'speed' executable 'false'
+11-23 23:06:55.267  2283  3119 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~tjhYVGQYiZYPPAuUF9c2iw==/com.google.android.gms-w2fX7-dUnHpo_A0YujyGvA==/oat/arm64/split_DynamiteModulesA_installtime.odex) is kOatUpToDate with filter 'speed' executable 'false'
+11-23 23:06:55.269  2283  3119 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~tjhYVGQYiZYPPAuUF9c2iw==/com.google.android.gms-w2fX7-dUnHpo_A0YujyGvA==/oat/arm64/split_DynamiteModulesC_installtime.odex) is kOatUpToDate with filter 'speed' executable 'false'
+11-23 23:06:55.274  2283  3119 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~tjhYVGQYiZYPPAuUF9c2iw==/com.google.android.gms-w2fX7-dUnHpo_A0YujyGvA==/oat/arm64/split_GoogleCertificates_installtime.odex) is kOatUpToDate with filter 'speed' executable 'false'
+11-23 23:06:55.276  2283  3119 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~tjhYVGQYiZYPPAuUF9c2iw==/com.google.android.gms-w2fX7-dUnHpo_A0YujyGvA==/oat/arm64/split_MapsDynamite_installtime.odex) is kOatUpToDate with filter 'speed' executable 'false'
+11-23 23:06:55.285  2283  3119 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~tjhYVGQYiZYPPAuUF9c2iw==/com.google.android.gms-w2fX7-dUnHpo_A0YujyGvA==/oat/arm64/split_MeasurementDynamite_installtime.odex) is kOatUpToDate with filter 'speed' executable 'false'
+11-23 23:06:55.287  2283  3119 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000014/dl-MlkitBarcodeUi.optional_264531100400.apk has no usable artifacts
+11-23 23:06:55.288  2283  3119 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk has no usable artifacts
+11-23 23:06:55.288  2283  3119 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000008/dl-TfliteDynamiteDynamite.integ_262730502100400.apk has no usable artifacts
+11-23 23:06:55.288  2283  3119 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.apk has no usable artifacts
+11-23 23:06:55.289  2283  3119 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000012/dl-Appsearch.optional_264531100400.apk has no usable artifacts
+11-23 23:06:55.296  2283  3119 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000013/dl-TfliteDynamiteDynamite.integ_264010405100400.apk has no usable artifacts
+11-23 23:06:55.298  2283  3119 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.apk has no usable artifacts
+11-23 23:06:55.298  2283  3119 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000c/dl-Wasmlibs.optional_250834100400.apk has no usable artifacts
+11-23 23:06:55.299  2283  3119 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000019/dl-IdentityCredentialsPlatform.optional_264531100400.apk has no usable artifacts
+11-23 23:06:55.314  2283  3119 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000e/dl-MlkitOcrCommon.optional_250834100400.apk has no usable artifacts
+11-23 23:06:55.315  2283  3119 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000b/dl-Appsearch.optional_250834100400.apk has no usable artifacts
+11-23 23:06:55.319  2283  3119 I artd    : GetBestInfo: /data/user/0/com.google.android.gms/app_dg_cache/366FD1971196856B493CF12403F7A18D869C1A13/the.apk has no usable artifacts
+11-23 23:06:55.357  2283  3119 I artd    : GetBestInfo: vdex next to the dex file (/data/user/0/com.google.android.gms/app_dg_cache/6A92237061178548AFBE58EEE2E20B8F52A34F6A/oat/arm64/the.vdex) is kOatUpToDate with filter 'verify' executable 'false'
+11-23 23:06:55.360  2283  3119 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000d/dl-VisionOcr.optional_250834100000.apk has no usable artifacts
+11-23 23:06:55.367  2283  3119 I artd    : GetBestInfo: /data/user/0/com.google.android.gms/app_dg_cache/D6F3613D77E3345A974691A7A7DC69F4388889A4/the.apk has no usable artifacts
+11-23 23:06:55.368  2283  3119 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000a/dl-MlkitBarcodeUi.optional_250834100400.apk has no usable artifacts
+11-23 23:06:55.370  2283  3119 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000017/dl-PlayCloudSearch.optional_264531100000.apk has no usable artifacts
+11-23 23:06:55.377  2283  3119 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000007/MeasurementDynamite.apk has no usable artifacts
+11-23 23:06:55.440  4872  4884 W System  : A resource failed to call release. 
+11-23 23:06:55.442  4872  4884 W System  : A resource failed to call release. 
+11-23 23:06:55.442  4872  4884 W System  : A resource failed to call release. 
+11-23 23:06:56.306 12224 12239 I is.iotconnbench: Compiler allocated 5111KB to compile void android.view.ViewRootImpl.performTraversals()
+11-23 23:06:56.681  3173  3707 D SatelliteController: iisInCarrierRoamingNbIotNtn: satellite is disabled
+11-23 23:06:56.694  2138  2722 W IPCThreadState: Sending oneway calls to frozen process.
+11-23 23:06:56.706  4872  4923 W Looper  : Drained
+11-23 23:06:57.021  2378  2378 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+11-23 23:06:58.339  2138  2218 D ActivityManager: freezing 4108 android.process.media
+11-23 23:06:58.391  2138  2267 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-23 23:06:58.391  2138  2267 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-23 23:06:58.391  2138  2267 D InetDiagMessage: Destroyed live tcp sockets for uids={10101} in 0ms
+11-23 23:07:00.138  8563  8568 W .apps.wellbeing: Suspending all threads took: 7.011ms
+11-23 23:07:00.603  9634  9634 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.onboardingconsent.api.ConsentManagerApiService.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsApiService }

@@ -1,0 +1,2 @@
+build/app/generated/source/buildConfig/debug/com/thesis/iotconnbench/BuildConfig.java:  public static final boolean MATTER_ENABLED = true;
+build/app/generated/source/buildConfig/debug/com/thesis/iotconnbench/BuildConfig.java:  public static final boolean SIL_MODE = false;

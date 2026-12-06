@@ -1,0 +1,2 @@
+c06889d8 BLE      modes=SIMULATED n=200 ok=200 timeouts=0 p50=26.343 p95=62.399 p99=68.407 ms
+OK: every summary in the JSON export was reproduced independently from the CSV.

@@ -1,0 +1,4 @@
+9ab989b3 BLE      modes=SIMULATED n=60 ok=52 timeouts=8 p50=174.471 p95=239.430 p99=367.222 ms
+9ab989b3 MATTER   modes=SIMULATED n=60 ok=60 timeouts=0 p50=51.448 p95=107.824 p99=135.399 ms
+9ab989b3 MQTT_V5  modes=SIMULATED n=60 ok=60 timeouts=0 p50=21.491 p95=190.153 p99=351.731 ms
+OK: every summary in the JSON export was reproduced independently from the CSV.

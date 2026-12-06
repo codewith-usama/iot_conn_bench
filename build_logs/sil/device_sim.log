@@ -1,0 +1,2 @@
+SIL device simulator on 127.0.0.1:1883 cmd=thesis/sil/cmd ack=thesis/sil/ack (Ctrl-C to stop)
+connected: reason=Success protocol=MQTTv5

@@ -1,5 +1,7 @@
 package com.thesis.iotconnbench.platform.bridge
 
+import com.thesis.iotconnbench.core.domain.ConnectivityAdapter
+import com.thesis.iotconnbench.platform.paths.PathFactory
 import android.content.Context
 import android.net.Uri
 import android.provider.DocumentsContract
@@ -61,9 +63,14 @@ class ResearchService(private val context: Context, private val emit: (Map<Strin
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     private val registry = AdapterRegistry()
-    private val ble = BleGattAdapter(context, clock, AdapterEvents(ProtocolType.BLE, router, clock, wall))
-    private val mqtt = MqttV5Adapter(clock, AdapterEvents(ProtocolType.MQTT_V5, router, clock, wall)) { secrets.get(SecretStore.MQTT_PASSWORD) }
-    private val matter: MatterControl = MatterFactory.create(context, clock, AdapterEvents(ProtocolType.MATTER, router, clock, wall))
+    // PathFactory comes from src/hw (real adapters) or src/sil (SIMULATED BLE/Matter, labelled MQTT),
+    // selected at build time by -PsilMode. The runner and everything below are identical in both.
+    private val ble: ConnectivityAdapter = PathFactory.ble(context, clock, AdapterEvents(ProtocolType.BLE, router, clock, wall))
+    private val mqtt: ConnectivityAdapter = PathFactory.mqtt(
+        MqttV5Adapter(clock, AdapterEvents(ProtocolType.MQTT_V5, router, clock, wall)) { secrets.get(SecretStore.MQTT_PASSWORD) },
+        clock,
+    )
+    private val matter: MatterControl = PathFactory.matter(context, clock, AdapterEvents(ProtocolType.MATTER, router, clock, wall))
     private val runner = BenchmarkRunner(registry, clock, wall, db, router)
 
     private val devices = mutableMapOf<ProtocolType, DeviceDescriptor>()
@@ -236,6 +243,8 @@ class ResearchService(private val context: Context, private val emit: (Map<Strin
         val cfg: ExperimentConfig = Mappers.configFromMap(cfgMap)
         val problems = cfg.validate()
         require(problems.isEmpty()) { problems.joinToString("; ") }
+        // SIL builds: the condition label selects the injected impairment profile (no-op in hardware builds).
+        PathFactory.applyConditions(cfg.conditionLabels)
         running = true
         runJob = scope.launch {
             emit(mapOf("type" to "runStarted"))

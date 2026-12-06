@@ -1,0 +1,23 @@
+{
+  "schema": "sil-profiles/1",
+  "seed": 20261207,
+  "note": "Software-in-the-loop impairment profiles. Base latencies are illustrative assumptions used to exercise the harness and selector pipeline; they are not measurements. Segments apply to schedule sequence numbers [from, to).",
+  "base_latency": {
+    "BLE": {"median_ms": 25, "sigma": 0.35},
+    "MATTER": {"median_ms": 45, "sigma": 0.40},
+    "MQTT_V5": {"median_ms": 0, "sigma": 0, "note": "real client + broker + Python device; no modelled base latency"}
+  },
+  "profiles": {
+    "sil_baseline": [],
+    "sil_delay": [{"paths": ["BLE", "MQTT_V5", "MATTER"], "extra_ms": 80, "jitter_ms": 40}],
+    "sil_loss": [{"paths": ["BLE", "MQTT_V5", "MATTER"], "loss": 0.10}],
+    "sil_outage_ble": [{"paths": ["BLE"], "from": 40, "to": 80, "outage": true}],
+    "sil_outage_wifi": [{"paths": ["MQTT_V5", "MATTER"], "from": 40, "to": 80, "outage": true}],
+    "sil_scen_ble_degrade": [{"paths": ["BLE"], "from": 50, "extra_ms": 120, "jitter_ms": 80, "loss": 0.20}],
+    "sil_scen_wifi_congestion": [{"paths": ["MQTT_V5", "MATTER"], "from": 40, "to": 140, "extra_ms": 150, "jitter_ms": 100, "loss": 0.10}],
+    "sil_scen_alternating": [
+      {"paths": ["BLE"], "from": 30, "to": 70, "outage": true},
+      {"paths": ["MQTT_V5", "MATTER"], "from": 110, "to": 150, "outage": true}
+    ]
+  }
+}
