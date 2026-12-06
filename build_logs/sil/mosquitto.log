@@ -46378,3 +46378,8 @@
 1796595806: Sending PINGRESP to iotbench-sil
 1796595844: Received PINGREQ from sil-device-sim
 1796595844: Sending PINGRESP to sil-device-sim
+1796595866: Received PINGREQ from iotbench-sil
+1796595866: Sending PINGRESP to iotbench-sil
+1796595877: Client sil-device-sim [127.0.0.1:51274] disconnected: connection closed by client.
+1796595877: Client sil-device-sim [127.0.0.1:51274] disconnected: connection closed by client.
+1796595877: mosquitto version 2.1.4 terminating
