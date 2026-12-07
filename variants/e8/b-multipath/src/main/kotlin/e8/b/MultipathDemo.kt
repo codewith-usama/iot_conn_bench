@@ -124,13 +124,19 @@ class MultipathDemo(private val context: Context, private val cfg: MultipathConf
 
     suspend fun readState(): DemoResult = run("READ_STATE", null)
 
+    suspend fun toggleState(): DemoResult = run("TOGGLE_STATE", null)
+
     private suspend fun run(op: String, value: Long?): DemoResult {
         val path = current?.takeIf { it in up } ?: Path.values().firstOrNull { it in up }
             ?: return DemoResult(null, false, null, null, DemoError.NO_PATH)
         val r = when (path) {
             Path.BLE -> bleCommand(op, value)
             Path.MQTT -> mqttCommand(op, value)
-            Path.MATTER -> if (op == "WRITE_STATE") matterWrite(value ?: 0L) else matterRead()
+            Path.MATTER -> when (op) {
+                "WRITE_STATE" -> matterWrite(value ?: 0L)
+                "TOGGLE_STATE" -> matterToggle()
+                else -> matterRead()
+            }
         }
         current = if (r.success) path else Wire.nextPath(path, up)
         return r
@@ -289,6 +295,17 @@ class MultipathDemo(private val context: Context, private val cfg: MultipathConf
         }
         val t0 = SystemClock.elapsedRealtimeNanos()
         if (value != 0L) cluster.on(cb) else cluster.off(cb)
+        return matterFinish(t0, done) { null }
+    }
+
+    private suspend fun matterToggle(): DemoResult {
+        val cluster = matterCluster() ?: return DemoResult(Path.MATTER, false, null, null, DemoError.NOT_CONNECTED)
+        val done = CompletableDeferred<Result<Long>>()
+        val t0 = SystemClock.elapsedRealtimeNanos()
+        cluster.toggle(object : ChipClusters.DefaultClusterCallback {
+            override fun onSuccess() { done.complete(Result.success(SystemClock.elapsedRealtimeNanos())) }
+            override fun onError(error: Exception) { done.complete(Result.failure(error)) }
+        })
         return matterFinish(t0, done) { null }
     }
 

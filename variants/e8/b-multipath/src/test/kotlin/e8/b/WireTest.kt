@@ -32,4 +32,9 @@ class WireTest {
     @Test fun garbageIsNotAnAck() {
         assertNull(Wire.decodeAck("not json".toByteArray()))
     }
+
+    @Test fun encodesToggleWithoutValue() {
+        val o = JSONObject(Wire.encode("op-3", "TOGGLE_STATE", null).toString(Charsets.UTF_8))
+        assertEquals("TOGGLE_STATE", o.getString("op")); assertFalse(o.has("v"))
+    }
 }
