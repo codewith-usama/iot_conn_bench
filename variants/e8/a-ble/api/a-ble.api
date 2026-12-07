@@ -1,0 +1,73 @@
+public final class e8/a/ble/BleDemo {
+	public static final field Companion Le8/a/ble/BleDemo$Companion;
+	public fun <init> (Landroid/content/Context;Le8/a/ble/BleDemoConfig;)V
+	public final fun connect (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun disconnect ()V
+	public final fun readState (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun writeState (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class e8/a/ble/BleDemo$Companion {
+	public final fun getCCCD ()Ljava/util/UUID;
+}
+
+public final class e8/a/ble/BleDemoConfig {
+	public fun <init> (Ljava/util/UUID;Ljava/util/UUID;Ljava/util/UUID;IJJ)V
+	public synthetic fun <init> (Ljava/util/UUID;Ljava/util/UUID;Ljava/util/UUID;IJJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/UUID;
+	public final fun component2 ()Ljava/util/UUID;
+	public final fun component3 ()Ljava/util/UUID;
+	public final fun component4 ()I
+	public final fun component5 ()J
+	public final fun component6 ()J
+	public final fun copy (Ljava/util/UUID;Ljava/util/UUID;Ljava/util/UUID;IJJ)Le8/a/ble/BleDemoConfig;
+	public static synthetic fun copy$default (Le8/a/ble/BleDemoConfig;Ljava/util/UUID;Ljava/util/UUID;Ljava/util/UUID;IJJILjava/lang/Object;)Le8/a/ble/BleDemoConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCommandCharUuid ()Ljava/util/UUID;
+	public final fun getConnectTimeoutMs ()J
+	public final fun getOpTimeoutMs ()J
+	public final fun getRequestedMtu ()I
+	public final fun getResponseCharUuid ()Ljava/util/UUID;
+	public final fun getServiceUuid ()Ljava/util/UUID;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class e8/a/ble/BleError : java/lang/Enum {
+	public static final field LINK_LOST Le8/a/ble/BleError;
+	public static final field NONE Le8/a/ble/BleError;
+	public static final field NOT_CONNECTED Le8/a/ble/BleError;
+	public static final field PROTOCOL_ERROR Le8/a/ble/BleError;
+	public static final field REJECTED Le8/a/ble/BleError;
+	public static final field TIMEOUT Le8/a/ble/BleError;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Le8/a/ble/BleError;
+	public static fun values ()[Le8/a/ble/BleError;
+}
+
+public final class e8/a/ble/BleResult {
+	public fun <init> (ZLjava/lang/Long;Ljava/lang/Long;Le8/a/ble/BleError;Ljava/lang/String;)V
+	public synthetic fun <init> (ZLjava/lang/Long;Ljava/lang/Long;Le8/a/ble/BleError;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/lang/Long;
+	public final fun component3 ()Ljava/lang/Long;
+	public final fun component4 ()Le8/a/ble/BleError;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (ZLjava/lang/Long;Ljava/lang/Long;Le8/a/ble/BleError;Ljava/lang/String;)Le8/a/ble/BleResult;
+	public static synthetic fun copy$default (Le8/a/ble/BleResult;ZLjava/lang/Long;Ljava/lang/Long;Le8/a/ble/BleError;Ljava/lang/String;ILjava/lang/Object;)Le8/a/ble/BleResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getError ()Le8/a/ble/BleError;
+	public final fun getRttNs ()Ljava/lang/Long;
+	public final fun getSuccess ()Z
+	public final fun getValue ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class e8/a/ble/BleWire {
+	public static final field INSTANCE Le8/a/ble/BleWire;
+	public final fun decodeAck ([B)Lkotlin/Triple;
+	public final fun encode (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;)[B
+}
+

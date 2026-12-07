@@ -1,0 +1,66 @@
+public final class e8/a/matter/MatterDemo {
+	public static final field Companion Le8/a/matter/MatterDemo$Companion;
+	public static final field TEST_VENDOR_ID I
+	public fun <init> (Landroid/content/Context;Le8/a/matter/MatterDemoConfig;)V
+	public final fun connect (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun disconnect ()V
+	public final fun readState (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun writeState (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class e8/a/matter/MatterDemo$Companion {
+}
+
+public final class e8/a/matter/MatterDemoConfig {
+	public fun <init> (JIJJ)V
+	public synthetic fun <init> (JIJJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()I
+	public final fun component3 ()J
+	public final fun component4 ()J
+	public final fun copy (JIJJ)Le8/a/matter/MatterDemoConfig;
+	public static synthetic fun copy$default (Le8/a/matter/MatterDemoConfig;JIJJILjava/lang/Object;)Le8/a/matter/MatterDemoConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEndpointId ()I
+	public final fun getNodeId ()J
+	public final fun getOpTimeoutMs ()J
+	public final fun getSessionTimeoutMs ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class e8/a/matter/MatterError : java/lang/Enum {
+	public static final field NONE Le8/a/matter/MatterError;
+	public static final field NOT_CONNECTED Le8/a/matter/MatterError;
+	public static final field REJECTED Le8/a/matter/MatterError;
+	public static final field TIMEOUT Le8/a/matter/MatterError;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Le8/a/matter/MatterError;
+	public static fun values ()[Le8/a/matter/MatterError;
+}
+
+public final class e8/a/matter/MatterErrors {
+	public static final field INSTANCE Le8/a/matter/MatterErrors;
+	public final fun classify (Ljava/lang/Exception;)Le8/a/matter/MatterError;
+}
+
+public final class e8/a/matter/MatterResult {
+	public fun <init> (ZLjava/lang/Long;Ljava/lang/Long;Le8/a/matter/MatterError;Ljava/lang/String;)V
+	public synthetic fun <init> (ZLjava/lang/Long;Ljava/lang/Long;Le8/a/matter/MatterError;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/lang/Long;
+	public final fun component3 ()Ljava/lang/Long;
+	public final fun component4 ()Le8/a/matter/MatterError;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (ZLjava/lang/Long;Ljava/lang/Long;Le8/a/matter/MatterError;Ljava/lang/String;)Le8/a/matter/MatterResult;
+	public static synthetic fun copy$default (Le8/a/matter/MatterResult;ZLjava/lang/Long;Ljava/lang/Long;Le8/a/matter/MatterError;Ljava/lang/String;ILjava/lang/Object;)Le8/a/matter/MatterResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getError ()Le8/a/matter/MatterError;
+	public final fun getRttNs ()Ljava/lang/Long;
+	public final fun getSuccess ()Z
+	public final fun getValue ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

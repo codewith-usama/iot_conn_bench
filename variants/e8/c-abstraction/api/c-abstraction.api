@@ -1,0 +1,836 @@
+public final class com/thesis/iotconnbench/core/contract/AckCorrelator {
+	public fun <init> (Lcom/thesis/iotconnbench/core/contract/TemplatePayloadCodec;I)V
+	public synthetic fun <init> (Lcom/thesis/iotconnbench/core/contract/TemplatePayloadCodec;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun await (Ljava/lang/String;Lkotlinx/coroutines/CompletableDeferred;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun failAll (Lcom/thesis/iotconnbench/core/domain/ErrorCategory;Ljava/lang/String;J)V
+	public final fun getDuplicateCount ()J
+	public final fun getUnmatchedCount ()J
+	public final fun getUnparseableCount ()J
+	public final fun inFlight ()I
+	public final fun onIncoming ([BJLjava/lang/String;)Lkotlin/Pair;
+	public static synthetic fun onIncoming$default (Lcom/thesis/iotconnbench/core/contract/AckCorrelator;[BJLjava/lang/String;ILjava/lang/Object;)Lkotlin/Pair;
+	public final fun register (Ljava/lang/String;)Lkotlinx/coroutines/CompletableDeferred;
+	public final fun unregister (Ljava/lang/String;)Lkotlinx/coroutines/CompletableDeferred;
+}
+
+public final class com/thesis/iotconnbench/core/contract/AckCorrelator$Disposition : java/lang/Enum {
+	public static final field DUPLICATE Lcom/thesis/iotconnbench/core/contract/AckCorrelator$Disposition;
+	public static final field MATCHED Lcom/thesis/iotconnbench/core/contract/AckCorrelator$Disposition;
+	public static final field UNMATCHED Lcom/thesis/iotconnbench/core/contract/AckCorrelator$Disposition;
+	public static final field UNPARSEABLE Lcom/thesis/iotconnbench/core/contract/AckCorrelator$Disposition;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/thesis/iotconnbench/core/contract/AckCorrelator$Disposition;
+	public static fun values ()[Lcom/thesis/iotconnbench/core/contract/AckCorrelator$Disposition;
+}
+
+public abstract interface class com/thesis/iotconnbench/core/contract/AckCorrelator$Outcome {
+}
+
+public final class com/thesis/iotconnbench/core/contract/AckCorrelator$Outcome$Acked : com/thesis/iotconnbench/core/contract/AckCorrelator$Outcome {
+	public fun <init> (Lcom/thesis/iotconnbench/core/contract/DeviceAck;JI)V
+	public final fun component1 ()Lcom/thesis/iotconnbench/core/contract/DeviceAck;
+	public final fun component2 ()J
+	public final fun component3 ()I
+	public final fun copy (Lcom/thesis/iotconnbench/core/contract/DeviceAck;JI)Lcom/thesis/iotconnbench/core/contract/AckCorrelator$Outcome$Acked;
+	public static synthetic fun copy$default (Lcom/thesis/iotconnbench/core/contract/AckCorrelator$Outcome$Acked;Lcom/thesis/iotconnbench/core/contract/DeviceAck;JIILjava/lang/Object;)Lcom/thesis/iotconnbench/core/contract/AckCorrelator$Outcome$Acked;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAck ()Lcom/thesis/iotconnbench/core/contract/DeviceAck;
+	public final fun getResponseBytes ()I
+	public final fun getTReceivedNs ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/thesis/iotconnbench/core/contract/AckCorrelator$Outcome$Failed : com/thesis/iotconnbench/core/contract/AckCorrelator$Outcome {
+	public fun <init> (Lcom/thesis/iotconnbench/core/domain/ErrorCategory;Ljava/lang/String;J)V
+	public final fun component1 ()Lcom/thesis/iotconnbench/core/domain/ErrorCategory;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()J
+	public final fun copy (Lcom/thesis/iotconnbench/core/domain/ErrorCategory;Ljava/lang/String;J)Lcom/thesis/iotconnbench/core/contract/AckCorrelator$Outcome$Failed;
+	public static synthetic fun copy$default (Lcom/thesis/iotconnbench/core/contract/AckCorrelator$Outcome$Failed;Lcom/thesis/iotconnbench/core/domain/ErrorCategory;Ljava/lang/String;JILjava/lang/Object;)Lcom/thesis/iotconnbench/core/contract/AckCorrelator$Outcome$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategory ()Lcom/thesis/iotconnbench/core/domain/ErrorCategory;
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getTDetectedNs ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/thesis/iotconnbench/core/contract/CodecConfig {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;C)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;CILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()C
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;C)Lcom/thesis/iotconnbench/core/contract/CodecConfig;
+	public static synthetic fun copy$default (Lcom/thesis/iotconnbench/core/contract/CodecConfig;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;CILjava/lang/Object;)Lcom/thesis/iotconnbench/core/contract/CodecConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAckOkValue ()Ljava/lang/String;
+	public final fun getAckOpIdField ()Ljava/lang/String;
+	public final fun getAckStatusField ()Ljava/lang/String;
+	public final fun getAckValueField ()Ljava/lang/String;
+	public final fun getPadChar ()C
+	public final fun getReadTemplate ()Ljava/lang/String;
+	public final fun getWriteTemplate ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun metadata (Ljava/lang/String;)Ljava/util/Map;
+	public final fun missingFields (Ljava/lang/String;)Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/thesis/iotconnbench/core/contract/CodecException : java/lang/Exception {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class com/thesis/iotconnbench/core/contract/DeviceAck {
+	public fun <init> (Ljava/lang/String;ZLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun component3 ()Ljava/lang/Long;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;ZLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;)Lcom/thesis/iotconnbench/core/contract/DeviceAck;
+	public static synthetic fun copy$default (Lcom/thesis/iotconnbench/core/contract/DeviceAck;Ljava/lang/String;ZLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/thesis/iotconnbench/core/contract/DeviceAck;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOk ()Z
+	public final fun getOperationId ()Ljava/lang/String;
+	public final fun getRaw ()Ljava/lang/String;
+	public final fun getStatusText ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/thesis/iotconnbench/core/contract/TemplatePayloadCodec {
+	public fun <init> (Lcom/thesis/iotconnbench/core/contract/CodecConfig;)V
+	public final fun decodeAck ([B)Lcom/thesis/iotconnbench/core/contract/DeviceAck;
+	public final fun encode (Ljava/lang/String;Lcom/thesis/iotconnbench/core/domain/OperationType;Lcom/thesis/iotconnbench/core/domain/LogicalPayload;)[B
+}
+
+public final class com/thesis/iotconnbench/core/domain/AdapterCapabilities {
+	public fun <init> (Lcom/thesis/iotconnbench/core/domain/ProtocolType;Lcom/thesis/iotconnbench/core/domain/ExecutionMode;Ljava/util/Set;ZZZLjava/util/List;Ljava/lang/String;)V
+	public final fun component1 ()Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public final fun component2 ()Lcom/thesis/iotconnbench/core/domain/ExecutionMode;
+	public final fun component3 ()Ljava/util/Set;
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6 ()Z
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy (Lcom/thesis/iotconnbench/core/domain/ProtocolType;Lcom/thesis/iotconnbench/core/domain/ExecutionMode;Ljava/util/Set;ZZZLjava/util/List;Ljava/lang/String;)Lcom/thesis/iotconnbench/core/domain/AdapterCapabilities;
+	public static synthetic fun copy$default (Lcom/thesis/iotconnbench/core/domain/AdapterCapabilities;Lcom/thesis/iotconnbench/core/domain/ProtocolType;Lcom/thesis/iotconnbench/core/domain/ExecutionMode;Ljava/util/Set;ZZZLjava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lcom/thesis/iotconnbench/core/domain/AdapterCapabilities;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAdapterVersion ()Ljava/lang/String;
+	public final fun getExecutionMode ()Lcom/thesis/iotconnbench/core/domain/ExecutionMode;
+	public final fun getKnownLimitations ()Ljava/util/List;
+	public final fun getProtocol ()Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public final fun getRequiresCommissioning ()Z
+	public final fun getSupportedOperations ()Ljava/util/Set;
+	public final fun getSupportsPayloadPadding ()Z
+	public final fun getSupportsSubscriptions ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/thesis/iotconnbench/core/domain/AdapterConfig {
+	public abstract fun getProtocol ()Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public abstract fun metadata ()Ljava/util/Map;
+	public abstract fun missingFields ()Ljava/util/List;
+}
+
+public final class com/thesis/iotconnbench/core/domain/AdapterEvents {
+	public fun <init> (Lcom/thesis/iotconnbench/core/domain/ProtocolType;Lcom/thesis/iotconnbench/core/domain/EventSink;Lcom/thesis/iotconnbench/core/domain/MonotonicClock;Lcom/thesis/iotconnbench/core/domain/WallClock;)V
+	public final fun emit (Lcom/thesis/iotconnbench/core/domain/LifecycleKind;Ljava/lang/String;Ljava/lang/Long;Ljava/util/Map;)V
+	public static synthetic fun emit$default (Lcom/thesis/iotconnbench/core/domain/AdapterEvents;Lcom/thesis/iotconnbench/core/domain/LifecycleKind;Ljava/lang/String;Ljava/lang/Long;Ljava/util/Map;ILjava/lang/Object;)V
+}
+
+public final class com/thesis/iotconnbench/core/domain/AdapterException : java/lang/Exception {
+	public fun <init> (Lcom/thesis/iotconnbench/core/domain/ErrorCategory;Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Lcom/thesis/iotconnbench/core/domain/ErrorCategory;Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCategory ()Lcom/thesis/iotconnbench/core/domain/ErrorCategory;
+}
+
+public final class com/thesis/iotconnbench/core/domain/AdapterRegistry {
+	public fun <init> ()V
+	public final fun all ()Ljava/util/List;
+	public final fun capabilities ()Ljava/util/List;
+	public final fun get (Lcom/thesis/iotconnbench/core/domain/ProtocolType;)Lcom/thesis/iotconnbench/core/domain/ConnectivityAdapter;
+	public final fun register (Lcom/thesis/iotconnbench/core/domain/ConnectivityAdapter;)V
+	public final fun require (Lcom/thesis/iotconnbench/core/domain/ProtocolType;)Lcom/thesis/iotconnbench/core/domain/ConnectivityAdapter;
+}
+
+public final class com/thesis/iotconnbench/core/domain/BleAdapterConfig : com/thesis/iotconnbench/core/domain/AdapterConfig {
+	public static final field Companion Lcom/thesis/iotconnbench/core/domain/BleAdapterConfig$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZIJJLcom/thesis/iotconnbench/core/domain/BleReadMode;Ljava/lang/String;Lcom/thesis/iotconnbench/core/contract/CodecConfig;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZIJJLcom/thesis/iotconnbench/core/domain/BleReadMode;Ljava/lang/String;Lcom/thesis/iotconnbench/core/contract/CodecConfig;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component11 ()Lcom/thesis/iotconnbench/core/contract/CodecConfig;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Z
+	public final fun component6 ()I
+	public final fun component7 ()J
+	public final fun component8 ()J
+	public final fun component9 ()Lcom/thesis/iotconnbench/core/domain/BleReadMode;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZIJJLcom/thesis/iotconnbench/core/domain/BleReadMode;Ljava/lang/String;Lcom/thesis/iotconnbench/core/contract/CodecConfig;)Lcom/thesis/iotconnbench/core/domain/BleAdapterConfig;
+	public static synthetic fun copy$default (Lcom/thesis/iotconnbench/core/domain/BleAdapterConfig;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZIJJLcom/thesis/iotconnbench/core/domain/BleReadMode;Ljava/lang/String;Lcom/thesis/iotconnbench/core/contract/CodecConfig;ILjava/lang/Object;)Lcom/thesis/iotconnbench/core/domain/BleAdapterConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCodec ()Lcom/thesis/iotconnbench/core/contract/CodecConfig;
+	public final fun getCommandCharUuid ()Ljava/lang/String;
+	public final fun getConnectTimeoutMs ()J
+	public final fun getDeviceNameFilter ()Ljava/lang/String;
+	public fun getProtocol ()Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public final fun getReadMode ()Lcom/thesis/iotconnbench/core/domain/BleReadMode;
+	public final fun getRequestedMtu ()I
+	public final fun getResponseCharUuid ()Ljava/lang/String;
+	public final fun getScanTimeoutMs ()J
+	public final fun getServiceUuid ()Ljava/lang/String;
+	public final fun getStateCharUuid ()Ljava/lang/String;
+	public final fun getWriteWithResponse ()Z
+	public fun hashCode ()I
+	public fun metadata ()Ljava/util/Map;
+	public fun missingFields ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/thesis/iotconnbench/core/domain/BleAdapterConfig$Companion {
+	public final fun getUUID_RE ()Lkotlin/text/Regex;
+}
+
+public final class com/thesis/iotconnbench/core/domain/BleReadMode : java/lang/Enum {
+	public static final field COMMAND Lcom/thesis/iotconnbench/core/domain/BleReadMode;
+	public static final field GATT_READ Lcom/thesis/iotconnbench/core/domain/BleReadMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/thesis/iotconnbench/core/domain/BleReadMode;
+	public static fun values ()[Lcom/thesis/iotconnbench/core/domain/BleReadMode;
+}
+
+public final class com/thesis/iotconnbench/core/domain/ConnectReport {
+	public fun <init> (Ljava/util/Map;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/util/Map;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;Ljava/util/Map;)Lcom/thesis/iotconnbench/core/domain/ConnectReport;
+	public static synthetic fun copy$default (Lcom/thesis/iotconnbench/core/domain/ConnectReport;Ljava/util/Map;Ljava/util/Map;ILjava/lang/Object;)Lcom/thesis/iotconnbench/core/domain/ConnectReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDiagnostics ()Ljava/util/Map;
+	public final fun getPhasesNs ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/thesis/iotconnbench/core/domain/ConnectionState : java/lang/Enum {
+	public static final field CONNECTED Lcom/thesis/iotconnbench/core/domain/ConnectionState;
+	public static final field CONNECTING Lcom/thesis/iotconnbench/core/domain/ConnectionState;
+	public static final field DISCONNECTED Lcom/thesis/iotconnbench/core/domain/ConnectionState;
+	public static final field DISCONNECTING Lcom/thesis/iotconnbench/core/domain/ConnectionState;
+	public static final field DISCOVERING Lcom/thesis/iotconnbench/core/domain/ConnectionState;
+	public static final field ERROR Lcom/thesis/iotconnbench/core/domain/ConnectionState;
+	public static final field IDLE Lcom/thesis/iotconnbench/core/domain/ConnectionState;
+	public static final field RECONNECTING Lcom/thesis/iotconnbench/core/domain/ConnectionState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/thesis/iotconnbench/core/domain/ConnectionState;
+	public static fun values ()[Lcom/thesis/iotconnbench/core/domain/ConnectionState;
+}
+
+public abstract interface class com/thesis/iotconnbench/core/domain/ConnectivityAdapter {
+	public abstract fun configMetadata ()Ljava/util/Map;
+	public abstract fun connect (Lcom/thesis/iotconnbench/core/domain/DeviceDescriptor;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun disconnect (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun discover (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun dispose (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun execute (Lcom/thesis/iotconnbench/core/domain/OperationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getCapabilities ()Lcom/thesis/iotconnbench/core/domain/AdapterCapabilities;
+	public abstract fun getProtocol ()Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public abstract fun initialize (Lcom/thesis/iotconnbench/core/domain/AdapterConfig;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun observeState ()Lkotlinx/coroutines/flow/StateFlow;
+}
+
+public final class com/thesis/iotconnbench/core/domain/DeviceDescriptor {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Set;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/Integer;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)Lcom/thesis/iotconnbench/core/domain/DeviceDescriptor;
+	public static synthetic fun copy$default (Lcom/thesis/iotconnbench/core/domain/DeviceDescriptor;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;ILjava/lang/Object;)Lcom/thesis/iotconnbench/core/domain/DeviceDescriptor;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAddress ()Ljava/lang/String;
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getFirmwareVersion ()Ljava/lang/String;
+	public final fun getHardwareIdentity ()Ljava/lang/String;
+	public final fun getLogicalId ()Ljava/lang/String;
+	public final fun getRssiDbm ()Ljava/lang/Integer;
+	public final fun getSupportedProtocols ()Ljava/util/Set;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/thesis/iotconnbench/core/domain/ErrorCategory : java/lang/Enum {
+	public static final field CANCELLED Lcom/thesis/iotconnbench/core/domain/ErrorCategory;
+	public static final field DEVICE_REJECTED Lcom/thesis/iotconnbench/core/domain/ErrorCategory;
+	public static final field DISCONNECTED_IN_FLIGHT Lcom/thesis/iotconnbench/core/domain/ErrorCategory;
+	public static final field INTERNAL Lcom/thesis/iotconnbench/core/domain/ErrorCategory;
+	public static final field NONE Lcom/thesis/iotconnbench/core/domain/ErrorCategory;
+	public static final field NOT_CONFIGURED Lcom/thesis/iotconnbench/core/domain/ErrorCategory;
+	public static final field NOT_CONNECTED Lcom/thesis/iotconnbench/core/domain/ErrorCategory;
+	public static final field PERMISSION_DENIED Lcom/thesis/iotconnbench/core/domain/ErrorCategory;
+	public static final field PROTOCOL_ERROR Lcom/thesis/iotconnbench/core/domain/ErrorCategory;
+	public static final field TIMEOUT Lcom/thesis/iotconnbench/core/domain/ErrorCategory;
+	public static final field UNAVAILABLE Lcom/thesis/iotconnbench/core/domain/ErrorCategory;
+	public static final field UNSUPPORTED Lcom/thesis/iotconnbench/core/domain/ErrorCategory;
+	public static final field VALIDATION_FAILED Lcom/thesis/iotconnbench/core/domain/ErrorCategory;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/thesis/iotconnbench/core/domain/ErrorCategory;
+	public static fun values ()[Lcom/thesis/iotconnbench/core/domain/ErrorCategory;
+}
+
+public abstract interface class com/thesis/iotconnbench/core/domain/EventSink {
+	public abstract fun emit (Lcom/thesis/iotconnbench/core/domain/LifecycleEvent;)V
+}
+
+public final class com/thesis/iotconnbench/core/domain/ExecutionMode : java/lang/Enum {
+	public static final field HARDWARE Lcom/thesis/iotconnbench/core/domain/ExecutionMode;
+	public static final field SIMULATED Lcom/thesis/iotconnbench/core/domain/ExecutionMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/thesis/iotconnbench/core/domain/ExecutionMode;
+	public static fun values ()[Lcom/thesis/iotconnbench/core/domain/ExecutionMode;
+}
+
+public final class com/thesis/iotconnbench/core/domain/JvmMonotonicClock : com/thesis/iotconnbench/core/domain/MonotonicClock {
+	public static final field INSTANCE Lcom/thesis/iotconnbench/core/domain/JvmMonotonicClock;
+	public fun nowNs ()J
+}
+
+public final class com/thesis/iotconnbench/core/domain/LifecycleEvent {
+	public fun <init> (Lcom/thesis/iotconnbench/core/domain/ProtocolType;Lcom/thesis/iotconnbench/core/domain/LifecycleKind;JJLjava/lang/Long;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Lcom/thesis/iotconnbench/core/domain/ProtocolType;Lcom/thesis/iotconnbench/core/domain/LifecycleKind;JJLjava/lang/Long;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public final fun component2 ()Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public final fun component3 ()J
+	public final fun component4 ()J
+	public final fun component5 ()Ljava/lang/Long;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/util/Map;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Lcom/thesis/iotconnbench/core/domain/ProtocolType;Lcom/thesis/iotconnbench/core/domain/LifecycleKind;JJLjava/lang/Long;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;)Lcom/thesis/iotconnbench/core/domain/LifecycleEvent;
+	public static synthetic fun copy$default (Lcom/thesis/iotconnbench/core/domain/LifecycleEvent;Lcom/thesis/iotconnbench/core/domain/ProtocolType;Lcom/thesis/iotconnbench/core/domain/LifecycleKind;JJLjava/lang/Long;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/thesis/iotconnbench/core/domain/LifecycleEvent;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributes ()Ljava/util/Map;
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getDurationNs ()Ljava/lang/Long;
+	public final fun getKind ()Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public final fun getProtocol ()Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public final fun getRunId ()Ljava/lang/String;
+	public final fun getSessionId ()Ljava/lang/String;
+	public final fun getTNs ()J
+	public final fun getWallTimeMs ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/thesis/iotconnbench/core/domain/LifecycleKind : java/lang/Enum {
+	public static final field COMMISSIONED Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field COMMISSIONING_FAILED Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field COMMISSIONING_STARTED Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field CONNECTED Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field CONNECT_STARTED Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field DISCONNECTED Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field DUPLICATE_RESPONSE Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field ERROR Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field INITIALIZED Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field MTU_NEGOTIATED Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field NOTIFICATIONS_ENABLED Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field OPERATOR_NOTE Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field PATH_SWITCH Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field RECONNECTED Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field RECONNECT_STARTED Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field RETAINED_IGNORED Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field RUN_CANCELLED Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field RUN_FINISHED Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field RUN_STARTED Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field SCAN_COMPLETED Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field SCAN_STARTED Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field SELECTION_DECISION Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field SERVICES_DISCOVERED Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field STALE_CALLBACK Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field STATE_REPORT Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field SUBSCRIPTION_ESTABLISHED Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field SUBSCRIPTION_LOST Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static final field UNMATCHED_RESPONSE Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+	public static fun values ()[Lcom/thesis/iotconnbench/core/domain/LifecycleKind;
+}
+
+public final class com/thesis/iotconnbench/core/domain/LogicalPayload {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Long;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ljava/lang/Long;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Long;
+	public final fun component2 ()Ljava/lang/Integer;
+	public final fun copy (Ljava/lang/Long;Ljava/lang/Integer;)Lcom/thesis/iotconnbench/core/domain/LogicalPayload;
+	public static synthetic fun copy$default (Lcom/thesis/iotconnbench/core/domain/LogicalPayload;Ljava/lang/Long;Ljava/lang/Integer;ILjava/lang/Object;)Lcom/thesis/iotconnbench/core/domain/LogicalPayload;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTargetSizeBytes ()Ljava/lang/Integer;
+	public final fun getValue ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/thesis/iotconnbench/core/domain/MatterAdapterConfig : com/thesis/iotconnbench/core/domain/AdapterConfig {
+	public fun <init> ()V
+	public fun <init> (JIJJLcom/thesis/iotconnbench/core/domain/MatterValueType;Lcom/thesis/iotconnbench/core/domain/MatterWriteMode;JII)V
+	public synthetic fun <init> (JIJJLcom/thesis/iotconnbench/core/domain/MatterValueType;Lcom/thesis/iotconnbench/core/domain/MatterWriteMode;JIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()I
+	public final fun component3 ()J
+	public final fun component4 ()J
+	public final fun component5 ()Lcom/thesis/iotconnbench/core/domain/MatterValueType;
+	public final fun component6 ()Lcom/thesis/iotconnbench/core/domain/MatterWriteMode;
+	public final fun component7 ()J
+	public final fun component8 ()I
+	public final fun component9 ()I
+	public final fun copy (JIJJLcom/thesis/iotconnbench/core/domain/MatterValueType;Lcom/thesis/iotconnbench/core/domain/MatterWriteMode;JII)Lcom/thesis/iotconnbench/core/domain/MatterAdapterConfig;
+	public static synthetic fun copy$default (Lcom/thesis/iotconnbench/core/domain/MatterAdapterConfig;JIJJLcom/thesis/iotconnbench/core/domain/MatterValueType;Lcom/thesis/iotconnbench/core/domain/MatterWriteMode;JIIILjava/lang/Object;)Lcom/thesis/iotconnbench/core/domain/MatterAdapterConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributeId ()J
+	public final fun getClusterId ()J
+	public final fun getEndpointId ()I
+	public final fun getInteractionTimeoutMs ()J
+	public final fun getNodeId ()J
+	public fun getProtocol ()Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public final fun getSubscribeMaxIntervalS ()I
+	public final fun getSubscribeMinIntervalS ()I
+	public final fun getValueType ()Lcom/thesis/iotconnbench/core/domain/MatterValueType;
+	public final fun getWriteMode ()Lcom/thesis/iotconnbench/core/domain/MatterWriteMode;
+	public fun hashCode ()I
+	public fun metadata ()Ljava/util/Map;
+	public fun missingFields ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/thesis/iotconnbench/core/domain/MatterValueType : java/lang/Enum {
+	public static final field BOOLEAN Lcom/thesis/iotconnbench/core/domain/MatterValueType;
+	public static final field INT16 Lcom/thesis/iotconnbench/core/domain/MatterValueType;
+	public static final field INT32 Lcom/thesis/iotconnbench/core/domain/MatterValueType;
+	public static final field UINT16 Lcom/thesis/iotconnbench/core/domain/MatterValueType;
+	public static final field UINT32 Lcom/thesis/iotconnbench/core/domain/MatterValueType;
+	public static final field UINT8 Lcom/thesis/iotconnbench/core/domain/MatterValueType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/thesis/iotconnbench/core/domain/MatterValueType;
+	public static fun values ()[Lcom/thesis/iotconnbench/core/domain/MatterValueType;
+}
+
+public final class com/thesis/iotconnbench/core/domain/MatterWriteMode : java/lang/Enum {
+	public static final field INVOKE_ONOFF Lcom/thesis/iotconnbench/core/domain/MatterWriteMode;
+	public static final field WRITE_ATTRIBUTE Lcom/thesis/iotconnbench/core/domain/MatterWriteMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/thesis/iotconnbench/core/domain/MatterWriteMode;
+	public static fun values ()[Lcom/thesis/iotconnbench/core/domain/MatterWriteMode;
+}
+
+public abstract interface class com/thesis/iotconnbench/core/domain/MonotonicClock {
+	public abstract fun nowNs ()J
+}
+
+public final class com/thesis/iotconnbench/core/domain/MqttAdapterConfig : com/thesis/iotconnbench/core/domain/AdapterConfig {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;IZLjava/lang/String;IZJLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;ZZZLcom/thesis/iotconnbench/core/contract/CodecConfig;)V
+	public synthetic fun <init> (Ljava/lang/String;IZLjava/lang/String;IZJLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;ZZZLcom/thesis/iotconnbench/core/contract/CodecConfig;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component11 ()I
+	public final fun component12 ()Ljava/lang/String;
+	public final fun component13 ()Z
+	public final fun component14 ()Z
+	public final fun component15 ()Z
+	public final fun component16 ()Lcom/thesis/iotconnbench/core/contract/CodecConfig;
+	public final fun component2 ()I
+	public final fun component3 ()Z
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()I
+	public final fun component6 ()Z
+	public final fun component7 ()J
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;IZLjava/lang/String;IZJLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;ZZZLcom/thesis/iotconnbench/core/contract/CodecConfig;)Lcom/thesis/iotconnbench/core/domain/MqttAdapterConfig;
+	public static synthetic fun copy$default (Lcom/thesis/iotconnbench/core/domain/MqttAdapterConfig;Ljava/lang/String;IZLjava/lang/String;IZJLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;ZZZLcom/thesis/iotconnbench/core/contract/CodecConfig;ILjava/lang/Object;)Lcom/thesis/iotconnbench/core/domain/MqttAdapterConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAckTopic ()Ljava/lang/String;
+	public final fun getAllowInsecureLab ()Z
+	public final fun getCleanStart ()Z
+	public final fun getClientId ()Ljava/lang/String;
+	public final fun getCodec ()Lcom/thesis/iotconnbench/core/contract/CodecConfig;
+	public final fun getCommandTopic ()Ljava/lang/String;
+	public final fun getHasStoredPassword ()Z
+	public final fun getHost ()Ljava/lang/String;
+	public final fun getKeepAliveSeconds ()I
+	public final fun getPort ()I
+	public fun getProtocol ()Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public final fun getQos ()I
+	public final fun getSessionExpirySeconds ()J
+	public final fun getStateTopic ()Ljava/lang/String;
+	public final fun getUseMqtt5RequestResponse ()Z
+	public final fun getUseTls ()Z
+	public final fun getUsername ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun metadata ()Ljava/util/Map;
+	public fun missingFields ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/thesis/iotconnbench/core/domain/OperationRequest {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/thesis/iotconnbench/core/domain/OperationType;Lcom/thesis/iotconnbench/core/domain/LogicalPayload;Lcom/thesis/iotconnbench/core/domain/ProtocolType;JLjava/lang/String;Ljava/lang/String;IZ)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Z
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lcom/thesis/iotconnbench/core/domain/OperationType;
+	public final fun component4 ()Lcom/thesis/iotconnbench/core/domain/LogicalPayload;
+	public final fun component5 ()Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public final fun component6 ()J
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()I
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcom/thesis/iotconnbench/core/domain/OperationType;Lcom/thesis/iotconnbench/core/domain/LogicalPayload;Lcom/thesis/iotconnbench/core/domain/ProtocolType;JLjava/lang/String;Ljava/lang/String;IZ)Lcom/thesis/iotconnbench/core/domain/OperationRequest;
+	public static synthetic fun copy$default (Lcom/thesis/iotconnbench/core/domain/OperationRequest;Ljava/lang/String;Ljava/lang/String;Lcom/thesis/iotconnbench/core/domain/OperationType;Lcom/thesis/iotconnbench/core/domain/LogicalPayload;Lcom/thesis/iotconnbench/core/domain/ProtocolType;JLjava/lang/String;Ljava/lang/String;IZILjava/lang/Object;)Lcom/thesis/iotconnbench/core/domain/OperationRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLogicalDeviceId ()Ljava/lang/String;
+	public final fun getOperationId ()Ljava/lang/String;
+	public final fun getPayload ()Lcom/thesis/iotconnbench/core/domain/LogicalPayload;
+	public final fun getProtocol ()Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public final fun getRunId ()Ljava/lang/String;
+	public final fun getSequence ()I
+	public final fun getSessionId ()Ljava/lang/String;
+	public final fun getTimeoutMs ()J
+	public final fun getType ()Lcom/thesis/iotconnbench/core/domain/OperationType;
+	public final fun getWarmup ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/thesis/iotconnbench/core/domain/OperationResult {
+	public static final field Companion Lcom/thesis/iotconnbench/core/domain/OperationResult$Companion;
+	public fun <init> (Ljava/lang/String;Lcom/thesis/iotconnbench/core/domain/ProtocolType;ZLcom/thesis/iotconnbench/core/domain/ErrorCategory;JJLjava/lang/Long;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/thesis/iotconnbench/core/domain/ProtocolType;ZLcom/thesis/iotconnbench/core/domain/ErrorCategory;JJLjava/lang/Long;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/Integer;
+	public final fun component11 ()Ljava/util/Map;
+	public final fun component2 ()Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public final fun component3 ()Z
+	public final fun component4 ()Lcom/thesis/iotconnbench/core/domain/ErrorCategory;
+	public final fun component5 ()J
+	public final fun component6 ()J
+	public final fun component7 ()Ljava/lang/Long;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/Integer;
+	public final fun copy (Ljava/lang/String;Lcom/thesis/iotconnbench/core/domain/ProtocolType;ZLcom/thesis/iotconnbench/core/domain/ErrorCategory;JJLjava/lang/Long;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/util/Map;)Lcom/thesis/iotconnbench/core/domain/OperationResult;
+	public static synthetic fun copy$default (Lcom/thesis/iotconnbench/core/domain/OperationResult;Ljava/lang/String;Lcom/thesis/iotconnbench/core/domain/ProtocolType;ZLcom/thesis/iotconnbench/core/domain/ErrorCategory;JJLjava/lang/Long;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/util/Map;ILjava/lang/Object;)Lcom/thesis/iotconnbench/core/domain/OperationResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDiagnostics ()Ljava/util/Map;
+	public final fun getErrorCategory ()Lcom/thesis/iotconnbench/core/domain/ErrorCategory;
+	public final fun getErrorDetail ()Ljava/lang/String;
+	public final fun getOperationId ()Ljava/lang/String;
+	public final fun getProtocol ()Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public final fun getRequestBytes ()Ljava/lang/Integer;
+	public final fun getResponseBytes ()Ljava/lang/Integer;
+	public final fun getResponseValue ()Ljava/lang/Long;
+	public final fun getRttNs ()Ljava/lang/Long;
+	public final fun getSuccess ()Z
+	public final fun getTEndNs ()J
+	public final fun getTStartNs ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/thesis/iotconnbench/core/domain/OperationResult$Companion {
+	public final fun failure (Lcom/thesis/iotconnbench/core/domain/OperationRequest;Lcom/thesis/iotconnbench/core/domain/ErrorCategory;JJLjava/lang/String;Ljava/util/Map;)Lcom/thesis/iotconnbench/core/domain/OperationResult;
+	public static synthetic fun failure$default (Lcom/thesis/iotconnbench/core/domain/OperationResult$Companion;Lcom/thesis/iotconnbench/core/domain/OperationRequest;Lcom/thesis/iotconnbench/core/domain/ErrorCategory;JJLjava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lcom/thesis/iotconnbench/core/domain/OperationResult;
+}
+
+public final class com/thesis/iotconnbench/core/domain/OperationType : java/lang/Enum {
+	public static final field READ_STATE Lcom/thesis/iotconnbench/core/domain/OperationType;
+	public static final field SUBSCRIBE_STATE Lcom/thesis/iotconnbench/core/domain/OperationType;
+	public static final field WRITE_STATE Lcom/thesis/iotconnbench/core/domain/OperationType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/thesis/iotconnbench/core/domain/OperationType;
+	public static fun values ()[Lcom/thesis/iotconnbench/core/domain/OperationType;
+}
+
+public final class com/thesis/iotconnbench/core/domain/ProtocolType : java/lang/Enum {
+	public static final field BLE Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public static final field MATTER Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public static final field MQTT_V5 Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public static fun values ()[Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+}
+
+public final class com/thesis/iotconnbench/core/domain/SystemWallClock : com/thesis/iotconnbench/core/domain/WallClock {
+	public static final field INSTANCE Lcom/thesis/iotconnbench/core/domain/SystemWallClock;
+	public fun nowMs ()J
+}
+
+public abstract interface class com/thesis/iotconnbench/core/domain/WallClock {
+	public abstract fun nowMs ()J
+}
+
+public final class com/thesis/iotconnbench/core/select/FixedPolicy : com/thesis/iotconnbench/core/select/SelectionPolicy {
+	public fun <init> (Lcom/thesis/iotconnbench/core/domain/ProtocolType;)V
+	public fun getMode ()Lcom/thesis/iotconnbench/core/select/SelectionMode;
+	public fun onOutcome (Lcom/thesis/iotconnbench/core/domain/ProtocolType;ZLjava/lang/Long;)V
+	public fun select (Lcom/thesis/iotconnbench/core/select/SelectionContext;)Lcom/thesis/iotconnbench/core/select/SelectionDecision;
+}
+
+public abstract interface class com/thesis/iotconnbench/core/select/ModelBasedSelector : com/thesis/iotconnbench/core/select/SelectionPolicy {
+	public abstract fun getModelProvenance ()Ljava/lang/String;
+}
+
+public final class com/thesis/iotconnbench/core/select/ModelBasedSelector$DefaultImpls {
+	public static fun onOutcome (Lcom/thesis/iotconnbench/core/select/ModelBasedSelector;Lcom/thesis/iotconnbench/core/domain/ProtocolType;ZLjava/lang/Long;)V
+}
+
+public final class com/thesis/iotconnbench/core/select/NaiveFailoverPolicy : com/thesis/iotconnbench/core/select/SelectionPolicy {
+	public fun <init> (Ljava/util/List;)V
+	public fun getMode ()Lcom/thesis/iotconnbench/core/select/SelectionMode;
+	public fun onOutcome (Lcom/thesis/iotconnbench/core/domain/ProtocolType;ZLjava/lang/Long;)V
+	public fun select (Lcom/thesis/iotconnbench/core/select/SelectionContext;)Lcom/thesis/iotconnbench/core/select/SelectionDecision;
+}
+
+public final class com/thesis/iotconnbench/core/select/PathState {
+	public fun <init> (Lcom/thesis/iotconnbench/core/domain/ProtocolType;Lcom/thesis/iotconnbench/core/domain/ConnectionState;Ljava/lang/Boolean;Ljava/lang/Long;I)V
+	public final fun component1 ()Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public final fun component2 ()Lcom/thesis/iotconnbench/core/domain/ConnectionState;
+	public final fun component3 ()Ljava/lang/Boolean;
+	public final fun component4 ()Ljava/lang/Long;
+	public final fun component5 ()I
+	public final fun copy (Lcom/thesis/iotconnbench/core/domain/ProtocolType;Lcom/thesis/iotconnbench/core/domain/ConnectionState;Ljava/lang/Boolean;Ljava/lang/Long;I)Lcom/thesis/iotconnbench/core/select/PathState;
+	public static synthetic fun copy$default (Lcom/thesis/iotconnbench/core/select/PathState;Lcom/thesis/iotconnbench/core/domain/ProtocolType;Lcom/thesis/iotconnbench/core/domain/ConnectionState;Ljava/lang/Boolean;Ljava/lang/Long;IILjava/lang/Object;)Lcom/thesis/iotconnbench/core/select/PathState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConnection ()Lcom/thesis/iotconnbench/core/domain/ConnectionState;
+	public final fun getConsecutiveFailures ()I
+	public final fun getLastRttNs ()Ljava/lang/Long;
+	public final fun getLastSuccess ()Ljava/lang/Boolean;
+	public final fun getProtocol ()Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/thesis/iotconnbench/core/select/PolicyFactory {
+	public static final field INSTANCE Lcom/thesis/iotconnbench/core/select/PolicyFactory;
+	public final fun create (Lcom/thesis/iotconnbench/core/select/SelectionMode;Ljava/util/List;Lcom/thesis/iotconnbench/core/select/ModelBasedSelector;)Lcom/thesis/iotconnbench/core/select/SelectionPolicy;
+	public static synthetic fun create$default (Lcom/thesis/iotconnbench/core/select/PolicyFactory;Lcom/thesis/iotconnbench/core/select/SelectionMode;Ljava/util/List;Lcom/thesis/iotconnbench/core/select/ModelBasedSelector;ILjava/lang/Object;)Lcom/thesis/iotconnbench/core/select/SelectionPolicy;
+}
+
+public final class com/thesis/iotconnbench/core/select/SelectionContext {
+	public fun <init> (ILjava/util/List;Lcom/thesis/iotconnbench/core/domain/ProtocolType;J)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public final fun component4 ()J
+	public final fun copy (ILjava/util/List;Lcom/thesis/iotconnbench/core/domain/ProtocolType;J)Lcom/thesis/iotconnbench/core/select/SelectionContext;
+	public static synthetic fun copy$default (Lcom/thesis/iotconnbench/core/select/SelectionContext;ILjava/util/List;Lcom/thesis/iotconnbench/core/domain/ProtocolType;JILjava/lang/Object;)Lcom/thesis/iotconnbench/core/select/SelectionContext;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNowNs ()J
+	public final fun getPaths ()Ljava/util/List;
+	public final fun getPreviousSelection ()Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public final fun getSequence ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/thesis/iotconnbench/core/select/SelectionDecision {
+	public fun <init> (Lcom/thesis/iotconnbench/core/domain/ProtocolType;Ljava/lang/String;Ljava/util/Map;J)V
+	public final fun component1 ()Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()J
+	public final fun copy (Lcom/thesis/iotconnbench/core/domain/ProtocolType;Ljava/lang/String;Ljava/util/Map;J)Lcom/thesis/iotconnbench/core/select/SelectionDecision;
+	public static synthetic fun copy$default (Lcom/thesis/iotconnbench/core/select/SelectionDecision;Lcom/thesis/iotconnbench/core/domain/ProtocolType;Ljava/lang/String;Ljava/util/Map;JILjava/lang/Object;)Lcom/thesis/iotconnbench/core/select/SelectionDecision;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDecisionTimeNs ()J
+	public final fun getFeatures ()Ljava/util/Map;
+	public final fun getReason ()Ljava/lang/String;
+	public final fun getSelected ()Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/thesis/iotconnbench/core/select/SelectionMode : java/lang/Enum {
+	public static final field FIXED Lcom/thesis/iotconnbench/core/select/SelectionMode;
+	public static final field MODEL_BASED_SELECTOR Lcom/thesis/iotconnbench/core/select/SelectionMode;
+	public static final field NAIVE_FAILOVER Lcom/thesis/iotconnbench/core/select/SelectionMode;
+	public static final field ORACLE Lcom/thesis/iotconnbench/core/select/SelectionMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun isMultiPath ()Z
+	public static fun valueOf (Ljava/lang/String;)Lcom/thesis/iotconnbench/core/select/SelectionMode;
+	public static fun values ()[Lcom/thesis/iotconnbench/core/select/SelectionMode;
+}
+
+public abstract interface class com/thesis/iotconnbench/core/select/SelectionPolicy {
+	public abstract fun getMode ()Lcom/thesis/iotconnbench/core/select/SelectionMode;
+	public fun onOutcome (Lcom/thesis/iotconnbench/core/domain/ProtocolType;ZLjava/lang/Long;)V
+	public abstract fun select (Lcom/thesis/iotconnbench/core/select/SelectionContext;)Lcom/thesis/iotconnbench/core/select/SelectionDecision;
+}
+
+public final class com/thesis/iotconnbench/core/select/SelectionPolicy$DefaultImpls {
+	public static fun onOutcome (Lcom/thesis/iotconnbench/core/select/SelectionPolicy;Lcom/thesis/iotconnbench/core/domain/ProtocolType;ZLjava/lang/Long;)V
+}
+
+public final class com/thesis/iotconnbench/core/util/Json {
+	public static final field INSTANCE Lcom/thesis/iotconnbench/core/util/Json;
+	public final fun parse (Ljava/lang/String;)Ljava/lang/Object;
+	public final fun parseObject (Ljava/lang/String;)Ljava/util/Map;
+	public final fun quote (Ljava/lang/String;)Ljava/lang/String;
+	public final fun write (Ljava/lang/Object;)Ljava/lang/String;
+}
+
+public final class com/thesis/iotconnbench/core/util/Json$ParseException : java/lang/Exception {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class com/thesis/iotconnbench/platform/Permissions {
+	public static final field INSTANCE Lcom/thesis/iotconnbench/platform/Permissions;
+	public final fun bleGranted (Landroid/content/Context;)Z
+	public final fun bleRequired ()Ljava/util/List;
+	public final fun missing (Landroid/content/Context;Ljava/util/List;)Ljava/util/List;
+}
+
+public final class com/thesis/iotconnbench/platform/ble/BleGattAdapter : com/thesis/iotconnbench/core/domain/ConnectivityAdapter {
+	public static final field Companion Lcom/thesis/iotconnbench/platform/ble/BleGattAdapter$Companion;
+	public fun <init> (Landroid/content/Context;Lcom/thesis/iotconnbench/core/domain/MonotonicClock;Lcom/thesis/iotconnbench/core/domain/AdapterEvents;)V
+	public fun configMetadata ()Ljava/util/Map;
+	public fun connect (Lcom/thesis/iotconnbench/core/domain/DeviceDescriptor;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun disconnect (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun discover (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun dispose (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun execute (Lcom/thesis/iotconnbench/core/domain/OperationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getCapabilities ()Lcom/thesis/iotconnbench/core/domain/AdapterCapabilities;
+	public final fun getNegotiatedMtu ()I
+	public fun getProtocol ()Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public fun initialize (Lcom/thesis/iotconnbench/core/domain/AdapterConfig;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun observeState ()Lkotlinx/coroutines/flow/StateFlow;
+}
+
+public final class com/thesis/iotconnbench/platform/ble/BleGattAdapter$Companion {
+	public final fun getCCCD_UUID ()Ljava/util/UUID;
+}
+
+public final class com/thesis/iotconnbench/platform/matter/BleWifiCommissioning {
+	public fun <init> (JIJLjava/lang/String;Ljava/lang/String;J)V
+	public synthetic fun <init> (JIJLjava/lang/String;Ljava/lang/String;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()I
+	public final fun component3 ()J
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()J
+	public final fun copy (JIJLjava/lang/String;Ljava/lang/String;J)Lcom/thesis/iotconnbench/platform/matter/BleWifiCommissioning;
+	public static synthetic fun copy$default (Lcom/thesis/iotconnbench/platform/matter/BleWifiCommissioning;JIJLjava/lang/String;Ljava/lang/String;JILjava/lang/Object;)Lcom/thesis/iotconnbench/platform/matter/BleWifiCommissioning;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDiscriminator ()I
+	public final fun getNodeId ()J
+	public final fun getScanTimeoutMs ()J
+	public final fun getSetupPinCode ()J
+	public final fun getSsid ()Ljava/lang/String;
+	public final fun getWifiPassword ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/thesis/iotconnbench/platform/matter/CommissioningResult {
+	public fun <init> (ZJLjava/util/Map;Ljava/lang/String;Ljava/lang/Long;)V
+	public synthetic fun <init> (ZJLjava/util/Map;Ljava/lang/String;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()J
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/Long;
+	public final fun copy (ZJLjava/util/Map;Ljava/lang/String;Ljava/lang/Long;)Lcom/thesis/iotconnbench/platform/matter/CommissioningResult;
+	public static synthetic fun copy$default (Lcom/thesis/iotconnbench/platform/matter/CommissioningResult;ZJLjava/util/Map;Ljava/lang/String;Ljava/lang/Long;ILjava/lang/Object;)Lcom/thesis/iotconnbench/platform/matter/CommissioningResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getErrorCode ()Ljava/lang/Long;
+	public final fun getNodeId ()J
+	public final fun getPhasesNs ()Ljava/util/Map;
+	public final fun getSuccess ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/thesis/iotconnbench/platform/matter/MatterControl : com/thesis/iotconnbench/core/domain/ConnectivityAdapter {
+	public abstract fun commissionBleWifi (Lcom/thesis/iotconnbench/platform/matter/BleWifiCommissioning;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun commissionOnNetwork (Lcom/thesis/iotconnbench/platform/matter/OnNetworkCommissioning;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun controllerStatus ()Ljava/util/Map;
+}
+
+public final class com/thesis/iotconnbench/platform/matter/MatterFactory {
+	public static final field INSTANCE Lcom/thesis/iotconnbench/platform/matter/MatterFactory;
+	public final fun create (Landroid/content/Context;Lcom/thesis/iotconnbench/core/domain/MonotonicClock;Lcom/thesis/iotconnbench/core/domain/AdapterEvents;)Lcom/thesis/iotconnbench/platform/matter/MatterControl;
+}
+
+public final class com/thesis/iotconnbench/platform/matter/MatterImpl {
+	public static final field INSTANCE Lcom/thesis/iotconnbench/platform/matter/MatterImpl;
+	public final fun create (Landroid/content/Context;Lcom/thesis/iotconnbench/core/domain/MonotonicClock;Lcom/thesis/iotconnbench/core/domain/AdapterEvents;)Lcom/thesis/iotconnbench/platform/matter/MatterControl;
+}
+
+public final class com/thesis/iotconnbench/platform/matter/OnNetworkCommissioning {
+	public fun <init> (JLjava/lang/String;IIJ)V
+	public final fun component1 ()J
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()J
+	public final fun copy (JLjava/lang/String;IIJ)Lcom/thesis/iotconnbench/platform/matter/OnNetworkCommissioning;
+	public static synthetic fun copy$default (Lcom/thesis/iotconnbench/platform/matter/OnNetworkCommissioning;JLjava/lang/String;IIJILjava/lang/Object;)Lcom/thesis/iotconnbench/platform/matter/OnNetworkCommissioning;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDiscriminator ()I
+	public final fun getIpAddress ()Ljava/lang/String;
+	public final fun getNodeId ()J
+	public final fun getPort ()I
+	public final fun getSetupPinCode ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/thesis/iotconnbench/platform/mqtt/MqttV5Adapter : com/thesis/iotconnbench/core/domain/ConnectivityAdapter {
+	public fun <init> (Lcom/thesis/iotconnbench/core/domain/MonotonicClock;Lcom/thesis/iotconnbench/core/domain/AdapterEvents;Lkotlin/jvm/functions/Function0;)V
+	public fun configMetadata ()Ljava/util/Map;
+	public fun connect (Lcom/thesis/iotconnbench/core/domain/DeviceDescriptor;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun disconnect (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun discover (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun dispose (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun execute (Lcom/thesis/iotconnbench/core/domain/OperationRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getCapabilities ()Lcom/thesis/iotconnbench/core/domain/AdapterCapabilities;
+	public fun getProtocol ()Lcom/thesis/iotconnbench/core/domain/ProtocolType;
+	public fun initialize (Lcom/thesis/iotconnbench/core/domain/AdapterConfig;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun observeState ()Lkotlinx/coroutines/flow/StateFlow;
+}
+
+public final class e8/c/AbstractionDemo {
+	public static final field Companion Le8/c/AbstractionDemo$Companion;
+	public fun <init> (Lcom/thesis/iotconnbench/core/domain/AdapterRegistry;Lcom/thesis/iotconnbench/core/domain/MonotonicClock;Lcom/thesis/iotconnbench/core/select/SelectionPolicy;J)V
+	public synthetic fun <init> (Lcom/thesis/iotconnbench/core/domain/AdapterRegistry;Lcom/thesis/iotconnbench/core/domain/MonotonicClock;Lcom/thesis/iotconnbench/core/select/SelectionPolicy;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun connect (Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun readState (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun writeState (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class e8/c/AbstractionDemo$Companion {
+	public final fun multipath (Lcom/thesis/iotconnbench/core/domain/AdapterRegistry;Lcom/thesis/iotconnbench/core/domain/MonotonicClock;Ljava/util/List;)Le8/c/AbstractionDemo;
+	public final fun singlePath (Lcom/thesis/iotconnbench/core/domain/AdapterRegistry;Lcom/thesis/iotconnbench/core/domain/MonotonicClock;Lcom/thesis/iotconnbench/core/domain/ProtocolType;)Le8/c/AbstractionDemo;
+}
+
