@@ -12,5 +12,7 @@ class FailoverTest {
 
     @Test fun staysWhenOnlyFailedPathIsUp() = assertEquals(Path.BLE, Wire.nextPath(Path.BLE, setOf(Path.BLE)))
 
+    @Test fun failsOverToStubAfterMatter() = assertEquals(Path.STUB, Wire.nextPath(Path.MATTER, setOf(Path.BLE, Path.STUB)))
+
     @Test fun noPathWhenNothingIsUp() = assertNull(Wire.nextPath(Path.MQTT, emptySet()))
 }

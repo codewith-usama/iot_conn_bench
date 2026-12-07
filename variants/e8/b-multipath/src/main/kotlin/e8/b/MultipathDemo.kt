@@ -60,7 +60,7 @@ data class MultipathConfig(
     val opTimeoutMs: Long = 1_000,
 )
 
-enum class Path { BLE, MQTT, MATTER }
+enum class Path { BLE, MQTT, MATTER, STUB }
 
 enum class DemoError { NONE, TIMEOUT, NOT_CONNECTED, REJECTED, PROTOCOL_ERROR, LINK_LOST, NO_PATH }
 
@@ -116,6 +116,7 @@ class MultipathDemo(private val context: Context, private val cfg: MultipathConf
         if (connectBle()) up += Path.BLE
         if (connectMqtt()) up += Path.MQTT
         if (connectMatter()) up += Path.MATTER
+        up += Path.STUB // in-memory path, always available
         current = Path.values().firstOrNull { it in up }
         return up.toSet()
     }
@@ -131,6 +132,7 @@ class MultipathDemo(private val context: Context, private val cfg: MultipathConf
             Path.BLE -> bleCommand(op, value)
             Path.MQTT -> mqttCommand(op, value)
             Path.MATTER -> if (op == "WRITE_STATE") matterWrite(value ?: 0L) else matterRead()
+            Path.STUB -> stubCommand(op, value)
         }
         current = if (r.success) path else Wire.nextPath(path, up)
         return r
@@ -346,6 +348,15 @@ class MultipathDemo(private val context: Context, private val cfg: MultipathConf
             DiagnosticDataProviderImpl(context),
         )
         return ChipDeviceController(ControllerParams.newBuilder().setControllerVendorId(0xFFF1).build())
+    }
+
+    // ---------------- STUB ----------------
+    private var stubState = 0L
+
+    private fun stubCommand(op: String, value: Long?): DemoResult {
+        val t0 = SystemClock.elapsedRealtimeNanos()
+        if (op == "WRITE_STATE") stubState = value ?: 0L
+        return DemoResult(Path.STUB, true, if (op == "WRITE_STATE") null else stubState, SystemClock.elapsedRealtimeNanos() - t0, DemoError.NONE)
     }
 
     // ---------------- shared ack handling (BLE + MQTT) ----------------
