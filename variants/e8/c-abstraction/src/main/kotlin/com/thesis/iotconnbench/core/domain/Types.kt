@@ -7,7 +7,7 @@ package com.thesis.iotconnbench.core.domain
  * unit-tested on the JVM and reasoned about independently of the radio stacks.
  */
 
-enum class ProtocolType { BLE, MQTT_V5, MATTER }
+enum class ProtocolType { BLE, MQTT_V5, MATTER, STUB }
 
 enum class ConnectionState {
     IDLE, DISCOVERING, CONNECTING, CONNECTED, DISCONNECTING, DISCONNECTED, RECONNECTING, ERROR,

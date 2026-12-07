@@ -98,6 +98,16 @@ class ChecklistTest {
         assertEquals(BLE, d.writeState(1).protocol)
     }
 
+    @Test fun failsOverToStubAdapter() = runBlocking {
+        val stub = com.thesis.iotconnbench.platform.stub.StubAdapter(JvmMonotonicClock)
+        stub.connect(DeviceDescriptor("stub", "stub", setOf(ProtocolType.STUB)))
+        val d = AbstractionDemo.multipath(
+            AdapterRegistry().apply { register(Fake(BLE, ok = false)); register(stub) }, JvmMonotonicClock, listOf(BLE, ProtocolType.STUB),
+        )
+        d.writeState(1)
+        assertEquals(ProtocolType.STUB, d.writeState(1).protocol)
+    }
+
     @Test fun noPathWhenNothingIsUp() = runBlocking {
         val r = demo(Fake(BLE, up = false), Fake(MQTT_V5, up = false), Fake(MATTER, up = false)).writeState(1)
         assertEquals(ErrorCategory.NOT_CONNECTED, r.errorCategory)
