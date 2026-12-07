@@ -80,6 +80,8 @@ class MqttDemo(private val cfg: MqttDemoConfig) {
 
     suspend fun readState(): MqttResult = command("READ_STATE", null)
 
+    suspend fun toggleState(): MqttResult = command("TOGGLE_STATE", null)
+
     suspend fun disconnect() {
         connected = false
         runCatching { client?.disconnect()?.await() }

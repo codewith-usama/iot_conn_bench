@@ -61,6 +61,17 @@ class MatterDemo(private val context: Context, private val cfg: MatterDemoConfig
         return finish(t0, done) { null } // an invoke response carries no state value
     }
 
+    suspend fun toggleState(): MatterResult {
+        val cluster = cluster() ?: return MatterResult(false, null, null, MatterError.NOT_CONNECTED)
+        val done = CompletableDeferred<Result<Long>>()
+        val t0 = SystemClock.elapsedRealtimeNanos()
+        cluster.toggle(object : ChipClusters.DefaultClusterCallback {
+            override fun onSuccess() { done.complete(Result.success(SystemClock.elapsedRealtimeNanos())) }
+            override fun onError(error: Exception) { done.complete(Result.failure(error)) }
+        })
+        return finish(t0, done) { null }
+    }
+
     suspend fun readState(): MatterResult {
         val cluster = cluster() ?: return MatterResult(false, null, null, MatterError.NOT_CONNECTED)
         val done = CompletableDeferred<Result<Long>>()

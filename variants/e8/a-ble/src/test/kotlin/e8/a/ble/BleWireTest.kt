@@ -32,4 +32,9 @@ class BleWireTest {
     @Test fun garbageIsNotAnAck() {
         assertNull(BleWire.decodeAck("not json".toByteArray()))
     }
+
+    @Test fun encodesToggleWithoutValue() {
+        val o = JSONObject(BleWire.encode("op-3", "TOGGLE_STATE", null).toString(Charsets.UTF_8))
+        assertEquals("TOGGLE_STATE", o.getString("op")); assertFalse(o.has("v"))
+    }
 }

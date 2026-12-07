@@ -92,6 +92,8 @@ class BleDemo(private val context: Context, private val cfg: BleDemoConfig) {
 
     suspend fun readState(): BleResult = command("READ_STATE", null)
 
+    suspend fun toggleState(): BleResult = command("TOGGLE_STATE", null)
+
     fun disconnect() {
         connected = false
         gatt?.close()
