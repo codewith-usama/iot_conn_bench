@@ -1,0 +1,9 @@
+hardware debug APK 261277497 bytes
+  public static final boolean SIL_MODE = false;
+     3471  01-01-1981 01:01   assets/selector/frozen_selector.json
+asset identical to analysis_out/selector/frozen_selector.json
+TreeSelectorPolicy in dex: 10
+SelectorModelStore in dex: 17
+SimulatedPathAdapter in dex: 0
+E7Harness in dex: 0
+SIL asset identical

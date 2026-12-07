@@ -39,6 +39,7 @@ class ResearchChannel(private val activity: Activity, messenger: BinaryMessenger
     private val methods = MethodChannel(messenger, "iotconnbench/api")
     private var pendingPermission: MethodChannel.Result? = null
     private var pendingExport: Pair<String, MethodChannel.Result>? = null
+    private var pendingModelImport: MethodChannel.Result? = null
 
     init {
         methods.setMethodCallHandler(this)
@@ -69,6 +70,10 @@ class ResearchChannel(private val activity: Activity, messenger: BinaryMessenger
                         "endSession" -> { service.endSession(); true }
                         "startRun" -> service.startRun(args["config"] as Map<String, Any?>)
                         "cancelRun" -> { service.cancelRun(); true }
+                        "getSelectorModel" -> service.selectorModels.status()
+                        "useBundledSelectorModel" -> service.selectorModels.useBundled()
+                        // With "json": import that text (scripts); without: let the operator pick a file (Setup).
+                        "importSelectorModel" -> (args["json"] as? String)?.let { service.selectorModels.import(it) } ?: NEEDS_ACTIVITY
                         "listSessions" -> service.sessions()
                         "listRuns" -> service.runs(args["sessionId"] as String?)
                         "runDetails" -> service.runDetails(args["runId"] as String)
@@ -113,6 +118,14 @@ class ResearchChannel(private val activity: Activity, messenger: BinaryMessenger
                 pendingExport = sessionId to result
                 activity.startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), REQ_EXPORT_TREE)
             }
+            "importSelectorModel" -> {
+                pendingModelImport = result
+                activity.startActivityForResult(
+                    Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
+                        .putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/json", "text/plain", "application/octet-stream")),
+                    REQ_IMPORT_MODEL,
+                )
+            }
             "setKeepScreenOn" -> {
                 if (args["on"] == true) activity.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                 else activity.window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -129,6 +142,26 @@ class ResearchChannel(private val activity: Activity, messenger: BinaryMessenger
     }
 
     fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?): Boolean {
+        if (requestCode == REQ_IMPORT_MODEL) {
+            val result = pendingModelImport ?: return true
+            pendingModelImport = null
+            val uri = if (resultCode == Activity.RESULT_OK) data?.data else null
+            if (uri == null) { result.success(null); return true } // operator cancelled
+            scope.launch {
+                try {
+                    result.success(withContext(Dispatchers.IO) {
+                        val text = activity.contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }
+                            ?: throw IllegalArgumentException("Could not read the selected file")
+                        service.selectorModels.import(text)
+                    })
+                } catch (e: IllegalArgumentException) {
+                    result.error("INVALID_ARGUMENT", e.message, null)
+                } catch (e: Exception) {
+                    result.error("IMPORT_FAILED", e.toString(), null)
+                }
+            }
+            return true
+        }
         if (requestCode != REQ_EXPORT_TREE) return false
         val (sessionId, result) = pendingExport ?: return true
         pendingExport = null
@@ -153,5 +186,6 @@ class ResearchChannel(private val activity: Activity, messenger: BinaryMessenger
         private val NEEDS_ACTIVITY = Any()
         private const val REQ_PERMISSIONS = 4101
         private const val REQ_EXPORT_TREE = 4102
+        private const val REQ_IMPORT_MODEL = 4103
     }
 }

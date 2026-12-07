@@ -1,0 +1,5 @@
+legacy text-only model -> rejected: importSelectorModel: INVALID_ARGUMENT: Selector model rejected: no structured "tree" (only rules_text): re-export with the current tools/analysis/sil_selector.py
+not JSON -> rejected: importSelectorModel: INVALID_ARGUMENT: Selector model rejected: not a JSON object
+status after rejects: {'loaded': True, 'version': 'tree-b4faa1f35439', 'source': 'bundled asset selector/frozen_selector.json'}
+import good -> {'loaded': True, 'version': 'tree-b4faa1f35439', 'source': 'imported'}
+use bundled -> {'loaded': True, 'version': 'tree-b4faa1f35439', 'source': 'bundled asset selector/frozen_selector.json'}

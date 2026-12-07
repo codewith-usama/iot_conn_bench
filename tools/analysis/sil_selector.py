@@ -6,6 +6,13 @@ Input : one or more *.records.csv exports from FIXED-mode runs that measure seve
         known at every round and the policies can be replayed counterfactually).
 Output: <out>/selector_report.md, selector_rounds.csv, frozen_selector.json
 
+frozen_selector.json carries the final tree twice: as text (rules_text, for reading) and as structured
+JSON ("tree": nested split/leaf nodes, for the app's online MODEL_BASED_SELECTOR). Split semantics are
+scikit-learn's: go left iff float32(x[feature]) <= threshold. "model_version" is a hash of the model
+content (features, classes, tree, window, penalty), so the same model always has the same version.
+selector_rounds.csv gains pred_FROZEN_TREE: the frozen tree's own (in-sample) predictions, used by
+the app's unit tests to check that the Kotlin evaluator matches scikit-learn.
+
 Policies compared (replayed on the same rounds):
   FIXED_<path>      always that path
   NAIVE_FAILOVER    stay on the current path until it fails, then move to the next in priority order
@@ -20,7 +27,7 @@ labels and scored on the held-out one. Features use only information available B
 
 SIL data trains the pipeline, not the thesis selector: the models learn the injected profiles.
 """
-import argparse, json, pathlib, sys
+import argparse, hashlib, json, pathlib, sys
 import numpy as np, pandas as pd
 
 ap = argparse.ArgumentParser()
@@ -120,9 +127,34 @@ res = pd.DataFrame([{"cond": c, "policy": pol, **score(R[R.cond == c], pol)} for
 
 # ---- freeze the final tree on all data (for implementation as Kotlin rules) -------------
 final = DecisionTreeClassifier(max_depth=3, min_samples_leaf=5, random_state=0).fit(R[feat_cols], R.oracle)
-frozen = {"model": "DecisionTreeClassifier", "max_depth": 3, "features": feat_cols, "classes": list(final.classes_),
+
+
+def tree_json(clf, names):
+    """Nested JSON of a fitted sklearn tree: split nodes and leaves (class = argmax of the leaf's value)."""
+    t = clf.tree_
+    def node(i):
+        if t.children_left[i] == t.children_right[i]:  # leaf
+            return {"leaf": True, "class": str(clf.classes_[int(np.argmax(t.value[i][0]))]), "samples": int(t.n_node_samples[i])}
+        return {"feature": names[t.feature[i]], "feature_index": int(t.feature[i]), "threshold": float(t.threshold[i]),
+                "samples": int(t.n_node_samples[i]), "left": node(t.children_left[i]), "right": node(t.children_right[i])}
+    return node(0)
+
+
+tree = tree_json(final, feat_cols)
+core = {"features": feat_cols, "classes": [str(c) for c in final.classes_], "tree": tree, "window_rounds": a.window,
+        "timeout_penalty_ms": penalty}
+model_version = "tree-" + hashlib.sha256(json.dumps(core, sort_keys=True).encode()).hexdigest()[:12]
+R["pred_FROZEN_TREE"] = final.predict(R[feat_cols])
+frozen = {"model": "DecisionTreeClassifier", "model_format": "sklearn-tree-json-v1", "model_version": model_version,
+          "max_depth": 3, "features": feat_cols, "classes": list(final.classes_),
           "window_rounds": a.window, "timeout_penalty_ms": penalty, "trained_on_conditions": conds,
           "execution_modes": sorted(R["mode"].unique()), "rules_text": export_text(final, feature_names=feat_cols),
+          "tree": tree, "split_rule": "left iff float32(x[feature]) <= threshold",
+          "feature_definitions": {
+              "f_med_<path>": "median RTT (ms) of the successful attempts among the path's last window_rounds attempts; "
+                              "timeout_penalty_ms if there are none",
+              "f_fail_<path>": "failed attempts among the path's last window_rounds attempts (0 if none)",
+              "f_last_ok_<path>": "1 if the path's last attempt succeeded, else 0 (0 if never attempted)"},
           "warning": "trained on SIL data: reflects injected profiles, not radio behaviour" if "SIMULATED" in set(R["mode"]) else ""}
 (out / "frozen_selector.json").write_text(json.dumps(frozen, indent=2))
 R.to_csv(out / "selector_rounds.csv", index=False)

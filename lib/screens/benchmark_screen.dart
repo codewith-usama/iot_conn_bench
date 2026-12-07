@@ -35,6 +35,7 @@ class _BenchmarkScreenState extends State<BenchmarkScreen> {
   final _log = <String>[];
   final _states = <String, String>{};
   StreamSubscription<Map<String, Object?>>? _sub;
+  SelectorModelStatus? _model;
 
   static const conditionPresets = [
     'baseline', 'wifi_contention', 'weak_signal', 'ble_degradation', 'wifi_disconnection',
@@ -45,6 +46,7 @@ class _BenchmarkScreenState extends State<BenchmarkScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     _sub ??= ApiScope.of(context).events.listen(_onEvent);
+    if (_model == null) _refreshModel();
   }
 
   @override
@@ -54,6 +56,13 @@ class _BenchmarkScreenState extends State<BenchmarkScreen> {
       c.dispose();
     }
     super.dispose();
+  }
+
+  Future<void> _refreshModel() async {
+    try {
+      final m = await ApiScope.of(context).getSelectorModel();
+      if (mounted) setState(() => _model = m);
+    } catch (_) {/* status stays unknown; the native side still validates */}
   }
 
   void _onEvent(Map<String, Object?> e) {
@@ -169,14 +178,23 @@ class _BenchmarkScreenState extends State<BenchmarkScreen> {
       ),
       DropdownButtonFormField<SelectionMode>(
         initialValue: _selection,
-        decoration: const InputDecoration(
+        decoration: InputDecoration(
           labelText: 'Path selection',
-          helperText: 'Model-based selection is disabled until a trained policy is supplied; Oracle is offline-only.',
+          helperMaxLines: 3,
+          helperText: _model?.loaded == true
+              ? 'Model-based: frozen model ${_model!.version}${_model!.warning.isNotEmpty ? ' — ${_model!.warning}' : ''}. Oracle is offline-only.'
+              : 'Model-based selection disabled: ${_model?.reason ?? 'model status unknown'} (Setup → Selector). Oracle is offline-only.',
         ),
-        items: const [
-          DropdownMenuItem(value: SelectionMode.fixed, child: Text('Fixed protocol(s)')),
-          DropdownMenuItem(value: SelectionMode.naiveFailover, child: Text('Naive failover (multi-path)')),
+        items: [
+          const DropdownMenuItem(value: SelectionMode.fixed, child: Text('Fixed protocol(s)')),
+          const DropdownMenuItem(value: SelectionMode.naiveFailover, child: Text('Naive failover (multi-path)')),
+          DropdownMenuItem(
+            value: SelectionMode.modelBased,
+            enabled: _model?.loaded == true,
+            child: const Text('Model-based selector (multi-path)'),
+          ),
         ],
+        onTap: _refreshModel,
         onChanged: (v) => setState(() => _selection = v!),
       ),
       if (_selection != SelectionMode.fixed)

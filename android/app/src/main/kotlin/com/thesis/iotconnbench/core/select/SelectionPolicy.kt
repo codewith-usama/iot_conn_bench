@@ -10,8 +10,8 @@ import com.thesis.iotconnbench.core.domain.ProtocolType
  *  - NAIVE_FAILOVER: use the first path in priority order whose adapter is CONNECTED; after a
  *    failure on the current path, move to the next path for subsequent operations. The failed
  *    operation is NOT retried on the new path (no hidden retries; spec §6.2).
- *  - MODEL_BASED_SELECTOR: interface only. Disabled until a real, documented policy trained on
- *    measured data is supplied via [ModelBasedSelector].
+ *  - MODEL_BASED_SELECTOR: a frozen model behind [ModelBasedSelector] (TreeSelectorPolicy, loaded
+ *    from frozen_selector.json). Disabled, with the reason, when no model can be loaded.
  *  - ORACLE: offline reference only (see analysis tooling); cannot be constructed for online use.
  */
 enum class SelectionMode(val isMultiPath: Boolean) {
@@ -92,8 +92,8 @@ class NaiveFailoverPolicy(private val priority: List<ProtocolType>) : SelectionP
 }
 
 /**
- * Extension point for a future model-based selector. A concrete implementation must supply a
- * documented model with provenance; the runner refuses MODEL_BASED_SELECTOR until then.
+ * A model-based selector. A concrete implementation supplies a documented model with provenance
+ * (TreeSelectorPolicy); the runner refuses MODEL_BASED_SELECTOR when none is supplied.
  */
 interface ModelBasedSelector : SelectionPolicy {
     /** Identifier + hash of the trained model artifact, exported with every decision. */

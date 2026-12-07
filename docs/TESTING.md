@@ -4,7 +4,7 @@
 
 | Layer | Where | How to run | Uses hardware |
 |---|---|---|---|
-| Core unit tests (39): JSON, codec, correlator (duplicates, late acks, link loss), configs/placeholders, percentiles, schedules, runner (no retries, timeouts, guard timeout, not-connected, cancellation, explicit reconnect, validation, failover decisions, refusal of model/oracle/undeclared multipath), export (schema, quoting, redaction, recomputation), comparability, mappers | `android/app/src/test/kotlin` | `cd android && ./gradlew :app:testDebugUnitTest` | no (SIMULATED doubles) |
+| Core unit tests (50): selector model (frozen tree = scikit-learn on all 1,440 rounds of selector_rounds.csv, features = sil_selector.py, fallback, load errors, decision logging), JSON, codec, correlator (duplicates, late acks, link loss), configs/placeholders, percentiles, schedules, runner (no retries, timeouts, guard timeout, not-connected, cancellation, explicit reconnect, validation, failover decisions, refusal of model/oracle/undeclared multipath), export (schema, quoting, redaction, recomputation), comparability, mappers | `android/app/src/test/kotlin` | `cd android && ./gradlew :app:testDebugUnitTest` | no (SIMULATED doubles) |
 | Flutter tests: model serialisation, readiness states, widget flow with a fake API | `test/` | `flutter test` | no |
 | Static analysis | | `flutter analyze` | no |
 | Build (with and without Matter) | | `flutter build apk --debug`; `./gradlew :app:compileDebugKotlin -PenableMatter=false` | no |

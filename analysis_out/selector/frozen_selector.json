@@ -1,5 +1,7 @@
 {
   "model": "DecisionTreeClassifier",
+  "model_format": "sklearn-tree-json-v1",
+  "model_version": "tree-b4faa1f35439",
   "max_depth": 3,
   "features": [
     "f_med_BLE",
@@ -33,5 +35,82 @@
     "SIMULATED"
   ],
   "rules_text": "|--- f_med_MATTER <= 209.82\n|   |--- f_last_ok_MATTER <= 0.50\n|   |   |--- f_last_ok_MQTT_V5 <= 0.50\n|   |   |   |--- class: BLE\n|   |   |--- f_last_ok_MQTT_V5 >  0.50\n|   |   |   |--- class: MQTT_V5\n|   |--- f_last_ok_MATTER >  0.50\n|   |   |--- f_med_MATTER <= 140.99\n|   |   |   |--- class: MQTT_V5\n|   |   |--- f_med_MATTER >  140.99\n|   |   |   |--- class: MQTT_V5\n|--- f_med_MATTER >  209.82\n|   |--- f_last_ok_BLE <= 0.50\n|   |   |--- class: MQTT_V5\n|   |--- f_last_ok_BLE >  0.50\n|   |   |--- f_med_MATTER <= 219.60\n|   |   |   |--- class: BLE\n|   |   |--- f_med_MATTER >  219.60\n|   |   |   |--- class: BLE\n",
+  "tree": {
+    "feature": "f_med_MATTER",
+    "feature_index": 6,
+    "threshold": 209.82477569580078,
+    "samples": 1440,
+    "left": {
+      "feature": "f_last_ok_MATTER",
+      "feature_index": 8,
+      "threshold": 0.5,
+      "samples": 1265,
+      "left": {
+        "feature": "f_last_ok_MQTT_V5",
+        "feature_index": 5,
+        "threshold": 0.5,
+        "samples": 48,
+        "left": {
+          "leaf": true,
+          "class": "BLE",
+          "samples": 24
+        },
+        "right": {
+          "leaf": true,
+          "class": "MQTT_V5",
+          "samples": 24
+        }
+      },
+      "right": {
+        "feature": "f_med_MATTER",
+        "feature_index": 6,
+        "threshold": 140.98577117919922,
+        "samples": 1217,
+        "left": {
+          "leaf": true,
+          "class": "MQTT_V5",
+          "samples": 1086
+        },
+        "right": {
+          "leaf": true,
+          "class": "MQTT_V5",
+          "samples": 131
+        }
+      }
+    },
+    "right": {
+      "feature": "f_last_ok_BLE",
+      "feature_index": 2,
+      "threshold": 0.5,
+      "samples": 175,
+      "left": {
+        "leaf": true,
+        "class": "MQTT_V5",
+        "samples": 24
+      },
+      "right": {
+        "feature": "f_med_MATTER",
+        "feature_index": 6,
+        "threshold": 219.6007537841797,
+        "samples": 151,
+        "left": {
+          "leaf": true,
+          "class": "BLE",
+          "samples": 10
+        },
+        "right": {
+          "leaf": true,
+          "class": "BLE",
+          "samples": 141
+        }
+      }
+    }
+  },
+  "split_rule": "left iff float32(x[feature]) <= threshold",
+  "feature_definitions": {
+    "f_med_<path>": "median RTT (ms) of the successful attempts among the path's last window_rounds attempts; timeout_penalty_ms if there are none",
+    "f_fail_<path>": "failed attempts among the path's last window_rounds attempts (0 if none)",
+    "f_last_ok_<path>": "1 if the path's last attempt succeeded, else 0 (0 if never attempted)"
+  },
   "warning": "trained on SIL data: reflects injected profiles, not radio behaviour"
 }

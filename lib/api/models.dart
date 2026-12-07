@@ -38,10 +38,27 @@ extension OrderStrategyX on OrderStrategy {
       };
 }
 
-enum SelectionMode { fixed, naiveFailover }
+enum SelectionMode { fixed, naiveFailover, modelBased }
 
 extension SelectionModeX on SelectionMode {
-  String get wire => this == SelectionMode.fixed ? 'FIXED' : 'NAIVE_FAILOVER';
+  String get wire => switch (this) {
+        SelectionMode.fixed => 'FIXED',
+        SelectionMode.naiveFailover => 'NAIVE_FAILOVER',
+        SelectionMode.modelBased => 'MODEL_BASED_SELECTOR',
+      };
+}
+
+/// Frozen selector model status (MODEL_BASED_SELECTOR). [reason] explains why it is not loaded.
+class SelectorModelStatus {
+  SelectorModelStatus(this.raw);
+  final Map<String, Object?> raw;
+  bool get loaded => raw['loaded'] as bool? ?? false;
+  String? get reason => raw['reason'] as String?;
+  String get source => raw['source'] as String? ?? '';
+  String? get version => raw['version'] as String?;
+  String get warning => raw['warning'] as String? ?? '';
+  List<String> get trainedOn => _l(raw['trainedOnConditions']).map((e) => '$e').toList();
+  List<String> get executionModes => _l(raw['executionModes']).map((e) => '$e').toList();
 }
 
 Map<String, Object?> _m(Object? o) => (o as Map?)?.cast<String, Object?>() ?? const {};
@@ -108,6 +125,7 @@ class AppStatus {
     required this.running,
     required this.sessionId,
     required this.adapters,
+    required this.selectorModel,
   });
 
   final Map<String, String> metadata;
@@ -118,6 +136,7 @@ class AppStatus {
   final bool running;
   final String? sessionId;
   final Map<Protocol, AdapterStatus> adapters;
+  final SelectorModelStatus selectorModel;
 
   factory AppStatus.fromMap(Map<String, Object?> m) {
     final a = _m(m['adapters']);
@@ -133,6 +152,7 @@ class AppStatus {
         for (final p in Protocol.values)
           if (a[p.wire] != null) p: AdapterStatus.fromMap(p, _m(a[p.wire])),
       },
+      selectorModel: SelectorModelStatus(_m(m['selectorModel'])),
     );
   }
 }
@@ -185,8 +205,8 @@ class ExperimentConfig {
         if (operation == OperationKind.writeState && writeValues.isEmpty) 'Write values required',
         if (payloadSizeBytes != null && payloadSizeBytes! <= 0) 'Payload size must be > 0',
         if (selectionMode != SelectionMode.fixed && !multipathDeclared)
-          'Failover requires declaring that all paths reach the same logical device',
-        if (selectionMode != SelectionMode.fixed && protocols.length < 2) 'Failover requires >= 2 protocols',
+          'Multi-path selection requires declaring that all paths reach the same logical device',
+        if (selectionMode != SelectionMode.fixed && protocols.length < 2) 'Multi-path selection requires >= 2 protocols',
       ];
 
   Map<String, Object?> toMap() => {

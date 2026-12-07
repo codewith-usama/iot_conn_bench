@@ -7,6 +7,7 @@ the app's Kotlin core.
 
   python3 tools/sil/sil_driver.py setup                      # docs/SIL.md section 3
   python3 tools/sil/sil_driver.py run sil_baseline [--selection NAIVE_FAILOVER] [--tag pilot]
+  python3 tools/sil/sil_driver.py model-batch      # MODEL_BASED_SELECTOR, 4 profiles x 3 seeds
         -> new session, one run (docs/SIL.md section 4 settings), wait, export, pull to --out
   python3 tools/sil/sil_driver.py batch --reps 3             # all SIL.md section 4 runs
   python3 tools/sil/sil_driver.py status
@@ -212,6 +213,37 @@ def batch(reps, out, log):
                 time.sleep(5)
 
 
+def model_batch(reps, out, log):
+    """MODEL_BASED_SELECTOR online (docs/SELECTOR_ONLINE_RESULTS.md): sil_baseline + the three sil_scen_*
+    profiles x reps (randomSeed = replicate), warm-up 10 + measured 200, the same settings as the
+    NAIVE_FAILOVER batch; interleaved by replicate. Refuses to start unless the app has a model loaded."""
+    m = call("getSelectorModel")
+    if not m.get("loaded"):
+        raise SystemExit(f"selector model not loaded: {m.get('reason')}")
+    print(json.dumps({"selectorModel": {k: m.get(k) for k in ("version", "source", "sha256")}}), flush=True)
+    profiles = list(json.load(open(os.path.join(os.path.dirname(__file__), "profiles.json")))["profiles"])
+    targets = ["sil_baseline"] + [p for p in profiles if p.startswith("sil_scen_")]
+    done = set()
+    if os.path.exists(log):
+        done = {(x["profile"], x["rep"]) for x in map(json.loads, open(log)) if x.get("status") == "COMPLETED"}
+    with open(log, "a") as lf:
+        for r in range(1, reps + 1):
+            for p in targets:
+                if (p, r) in done:
+                    continue
+                for attempt in range(1, 4):
+                    try:
+                        res = run(p, "MODEL_BASED_SELECTOR", "", out, r)
+                    except Exception as e:
+                        res = {"profile": p, "selection": "MODEL_BASED_SELECTOR", "rep": r, "sessionId": None, "status": "PRECHECK_FAILED", "error": repr(e)}
+                    res["attempt"] = attempt
+                    res["model_version"] = m.get("version")
+                    lf.write(json.dumps(res) + "\n"); lf.flush()
+                    if res["status"] == "COMPLETED":
+                        break
+                    time.sleep(5)
+
+
 def main():
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -223,10 +255,14 @@ def main():
     b = sp.add_parser("batch")
     b.add_argument("--reps", type=int, default=3); b.add_argument("--out", default="analysis_in")
     b.add_argument("--log", default="build_logs/sil/batch_runs_seeded.jsonl")
+    mb = sp.add_parser("model-batch")
+    mb.add_argument("--reps", type=int, default=3); mb.add_argument("--out", default="analysis_in/selector_online")
+    mb.add_argument("--log", default="build_logs/selector_online/model_runs.jsonl")
     a = ap.parse_args()
     if a.cmd == "setup": setup()
     elif a.cmd == "status": status()
     elif a.cmd == "batch": batch(a.reps, a.out, a.log)
+    elif a.cmd == "model-batch": model_batch(a.reps, a.out, a.log)
     else: run(a.profile, a.selection, a.tag, a.out, a.rep)
 
 

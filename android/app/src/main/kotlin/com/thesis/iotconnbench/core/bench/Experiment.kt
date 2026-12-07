@@ -39,7 +39,11 @@ data class ExperimentConfig(
     /** If true, the runner may explicitly reconnect a DISCONNECTED path between ops; each attempt is recorded. */
     val reconnectBetweenOps: Boolean = false,
 ) {
-    fun validate(): List<String> = buildList {
+    /**
+     * [modelSelectorAvailable] = a frozen selector model is loaded and supplied to the runner;
+     * otherwise MODEL_BASED_SELECTOR is refused with [modelUnavailableReason] (shown to the operator).
+     */
+    fun validate(modelSelectorAvailable: Boolean = false, modelUnavailableReason: String? = null): List<String> = buildList {
         if (protocols.isEmpty()) add("Select at least one protocol")
         if (protocols.toSet().size != protocols.size) add("Duplicate protocol in selection")
         if (measuredCount <= 0) add("measuredCount must be > 0")
@@ -53,7 +57,9 @@ data class ExperimentConfig(
             add("Multi-path selection requires multipathDeclared=true (same logical device on all paths)")
         }
         if (selectionMode.isMultiPath && protocols.size < 2) add("Multi-path selection requires >= 2 protocols")
-        if (selectionMode == SelectionMode.MODEL_BASED_SELECTOR) add("MODEL_BASED_SELECTOR is disabled: no trained policy has been supplied")
+        if (selectionMode == SelectionMode.MODEL_BASED_SELECTOR && !modelSelectorAvailable) {
+            add("MODEL_BASED_SELECTOR is disabled: ${modelUnavailableReason ?: "no selector model is loaded"}")
+        }
         if (selectionMode == SelectionMode.ORACLE) add("ORACLE is an offline analysis reference and cannot run online")
     }
 }

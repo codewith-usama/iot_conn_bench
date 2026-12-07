@@ -33,7 +33,12 @@ Only enable *Naive failover* when the firmware genuinely exposes the same logica
 paths (one board running several stacks, or a documented multi-board bridge). You must tick the
 confirmation; the run metadata records `multipath_declared=true`. Every decision is logged
 (`SELECTION_DECISION` with features and reason) and switches produce `PATH_SWITCH` events.
-Model-based selection is disabled until a trained policy with provenance is supplied; *Oracle* is
+*Model-based selection* (`MODEL_BASED_SELECTOR`) runs a frozen decision tree (`TreeSelectorPolicy`)
+loaded from `assets/selector/frozen_selector.json` (a copy of `analysis_out/selector/frozen_selector.json`)
+or from a file imported under Setup → Selector. It is enabled only when a model loads; otherwise the
+mode is refused with the reason. Each `SELECTION_DECISION` carries every feature value, the model's
+prediction and `model.version`; the run metadata records `selector.model.version`. The bundled model
+was trained on SIMULATED data (pipeline demonstration; see docs/SELECTOR_ONLINE_RESULTS.md). *Oracle* is
 offline-analysis only.
 
 ## Impairments (spec §10)

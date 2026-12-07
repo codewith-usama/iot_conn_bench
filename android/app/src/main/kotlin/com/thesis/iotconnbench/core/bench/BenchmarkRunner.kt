@@ -14,6 +14,7 @@ import com.thesis.iotconnbench.core.domain.OperationResult
 import com.thesis.iotconnbench.core.domain.OperationType
 import com.thesis.iotconnbench.core.domain.ProtocolType
 import com.thesis.iotconnbench.core.domain.WallClock
+import com.thesis.iotconnbench.core.select.ModelBasedSelector
 import com.thesis.iotconnbench.core.select.PathState
 import com.thesis.iotconnbench.core.select.PolicyFactory
 import com.thesis.iotconnbench.core.select.SelectionContext
@@ -76,14 +77,13 @@ class BenchmarkRunner(
         policyOverride: SelectionPolicy? = null,
         onProgress: (RunProgress) -> Unit = {},
     ): RunInfo {
-        val problems = config.validate().toMutableList()
-        if (policyOverride != null && config.selectionMode == SelectionMode.MODEL_BASED_SELECTOR) {
-            problems.remove("MODEL_BASED_SELECTOR is disabled: no trained policy has been supplied")
-        }
+        val model = policyOverride as? ModelBasedSelector
+        val problems = config.validate(modelSelectorAvailable = model != null).toMutableList()
         config.protocols.filter { registry[it] == null }.forEach { problems += "No adapter for $it" }
         require(problems.isEmpty()) { problems.joinToString("; ") }
 
         val adapterMeta = buildMap {
+            if (config.selectionMode == SelectionMode.MODEL_BASED_SELECTOR && model != null) put("selector.model.version", model.modelProvenance)
             for (p in config.protocols) {
                 val a = registry.require(p)
                 putAll(a.configMetadata())
@@ -153,7 +153,8 @@ class BenchmarkRunner(
                     val decision = policy.select(ctx)
                     emit(
                         LifecycleKind.SELECTION_DECISION, decision.selected, decision.reason,
-                        attrs = decision.features + mapOf("sequence" to i.toString(), "policy" to policy.mode.name),
+                        attrs = decision.features + mapOf("sequence" to i.toString(), "policy" to policy.mode.name) +
+                            ((policy as? ModelBasedSelector)?.let { mapOf("model.version" to it.modelProvenance) } ?: emptyMap()),
                     )
                     val target = decision.selected ?: previous ?: config.protocols.first()
                     if (previous != null && decision.selected != null && decision.selected != previous) {

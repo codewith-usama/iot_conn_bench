@@ -33,6 +33,10 @@ abstract class ResearchApi {
   Future<Map<String, Object?>> compareRuns(String a, String b);
   Future<Map<String, Object?>> exportSession(String sessionId, {bool pickFolder = true});
   Future<void> setKeepScreenOn(bool on);
+  Future<SelectorModelStatus> getSelectorModel();
+  /// Opens a file picker; returns null if the operator cancelled. Throws if the file is not a valid model.
+  Future<SelectorModelStatus?> importSelectorModel();
+  Future<SelectorModelStatus> useBundledSelectorModel();
 }
 
 /// Secret slots understood by the native SecretStore (Android Keystore AES-GCM).
@@ -138,6 +142,19 @@ class ChannelResearchApi implements ResearchApi {
 
   @override
   Future<void> setKeepScreenOn(bool on) => _call<Object?>('setKeepScreenOn', {'on': on});
+
+  @override
+  Future<SelectorModelStatus> getSelectorModel() async => SelectorModelStatus(_map(await _call<Object?>('getSelectorModel')));
+
+  @override
+  Future<SelectorModelStatus?> importSelectorModel() async {
+    final r = await _call<Object?>('importSelectorModel');
+    return r == null ? null : SelectorModelStatus(_map(r));
+  }
+
+  @override
+  Future<SelectorModelStatus> useBundledSelectorModel() async =>
+      SelectorModelStatus(_map(await _call<Object?>('useBundledSelectorModel')));
 }
 
 /// Human-readable message for a native PlatformException (category code + message).

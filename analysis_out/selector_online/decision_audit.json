@@ -1,0 +1,11 @@
+{
+  "runs": 12,
+  "ops": 2520,
+  "decisions": 2520,
+  "version_ok": 2520,
+  "feature_ok": 2520,
+  "predict_ok": 2520,
+  "path_ok": 2520,
+  "fallbacks": 0,
+  "max_abs_feature_diff": 0.0
+}

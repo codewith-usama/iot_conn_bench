@@ -63,14 +63,15 @@ class SetupScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 3,
+      length: 4,
       child: Column(children: [
-        const TabBar(tabs: [Tab(text: 'BLE'), Tab(text: 'MQTT v5'), Tab(text: 'Matter')]),
+        const TabBar(tabs: [Tab(text: 'BLE'), Tab(text: 'MQTT v5'), Tab(text: 'Matter'), Tab(text: 'Selector')]),
         Expanded(
           child: TabBarView(children: [
             _ProtocolSetup(protocol: Protocol.ble, fields: bleFields, extra: (c, reload) => _BleExtras(reload: reload)),
             _ProtocolSetup(protocol: Protocol.mqttV5, fields: mqttFields, extra: (c, reload) => const _SecretField(SecretSlots.mqttPassword, 'MQTT password')),
             _ProtocolSetup(protocol: Protocol.matter, fields: matterFields, extra: (c, reload) => _MatterCommissioning(reload: reload)),
+            const _SelectorModelSetup(),
           ]),
         ),
       ]),
@@ -337,5 +338,73 @@ class _MatterCommissioningState extends State<_MatterCommissioning> {
         ]),
       ),
     );
+  }
+}
+
+/// Frozen selector model for MODEL_BASED_SELECTOR: shows what is loaded (or why nothing is) and
+/// lets the operator import a frozen_selector.json or return to the bundled model.
+class _SelectorModelSetup extends StatefulWidget {
+  const _SelectorModelSetup();
+  @override
+  State<_SelectorModelSetup> createState() => _SelectorModelSetupState();
+}
+
+class _SelectorModelSetupState extends State<_SelectorModelSetup> with AutomaticKeepAliveClientMixin {
+  SelectorModelStatus? _s;
+  bool _busy = false;
+
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_s == null) _run(() => ApiScope.of(context).getSelectorModel());
+  }
+
+  Future<void> _run(Future<SelectorModelStatus?> Function() f) async {
+    setState(() => _busy = true);
+    final r = await guarded(context, f);
+    if (mounted) setState(() { _busy = false; if (r != null) _s = r; });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    final s = _s;
+    final api = ApiScope.of(context);
+    return ListView(padding: const EdgeInsets.all(12), children: [
+      Card(
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Selection model (MODEL_BASED_SELECTOR)', style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            if (s == null)
+              const Text('Loading…')
+            else if (!s.loaded)
+              Text('Disabled: ${s.reason ?? 'no model'}', style: TextStyle(color: Theme.of(context).colorScheme.error))
+            else ...[
+              Text('Loaded: ${s.version}  (${s.source})'),
+              Text('Trained on: ${s.trainedOn.join(', ')}'),
+              Text('Execution modes of the training data: ${s.executionModes.join(', ')}'),
+              if (s.warning.isNotEmpty)
+                Text('Warning: ${s.warning}', style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            ],
+            const SizedBox(height: 12),
+            Wrap(spacing: 8, children: [
+              FilledButton(
+                onPressed: _busy ? null : () => _run(api.importSelectorModel),
+                child: const Text('Import model JSON…'),
+              ),
+              OutlinedButton(
+                onPressed: _busy ? null : () => _run(api.useBundledSelectorModel),
+                child: const Text('Use bundled model'),
+              ),
+            ]),
+          ]),
+        ),
+      ),
+    ]);
   }
 }

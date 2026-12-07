@@ -30,6 +30,9 @@ import com.thesis.iotconnbench.platform.AndroidWallClock
 import com.thesis.iotconnbench.platform.MetadataCollector
 import com.thesis.iotconnbench.platform.Permissions
 import com.thesis.iotconnbench.platform.SecretStore
+import com.thesis.iotconnbench.platform.SelectorModelStore
+import com.thesis.iotconnbench.core.select.SelectionMode
+import com.thesis.iotconnbench.core.select.TreeSelectorPolicy
 import com.thesis.iotconnbench.platform.ble.BleGattAdapter
 import com.thesis.iotconnbench.platform.matter.BleWifiCommissioning
 import com.thesis.iotconnbench.platform.matter.MatterControl
@@ -72,6 +75,7 @@ class ResearchService(private val context: Context, private val emit: (Map<Strin
     )
     private val matter: MatterControl = PathFactory.matter(context, clock, AdapterEvents(ProtocolType.MATTER, router, clock, wall))
     private val runner = BenchmarkRunner(registry, clock, wall, db, router)
+    val selectorModels = SelectorModelStore(context)
 
     private val devices = mutableMapOf<ProtocolType, DeviceDescriptor>()
     private val initErrors = mutableMapOf<ProtocolType, String>()
@@ -157,6 +161,7 @@ class ResearchService(private val context: Context, private val emit: (Map<Strin
             "hasWifiPassword" to secrets.has(SecretStore.WIFI_PASSWORD),
             "matter" to matter.controllerStatus(),
             "running" to running,
+            "selectorModel" to selectorModels.status(),
             "sessionId" to session?.sessionId,
             "adapters" to ProtocolType.values().associate { p ->
                 val a = p.adapter()
@@ -241,8 +246,11 @@ class ResearchService(private val context: Context, private val emit: (Map<Strin
         check(!running) { "A run is already in progress" }
         val s = session ?: throw IllegalStateException("Start a session first")
         val cfg: ExperimentConfig = Mappers.configFromMap(cfgMap)
-        val problems = cfg.validate()
+        val model = selectorModels.model
+        val problems = cfg.validate(modelSelectorAvailable = model != null, modelUnavailableReason = selectorModels.reason)
         require(problems.isEmpty()) { problems.joinToString("; ") }
+        // A fresh policy per run: its feature windows start empty, like the offline replay of each run.
+        val policy = if (cfg.selectionMode == SelectionMode.MODEL_BASED_SELECTOR) TreeSelectorPolicy(model!!, cfg.protocols) else null
         // SIL builds: the condition label selects the injected impairment profile (no-op in hardware builds).
         // SIL: the run's randomSeed is mixed into the profile seed (varied, reproducible replicates).
         PathFactory.applyConditions(cfg.conditionLabels, cfg.randomSeed)
@@ -250,7 +258,7 @@ class ResearchService(private val context: Context, private val emit: (Map<Strin
         runJob = scope.launch {
             emit(mapOf("type" to "runStarted"))
             try {
-                val run = runner.run(s, cfg, devices.toMap(), onProgress = { p -> emit(progressMap(p)) })
+                val run = runner.run(s, cfg, devices.toMap(), policyOverride = policy, onProgress = { p -> emit(progressMap(p)) })
                 emit(mapOf("type" to "runFinished", "run" to Mappers.runToMap(run)))
             } catch (e: Throwable) {
                 emit(mapOf("type" to "runFinished", "error" to e.toString()))
