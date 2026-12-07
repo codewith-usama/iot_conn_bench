@@ -1,0 +1,3 @@
+1	1	variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/core/domain/Types.kt
+55	0	variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/platform/stub/StubAdapter.kt
+10	0	variants/e8/c-abstraction/src/test/kotlin/e8/c/ChecklistTest.kt

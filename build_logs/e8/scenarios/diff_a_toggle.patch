@@ -1,0 +1,76 @@
+diff --git a/variants/e8/a-ble/src/main/kotlin/e8/a/ble/BleDemo.kt b/variants/e8/a-ble/src/main/kotlin/e8/a/ble/BleDemo.kt
+index 4d254ac..e2645cb 100644
+--- a/variants/e8/a-ble/src/main/kotlin/e8/a/ble/BleDemo.kt
++++ b/variants/e8/a-ble/src/main/kotlin/e8/a/ble/BleDemo.kt
+@@ -92,6 +92,8 @@ class BleDemo(private val context: Context, private val cfg: BleDemoConfig) {
+ 
+     suspend fun readState(): BleResult = command("READ_STATE", null)
+ 
++    suspend fun toggleState(): BleResult = command("TOGGLE_STATE", null)
++
+     fun disconnect() {
+         connected = false
+         gatt?.close()
+diff --git a/variants/e8/a-ble/src/test/kotlin/e8/a/ble/BleWireTest.kt b/variants/e8/a-ble/src/test/kotlin/e8/a/ble/BleWireTest.kt
+index df0401f..131a4b3 100644
+--- a/variants/e8/a-ble/src/test/kotlin/e8/a/ble/BleWireTest.kt
++++ b/variants/e8/a-ble/src/test/kotlin/e8/a/ble/BleWireTest.kt
+@@ -32,4 +32,9 @@ class BleWireTest {
+     @Test fun garbageIsNotAnAck() {
+         assertNull(BleWire.decodeAck("not json".toByteArray()))
+     }
++
++    @Test fun encodesToggleWithoutValue() {
++        val o = JSONObject(BleWire.encode("op-3", "TOGGLE_STATE", null).toString(Charsets.UTF_8))
++        assertEquals("TOGGLE_STATE", o.getString("op")); assertFalse(o.has("v"))
++    }
+ }
+diff --git a/variants/e8/a-matter/src/main/kotlin/e8/a/matter/MatterDemo.kt b/variants/e8/a-matter/src/main/kotlin/e8/a/matter/MatterDemo.kt
+index 79347b4..2c127fd 100644
+--- a/variants/e8/a-matter/src/main/kotlin/e8/a/matter/MatterDemo.kt
++++ b/variants/e8/a-matter/src/main/kotlin/e8/a/matter/MatterDemo.kt
+@@ -61,6 +61,17 @@ class MatterDemo(private val context: Context, private val cfg: MatterDemoConfig
+         return finish(t0, done) { null } // an invoke response carries no state value
+     }
+ 
++    suspend fun toggleState(): MatterResult {
++        val cluster = cluster() ?: return MatterResult(false, null, null, MatterError.NOT_CONNECTED)
++        val done = CompletableDeferred<Result<Long>>()
++        val t0 = SystemClock.elapsedRealtimeNanos()
++        cluster.toggle(object : ChipClusters.DefaultClusterCallback {
++            override fun onSuccess() { done.complete(Result.success(SystemClock.elapsedRealtimeNanos())) }
++            override fun onError(error: Exception) { done.complete(Result.failure(error)) }
++        })
++        return finish(t0, done) { null }
++    }
++
+     suspend fun readState(): MatterResult {
+         val cluster = cluster() ?: return MatterResult(false, null, null, MatterError.NOT_CONNECTED)
+         val done = CompletableDeferred<Result<Long>>()
+diff --git a/variants/e8/a-mqtt/src/main/kotlin/e8/a/mqtt/MqttDemo.kt b/variants/e8/a-mqtt/src/main/kotlin/e8/a/mqtt/MqttDemo.kt
+index bac5b2e..fe5a079 100644
+--- a/variants/e8/a-mqtt/src/main/kotlin/e8/a/mqtt/MqttDemo.kt
++++ b/variants/e8/a-mqtt/src/main/kotlin/e8/a/mqtt/MqttDemo.kt
+@@ -80,6 +80,8 @@ class MqttDemo(private val cfg: MqttDemoConfig) {
+ 
+     suspend fun readState(): MqttResult = command("READ_STATE", null)
+ 
++    suspend fun toggleState(): MqttResult = command("TOGGLE_STATE", null)
++
+     suspend fun disconnect() {
+         connected = false
+         runCatching { client?.disconnect()?.await() }
+diff --git a/variants/e8/a-mqtt/src/test/kotlin/e8/a/mqtt/MqttWireTest.kt b/variants/e8/a-mqtt/src/test/kotlin/e8/a/mqtt/MqttWireTest.kt
+index 319166d..d54e34a 100644
+--- a/variants/e8/a-mqtt/src/test/kotlin/e8/a/mqtt/MqttWireTest.kt
++++ b/variants/e8/a-mqtt/src/test/kotlin/e8/a/mqtt/MqttWireTest.kt
+@@ -32,4 +32,9 @@ class MqttWireTest {
+     @Test fun garbageIsNotAnAck() {
+         assertNull(MqttWire.decodeAck("not json".toByteArray()))
+     }
++
++    @Test fun encodesToggleWithoutValue() {
++        val o = JSONObject(MqttWire.encode("op-3", "TOGGLE_STATE", null).toString(Charsets.UTF_8))
++        assertEquals("TOGGLE_STATE", o.getString("op")); assertFalse(o.has("v"))
++    }
+ }

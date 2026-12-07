@@ -46,6 +46,11 @@ object SilDebugHook {
                 val args = try {
                     if (b64.isNullOrEmpty()) emptyMap() else Json.parse(String(Base64.decode(b64, Base64.DEFAULT), Charsets.UTF_8)) as Map<String, Any?>
                 } catch (e: Exception) { reply(mapOf("ok" to false, "code" to "BAD_ARGS", "message" to e.toString())); return }
+                if (method.startsWith("e7.")) { // E7 harness (SIL only): handled here, not by the UI channel
+                    reply(try { mapOf("ok" to true, "value" to E7Harness.handle(context, method, args)) }
+                    catch (e: Exception) { mapOf("ok" to false, "code" to "E7", "message" to e.toString()) })
+                    return
+                }
                 val h = handler() ?: run { reply(mapOf("ok" to false, "code" to "NO_CHANNEL", "message" to "Flutter engine not attached")); return }
                 h.onMethodCall(MethodCall(method, args), object : MethodChannel.Result {
                     override fun success(result: Any?) = reply(mapOf("ok" to true, "value" to result))

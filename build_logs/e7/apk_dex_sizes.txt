@@ -1,0 +1,2 @@
+hw.apk dex files=14 uncompressed=19310512 compressed=7415737
+app-debug.apk dex files=14 uncompressed=19385676 compressed=7451375

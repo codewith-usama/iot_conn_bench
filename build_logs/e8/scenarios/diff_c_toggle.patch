@@ -1,0 +1,111 @@
+diff --git a/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/core/contract/PayloadCodec.kt b/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/core/contract/PayloadCodec.kt
+index 1d0c263..6b4ae6a 100644
+--- a/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/core/contract/PayloadCodec.kt
++++ b/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/core/contract/PayloadCodec.kt
+@@ -67,7 +67,7 @@ class TemplatePayloadCodec(private val cfg: CodecConfig) {
+     fun encode(opId: String, type: OperationType, payload: LogicalPayload): ByteArray {
+         val template = when (type) {
+             OperationType.WRITE_STATE -> cfg.writeTemplate
+-            OperationType.READ_STATE, OperationType.SUBSCRIBE_STATE -> cfg.readTemplate
++            OperationType.READ_STATE, OperationType.SUBSCRIBE_STATE, OperationType.TOGGLE_STATE -> cfg.readTemplate
+         }
+         if (type == OperationType.WRITE_STATE && payload.value == null) {
+             throw CodecException("WRITE_STATE requires a value")
+diff --git a/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/core/domain/Types.kt b/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/core/domain/Types.kt
+index d4a76a6..3424c48 100644
+--- a/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/core/domain/Types.kt
++++ b/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/core/domain/Types.kt
+@@ -13,7 +13,7 @@ enum class ConnectionState {
+     IDLE, DISCOVERING, CONNECTING, CONNECTED, DISCONNECTING, DISCONNECTED, RECONNECTING, ERROR,
+ }
+ 
+-enum class OperationType { READ_STATE, WRITE_STATE, SUBSCRIBE_STATE }
++enum class OperationType { READ_STATE, WRITE_STATE, SUBSCRIBE_STATE, TOGGLE_STATE }
+ 
+ /** Failure taxonomy recorded with every unsuccessful operation. NONE only for successes. */
+ enum class ErrorCategory {
+diff --git a/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/platform/ble/BleGattAdapter.kt b/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/platform/ble/BleGattAdapter.kt
+index 5b698c6..b640a0f 100644
+--- a/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/platform/ble/BleGattAdapter.kt
++++ b/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/platform/ble/BleGattAdapter.kt
+@@ -72,7 +72,7 @@ class BleGattAdapter(
+     override val capabilities = AdapterCapabilities(
+         protocol = ProtocolType.BLE,
+         executionMode = ExecutionMode.HARDWARE,
+-        supportedOperations = setOf(OperationType.READ_STATE, OperationType.WRITE_STATE),
++        supportedOperations = setOf(OperationType.READ_STATE, OperationType.WRITE_STATE, OperationType.TOGGLE_STATE),
+         supportsSubscriptions = true,
+         supportsPayloadPadding = true,
+         requiresCommissioning = false,
+diff --git a/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/platform/matter/MatterImpl.kt b/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/platform/matter/MatterImpl.kt
+index 363a6f9..a272906 100644
+--- a/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/platform/matter/MatterImpl.kt
++++ b/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/platform/matter/MatterImpl.kt
+@@ -92,7 +92,7 @@ private class ChipMatterAdapter(
+     override val capabilities = AdapterCapabilities(
+         protocol = ProtocolType.MATTER,
+         executionMode = ExecutionMode.HARDWARE,
+-        supportedOperations = setOf(OperationType.READ_STATE, OperationType.WRITE_STATE),
++        supportedOperations = setOf(OperationType.READ_STATE, OperationType.WRITE_STATE, OperationType.TOGGLE_STATE),
+         supportsSubscriptions = false,
+         supportsPayloadPadding = false,
+         requiresCommissioning = true,
+@@ -304,6 +304,16 @@ private class ChipMatterAdapter(
+                 // Invoke response carries no attribute value; responseValue stays null (no fabricated echo).
+                 finish(request, t0, timeout, d, diag) { (_, tEnd) -> null to tEnd }
+             }
++            OperationType.TOGGLE_STATE -> {
++                diag["matter.interaction"] = "INVOKE OnOff.Toggle (0x02)"
++                val d = CompletableDeferred<Result<Pair<Unit, Long>>>()
++                val t0 = clock.nowNs()
++                cluster.toggle(object : ChipClusters.DefaultClusterCallback {
++                    override fun onSuccess() { d.complete(Result.success(Unit to clock.nowNs())) }
++                    override fun onError(error: Exception) { d.complete(Result.failure(error)) }
++                })
++                finish(request, t0, timeout, d, diag) { (_, tEnd) -> null to tEnd }
++            }
+             OperationType.SUBSCRIBE_STATE -> {
+                 val t = clock.nowNs()
+                 OperationResult.failure(request, ErrorCategory.UNSUPPORTED, t, t, "subscriptions not part of the measured workload", diag)
+diff --git a/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/platform/mqtt/MqttV5Adapter.kt b/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/platform/mqtt/MqttV5Adapter.kt
+index 4eac2dc..9e78d65 100644
+--- a/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/platform/mqtt/MqttV5Adapter.kt
++++ b/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/platform/mqtt/MqttV5Adapter.kt
+@@ -59,7 +59,7 @@ class MqttV5Adapter(
+     override val capabilities = AdapterCapabilities(
+         protocol = ProtocolType.MQTT_V5,
+         executionMode = ExecutionMode.HARDWARE,
+-        supportedOperations = setOf(OperationType.READ_STATE, OperationType.WRITE_STATE),
++        supportedOperations = setOf(OperationType.READ_STATE, OperationType.WRITE_STATE, OperationType.TOGGLE_STATE),
+         supportsSubscriptions = true,
+         supportsPayloadPadding = true,
+         requiresCommissioning = false,
+diff --git a/variants/e8/c-abstraction/src/main/kotlin/e8/c/AbstractionDemo.kt b/variants/e8/c-abstraction/src/main/kotlin/e8/c/AbstractionDemo.kt
+index 745e91b..928620c 100644
+--- a/variants/e8/c-abstraction/src/main/kotlin/e8/c/AbstractionDemo.kt
++++ b/variants/e8/c-abstraction/src/main/kotlin/e8/c/AbstractionDemo.kt
+@@ -41,6 +41,8 @@ class AbstractionDemo(
+ 
+     suspend fun readState(): OperationResult = execute(OperationType.READ_STATE, null)
+ 
++    suspend fun toggleState(): OperationResult = execute(OperationType.TOGGLE_STATE, null)
++
+     private suspend fun execute(type: OperationType, value: Long?): OperationResult {
+         val seq = sequence++
+         val ctx = SelectionContext(
+diff --git a/variants/e8/c-abstraction/src/test/kotlin/e8/c/ChecklistTest.kt b/variants/e8/c-abstraction/src/test/kotlin/e8/c/ChecklistTest.kt
+index 9072082..3e33b6b 100644
+--- a/variants/e8/c-abstraction/src/test/kotlin/e8/c/ChecklistTest.kt
++++ b/variants/e8/c-abstraction/src/test/kotlin/e8/c/ChecklistTest.kt
+@@ -48,6 +48,11 @@ class ChecklistTest {
+         codec.encode("op-2", OperationType.READ_STATE, LogicalPayload()).toString(Charsets.UTF_8),
+     )
+ 
++    @Test fun encodesToggleWithoutValue() = assertEquals(
++        """{"id":"op-3","op":"TOGGLE_STATE"}""",
++        codec.encode("op-3", OperationType.TOGGLE_STATE, LogicalPayload()).toString(Charsets.UTF_8),
++    )
++
+     @Test fun decodesOkAckWithValue() {
+         val ack = codec.decodeAck("""{"id":"op-1","st":"ok","v":1}""".toByteArray())!!
+         assertEquals("op-1", ack.operationId); assertTrue(ack.ok); assertEquals(1L, ack.value)

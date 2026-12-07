@@ -1,0 +1,5 @@
+2	0	variants/e8/a-ble/src/main/kotlin/e8/a/ble/BleDemo.kt
+5	0	variants/e8/a-ble/src/test/kotlin/e8/a/ble/BleWireTest.kt
+11	0	variants/e8/a-matter/src/main/kotlin/e8/a/matter/MatterDemo.kt
+2	0	variants/e8/a-mqtt/src/main/kotlin/e8/a/mqtt/MqttDemo.kt
+5	0	variants/e8/a-mqtt/src/test/kotlin/e8/a/mqtt/MqttWireTest.kt

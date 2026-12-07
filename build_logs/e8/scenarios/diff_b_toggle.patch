@@ -1,0 +1,57 @@
+diff --git a/variants/e8/b-multipath/src/main/kotlin/e8/b/MultipathDemo.kt b/variants/e8/b-multipath/src/main/kotlin/e8/b/MultipathDemo.kt
+index 952f49e..8f02791 100644
+--- a/variants/e8/b-multipath/src/main/kotlin/e8/b/MultipathDemo.kt
++++ b/variants/e8/b-multipath/src/main/kotlin/e8/b/MultipathDemo.kt
+@@ -124,13 +124,19 @@ class MultipathDemo(private val context: Context, private val cfg: MultipathConf
+ 
+     suspend fun readState(): DemoResult = run("READ_STATE", null)
+ 
++    suspend fun toggleState(): DemoResult = run("TOGGLE_STATE", null)
++
+     private suspend fun run(op: String, value: Long?): DemoResult {
+         val path = current?.takeIf { it in up } ?: Path.values().firstOrNull { it in up }
+             ?: return DemoResult(null, false, null, null, DemoError.NO_PATH)
+         val r = when (path) {
+             Path.BLE -> bleCommand(op, value)
+             Path.MQTT -> mqttCommand(op, value)
+-            Path.MATTER -> if (op == "WRITE_STATE") matterWrite(value ?: 0L) else matterRead()
++            Path.MATTER -> when (op) {
++                "WRITE_STATE" -> matterWrite(value ?: 0L)
++                "TOGGLE_STATE" -> matterToggle()
++                else -> matterRead()
++            }
+         }
+         current = if (r.success) path else Wire.nextPath(path, up)
+         return r
+@@ -292,6 +298,17 @@ class MultipathDemo(private val context: Context, private val cfg: MultipathConf
+         return matterFinish(t0, done) { null }
+     }
+ 
++    private suspend fun matterToggle(): DemoResult {
++        val cluster = matterCluster() ?: return DemoResult(Path.MATTER, false, null, null, DemoError.NOT_CONNECTED)
++        val done = CompletableDeferred<Result<Long>>()
++        val t0 = SystemClock.elapsedRealtimeNanos()
++        cluster.toggle(object : ChipClusters.DefaultClusterCallback {
++            override fun onSuccess() { done.complete(Result.success(SystemClock.elapsedRealtimeNanos())) }
++            override fun onError(error: Exception) { done.complete(Result.failure(error)) }
++        })
++        return matterFinish(t0, done) { null }
++    }
++
+     private suspend fun matterRead(): DemoResult {
+         val cluster = matterCluster() ?: return DemoResult(Path.MATTER, false, null, null, DemoError.NOT_CONNECTED)
+         val done = CompletableDeferred<Result<Long>>()
+diff --git a/variants/e8/b-multipath/src/test/kotlin/e8/b/WireTest.kt b/variants/e8/b-multipath/src/test/kotlin/e8/b/WireTest.kt
+index 43e98e7..b5b306f 100644
+--- a/variants/e8/b-multipath/src/test/kotlin/e8/b/WireTest.kt
++++ b/variants/e8/b-multipath/src/test/kotlin/e8/b/WireTest.kt
+@@ -32,4 +32,9 @@ class WireTest {
+     @Test fun garbageIsNotAnAck() {
+         assertNull(Wire.decodeAck("not json".toByteArray()))
+     }
++
++    @Test fun encodesToggleWithoutValue() {
++        val o = JSONObject(Wire.encode("op-3", "TOGGLE_STATE", null).toString(Charsets.UTF_8))
++        assertEquals("TOGGLE_STATE", o.getString("op")); assertFalse(o.has("v"))
++    }
+ }

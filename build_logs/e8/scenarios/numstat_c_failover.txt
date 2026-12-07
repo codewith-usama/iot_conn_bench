@@ -1,0 +1,2 @@
+4	2	variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/core/select/SelectionPolicy.kt
+9	1	variants/e8/c-abstraction/src/test/kotlin/e8/c/ChecklistTest.kt

@@ -30,6 +30,13 @@ object PathFactory {
     fun matter(context: Context, clock: MonotonicClock, events: AdapterEvents): MatterControl =
         SimulatedPathAdapter(ProtocolType.MATTER, clock, events).also { sims += it }
 
+    // ---- E7 (SIL only): access to the same adapter instances the app registered ----
+    fun sim(protocol: ProtocolType): SimulatedPathAdapter = sims.first { it.protocol == protocol }
+
+    fun mqttWrapper(): SilMqttWrapper = wrappers.single()
+
+    fun all(): List<ConnectivityAdapter> = listOf(sim(ProtocolType.BLE), mqttWrapper(), sim(ProtocolType.MATTER))
+
     /**
      * Selects the impairment profile from the run's condition labels: the first label starting
      * with "sil_" (see tools/sil/profiles.json). No sil_ label = sil_baseline. Unknown sil_ label =

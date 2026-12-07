@@ -1,0 +1,103 @@
+{"t": 1796663644.967191, "label": "warmup", "event": "block", "status": {"state": "RUNNING", "label": "warmup", "block": 1, "blocks": 6, "protocol": "BLE", "mode": "DIRECT"}, "cpuinfo": "+0% 4752/com.thesis.iotconnbench: 0% user + 0% kernel"}
+{"t": 1796663644.967191, "label": "warmup", "block": 1, "protocol": "BLE", "mode": "DIRECT", "total_pss_kb": 282672}
+{"t": 1796663676.2508512, "label": "warmup", "event": "block", "status": {"state": "RUNNING", "label": "warmup", "block": 2, "blocks": 6, "protocol": "BLE", "mode": "ABSTRACTION"}, "cpuinfo": "1.7% 4752/com.thesis.iotconnbench: 1.3% user + 0.4% kernel / faults: 4697 minor 1737 major"}
+{"t": 1796663676.2508512, "label": "warmup", "block": 2, "protocol": "BLE", "mode": "ABSTRACTION", "total_pss_kb": 281919}
+{"t": 1796663702.310024, "label": "warmup", "event": "block", "status": {"state": "RUNNING", "label": "warmup", "block": 3, "blocks": 6, "protocol": "BLE", "mode": "ABSTRACTION_SELECTOR"}, "cpuinfo": "1.7% 4752/com.thesis.iotconnbench: 1.3% user + 0.4% kernel / faults: 4697 minor 1737 major"}
+{"t": 1796663707.510014, "label": "warmup", "block": 3, "protocol": "BLE", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 280506}
+{"t": 1796663728.3156679, "label": "warmup", "event": "block", "status": {"state": "RUNNING", "label": "warmup", "block": 4, "blocks": 6, "protocol": "MQTT_V5", "mode": "DIRECT"}, "cpuinfo": "1.7% 4752/com.thesis.iotconnbench: 1.3% user + 0.4% kernel / faults: 4697 minor 1737 major"}
+{"t": 1796663738.6055412, "label": "warmup", "block": 4, "protocol": "MQTT_V5", "mode": "DIRECT", "total_pss_kb": 281898}
+{"t": 1796663749.1351008, "label": "warmup", "event": "block", "status": {"state": "RUNNING", "label": "warmup", "block": 5, "blocks": 6, "protocol": "MQTT_V5", "mode": "ABSTRACTION"}, "cpuinfo": "1.7% 4752/com.thesis.iotconnbench: 1.3% user + 0.4% kernel / faults: 4697 minor 1737 major"}
+{"t": 1796663769.7405472, "label": "warmup", "event": "block", "status": {"state": "RUNNING", "label": "warmup", "block": 6, "blocks": 6, "protocol": "MQTT_V5", "mode": "ABSTRACTION_SELECTOR"}, "cpuinfo": "1.7% 4752/com.thesis.iotconnbench: 1.3% user + 0.4% kernel / faults: 4697 minor 1737 major"}
+{"t": 1796663769.7405472, "label": "warmup", "block": 6, "protocol": "MQTT_V5", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 282971}
+{"t": 1796663790.548407, "label": "warmup", "event": "end", "status": {"state": "DONE", "label": "warmup", "block": 6, "blocks": 6, "protocol": "MQTT_V5", "mode": "ABSTRACTION_SELECTOR"}, "cpuinfo": "1.7% 4752/com.thesis.iotconnbench: 1.3% user + 0.4% kernel / faults: 4697 minor 1737 major"}
+{"t": 1796663791.0437272, "label": "run1", "event": "block", "status": {"state": "RUNNING", "label": "run1", "block": 1, "blocks": 6, "protocol": "BLE", "mode": "DIRECT"}, "cpuinfo": "1.7% 4752/com.thesis.iotconnbench: 1.3% user + 0.4% kernel / faults: 4697 minor 1737 major"}
+{"t": 1796663791.0437272, "label": "run1", "block": 1, "protocol": "BLE", "mode": "DIRECT", "total_pss_kb": 282496}
+{"t": 1796663822.8656151, "label": "run1", "block": 1, "protocol": "BLE", "mode": "DIRECT", "total_pss_kb": 280823}
+{"t": 1796663857.7004778, "label": "run1", "block": 1, "protocol": "BLE", "mode": "DIRECT", "total_pss_kb": 280807}
+{"t": 1796663892.3375082, "label": "run1", "block": 1, "protocol": "BLE", "mode": "DIRECT", "total_pss_kb": 280878}
+{"t": 1796663924.107299, "label": "run1", "event": "block", "status": {"state": "RUNNING", "label": "run1", "block": 2, "blocks": 6, "protocol": "BLE", "mode": "ABSTRACTION"}, "cpuinfo": "1.7% 4752/com.thesis.iotconnbench: 1.3% user + 0.4% kernel / faults: 4697 minor 1737 major"}
+{"t": 1796663924.107299, "label": "run1", "block": 2, "protocol": "BLE", "mode": "ABSTRACTION", "total_pss_kb": 281057}
+{"t": 1796663955.999261, "label": "run1", "block": 2, "protocol": "BLE", "mode": "ABSTRACTION", "total_pss_kb": 280737}
+{"t": 1796663987.636318, "label": "run1", "block": 2, "protocol": "BLE", "mode": "ABSTRACTION", "total_pss_kb": 280648}
+{"t": 1796664019.135818, "label": "run1", "block": 2, "protocol": "BLE", "mode": "ABSTRACTION", "total_pss_kb": 280667}
+{"t": 1796664050.49154, "label": "run1", "block": 2, "protocol": "BLE", "mode": "ABSTRACTION", "total_pss_kb": 280671}
+{"t": 1796664055.891744, "label": "run1", "event": "block", "status": {"state": "RUNNING", "label": "run1", "block": 3, "blocks": 6, "protocol": "BLE", "mode": "ABSTRACTION_SELECTOR"}, "cpuinfo": "3.4% 4752/com.thesis.iotconnbench: 2.8% user + 0.5% kernel / faults: 15891 minor 1 major"}
+{"t": 1796664081.916747, "label": "run1", "block": 3, "protocol": "BLE", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 281368}
+{"t": 1796664113.4970398, "label": "run1", "block": 3, "protocol": "BLE", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 281195}
+{"t": 1796664144.756205, "label": "run1", "block": 3, "protocol": "BLE", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 281291}
+{"t": 1796664176.953485, "label": "run1", "block": 3, "protocol": "BLE", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 279588}
+{"t": 1796664188.008312, "label": "run1", "event": "block", "status": {"state": "RUNNING", "label": "run1", "block": 4, "blocks": 6, "protocol": "MQTT_V5", "mode": "DIRECT"}, "cpuinfo": "3.4% 4752/com.thesis.iotconnbench: 2.8% user + 0.5% kernel / faults: 15891 minor 1 major"}
+{"t": 1796664208.644043, "label": "run1", "block": 4, "protocol": "MQTT_V5", "mode": "DIRECT", "total_pss_kb": 280963}
+{"t": 1796664239.932041, "label": "run1", "block": 4, "protocol": "MQTT_V5", "mode": "DIRECT", "total_pss_kb": 281144}
+{"t": 1796664270.9288352, "label": "run1", "block": 4, "protocol": "MQTT_V5", "mode": "DIRECT", "total_pss_kb": 281236}
+{"t": 1796664297.017073, "label": "run1", "event": "block", "status": {"state": "RUNNING", "label": "run1", "block": 5, "blocks": 6, "protocol": "MQTT_V5", "mode": "ABSTRACTION"}, "cpuinfo": "2.5% 4752/com.thesis.iotconnbench: 2.1% user + 0.4% kernel / faults: 11751 minor"}
+{"t": 1796664302.3375099, "label": "run1", "block": 5, "protocol": "MQTT_V5", "mode": "ABSTRACTION", "total_pss_kb": 281532}
+{"t": 1796664333.46149, "label": "run1", "block": 5, "protocol": "MQTT_V5", "mode": "ABSTRACTION", "total_pss_kb": 281233}
+{"t": 1796664364.6998038, "label": "run1", "block": 5, "protocol": "MQTT_V5", "mode": "ABSTRACTION", "total_pss_kb": 281443}
+{"t": 1796664396.0261528, "label": "run1", "block": 5, "protocol": "MQTT_V5", "mode": "ABSTRACTION", "total_pss_kb": 281309}
+{"t": 1796664406.641092, "label": "run1", "event": "block", "status": {"state": "RUNNING", "label": "run1", "block": 6, "blocks": 6, "protocol": "MQTT_V5", "mode": "ABSTRACTION_SELECTOR"}, "cpuinfo": "2.5% 4752/com.thesis.iotconnbench: 2.1% user + 0.4% kernel / faults: 11751 minor"}
+{"t": 1796664427.2331488, "label": "run1", "block": 6, "protocol": "MQTT_V5", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 282235}
+{"t": 1796664458.590212, "label": "run1", "block": 6, "protocol": "MQTT_V5", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 282102}
+{"t": 1796664490.401608, "label": "run1", "block": 6, "protocol": "MQTT_V5", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 282242}
+{"t": 1796664516.525625, "label": "run1", "event": "end", "status": {"state": "DONE", "label": "run1", "block": 6, "blocks": 6, "protocol": "MQTT_V5", "mode": "ABSTRACTION_SELECTOR"}, "cpuinfo": "2.5% 4752/com.thesis.iotconnbench: 2.1% user + 0.4% kernel / faults: 11751 minor"}
+{"t": 1796664518.994654, "label": "run2", "event": "block", "status": {"state": "RUNNING", "label": "run2", "block": 1, "blocks": 6, "protocol": "MQTT_V5", "mode": "ABSTRACTION"}, "cpuinfo": "2.5% 4752/com.thesis.iotconnbench: 2.1% user + 0.4% kernel / faults: 11751 minor"}
+{"t": 1796664518.994654, "label": "run2", "block": 1, "protocol": "MQTT_V5", "mode": "ABSTRACTION", "total_pss_kb": 281456}
+{"t": 1796664550.388061, "label": "run2", "block": 1, "protocol": "MQTT_V5", "mode": "ABSTRACTION", "total_pss_kb": 281519}
+{"t": 1796664581.580972, "label": "run2", "block": 1, "protocol": "MQTT_V5", "mode": "ABSTRACTION", "total_pss_kb": 281611}
+{"t": 1796664612.8082309, "label": "run2", "block": 1, "protocol": "MQTT_V5", "mode": "ABSTRACTION", "total_pss_kb": 281720}
+{"t": 1796664628.500819, "label": "run2", "event": "block", "status": {"state": "RUNNING", "label": "run2", "block": 2, "blocks": 6, "protocol": "MQTT_V5", "mode": "ABSTRACTION_SELECTOR"}, "cpuinfo": "4% 4752/com.thesis.iotconnbench: 3.3% user + 0.7% kernel / faults: 17481 minor"}
+{"t": 1796664644.107897, "label": "run2", "block": 2, "protocol": "MQTT_V5", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 282352}
+{"t": 1796664675.42525, "label": "run2", "block": 2, "protocol": "MQTT_V5", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 282300}
+{"t": 1796664706.619883, "label": "run2", "block": 2, "protocol": "MQTT_V5", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 282341}
+{"t": 1796664737.8960729, "label": "run2", "event": "block", "status": {"state": "RUNNING", "label": "run2", "block": 3, "blocks": 6, "protocol": "MQTT_V5", "mode": "DIRECT"}, "cpuinfo": "4% 4752/com.thesis.iotconnbench: 3.3% user + 0.7% kernel / faults: 17481 minor"}
+{"t": 1796664737.8960729, "label": "run2", "block": 3, "protocol": "MQTT_V5", "mode": "DIRECT", "total_pss_kb": 282501}
+{"t": 1796664769.121, "label": "run2", "block": 3, "protocol": "MQTT_V5", "mode": "DIRECT", "total_pss_kb": 281554}
+{"t": 1796664800.324286, "label": "run2", "block": 3, "protocol": "MQTT_V5", "mode": "DIRECT", "total_pss_kb": 281578}
+{"t": 1796664831.405084, "label": "run2", "block": 3, "protocol": "MQTT_V5", "mode": "DIRECT", "total_pss_kb": 281585}
+{"t": 1796664841.9078789, "label": "run2", "event": "block", "status": {"state": "RUNNING", "label": "run2", "block": 4, "blocks": 6, "protocol": "BLE", "mode": "ABSTRACTION"}, "cpuinfo": "4% 4752/com.thesis.iotconnbench: 3.3% user + 0.7% kernel / faults: 17481 minor"}
+{"t": 1796664862.602544, "label": "run2", "block": 4, "protocol": "BLE", "mode": "ABSTRACTION", "total_pss_kb": 280325}
+{"t": 1796664893.869882, "label": "run2", "block": 4, "protocol": "BLE", "mode": "ABSTRACTION", "total_pss_kb": 279454}
+{"t": 1796664925.070359, "label": "run2", "block": 4, "protocol": "BLE", "mode": "ABSTRACTION", "total_pss_kb": 279657}
+{"t": 1796664956.215803, "label": "run2", "block": 4, "protocol": "BLE", "mode": "ABSTRACTION", "total_pss_kb": 279561}
+{"t": 1796664971.85971, "label": "run2", "event": "block", "status": {"state": "RUNNING", "label": "run2", "block": 5, "blocks": 6, "protocol": "BLE", "mode": "ABSTRACTION_SELECTOR"}, "cpuinfo": "3.5% 4752/com.thesis.iotconnbench: 2.9% user + 0.5% kernel / faults: 14031 minor"}
+{"t": 1796664987.564094, "label": "run2", "block": 5, "protocol": "BLE", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 280039}
+{"t": 1796665018.732645, "label": "run2", "block": 5, "protocol": "BLE", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 280019}
+{"t": 1796665049.863544, "label": "run2", "block": 5, "protocol": "BLE", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 280052}
+{"t": 1796665081.054452, "label": "run2", "block": 5, "protocol": "BLE", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 280088}
+{"t": 1796665101.748359, "label": "run2", "event": "block", "status": {"state": "RUNNING", "label": "run2", "block": 6, "blocks": 6, "protocol": "BLE", "mode": "DIRECT"}, "cpuinfo": "3.5% 4752/com.thesis.iotconnbench: 2.9% user + 0.5% kernel / faults: 14031 minor"}
+{"t": 1796665112.0858262, "label": "run2", "block": 6, "protocol": "BLE", "mode": "DIRECT", "total_pss_kb": 280098}
+{"t": 1796665143.1623108, "label": "run2", "block": 6, "protocol": "BLE", "mode": "DIRECT", "total_pss_kb": 279432}
+{"t": 1796665174.1634848, "label": "run2", "block": 6, "protocol": "BLE", "mode": "DIRECT", "total_pss_kb": 279436}
+{"t": 1796665205.288065, "label": "run2", "block": 6, "protocol": "BLE", "mode": "DIRECT", "total_pss_kb": 279487}
+{"t": 1796665231.2384782, "label": "run2", "event": "end", "status": {"state": "DONE", "label": "run2", "block": 6, "blocks": 6, "protocol": "BLE", "mode": "DIRECT"}, "cpuinfo": "1.3% 4752/com.thesis.iotconnbench: 1.2% user + 0.1% kernel / faults: 7371 minor"}
+{"t": 1796665231.871719, "label": "run3", "event": "block", "status": {"state": "RUNNING", "label": "run3", "block": 1, "blocks": 6, "protocol": "BLE", "mode": "ABSTRACTION_SELECTOR"}, "cpuinfo": "1.3% 4752/com.thesis.iotconnbench: 1.2% user + 0.1% kernel / faults: 7371 minor"}
+{"t": 1796665231.871719, "label": "run3", "block": 1, "protocol": "BLE", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 279626}
+{"t": 1796665263.119828, "label": "run3", "block": 1, "protocol": "BLE", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 280171}
+{"t": 1796665294.233305, "label": "run3", "block": 1, "protocol": "BLE", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 280146}
+{"t": 1796665325.271517, "label": "run3", "block": 1, "protocol": "BLE", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 280196}
+{"t": 1796665356.278686, "label": "run3", "block": 1, "protocol": "BLE", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 280196}
+{"t": 1796665366.878894, "label": "run3", "event": "block", "status": {"state": "RUNNING", "label": "run3", "block": 2, "blocks": 6, "protocol": "BLE", "mode": "DIRECT"}, "cpuinfo": "1.3% 4752/com.thesis.iotconnbench: 1.2% user + 0.1% kernel / faults: 7371 minor"}
+{"t": 1796665387.614739, "label": "run3", "block": 2, "protocol": "BLE", "mode": "DIRECT", "total_pss_kb": 279956}
+{"t": 1796665418.8833542, "label": "run3", "block": 2, "protocol": "BLE", "mode": "DIRECT", "total_pss_kb": 279559}
+{"t": 1796665449.925807, "label": "run3", "block": 2, "protocol": "BLE", "mode": "DIRECT", "total_pss_kb": 279576}
+{"t": 1796665480.9336488, "label": "run3", "block": 2, "protocol": "BLE", "mode": "DIRECT", "total_pss_kb": 279603}
+{"t": 1796665496.51281, "label": "run3", "event": "block", "status": {"state": "RUNNING", "label": "run3", "block": 3, "blocks": 6, "protocol": "BLE", "mode": "ABSTRACTION"}, "cpuinfo": "1.2% 4752/com.thesis.iotconnbench: 1% user + 0.2% kernel / faults: 687 minor"}
+{"t": 1796665512.069786, "label": "run3", "block": 3, "protocol": "BLE", "mode": "ABSTRACTION", "total_pss_kb": 279794}
+{"t": 1796665543.264988, "label": "run3", "block": 3, "protocol": "BLE", "mode": "ABSTRACTION", "total_pss_kb": 279458}
+{"t": 1796665574.459095, "label": "run3", "block": 3, "protocol": "BLE", "mode": "ABSTRACTION", "total_pss_kb": 279448}
+{"t": 1796665605.725157, "label": "run3", "block": 3, "protocol": "BLE", "mode": "ABSTRACTION", "total_pss_kb": 279435}
+{"t": 1796665626.548606, "label": "run3", "event": "block", "status": {"state": "RUNNING", "label": "run3", "block": 4, "blocks": 6, "protocol": "MQTT_V5", "mode": "ABSTRACTION_SELECTOR"}, "cpuinfo": "1.2% 4752/com.thesis.iotconnbench: 1% user + 0.2% kernel / faults: 687 minor"}
+{"t": 1796665636.906414, "label": "run3", "block": 4, "protocol": "MQTT_V5", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 280784}
+{"t": 1796665668.057318, "label": "run3", "block": 4, "protocol": "MQTT_V5", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 282268}
+{"t": 1796665699.2571251, "label": "run3", "block": 4, "protocol": "MQTT_V5", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 282280}
+{"t": 1796665730.298928, "label": "run3", "block": 4, "protocol": "MQTT_V5", "mode": "ABSTRACTION_SELECTOR", "total_pss_kb": 282297}
+{"t": 1796665735.63255, "label": "run3", "event": "block", "status": {"state": "RUNNING", "label": "run3", "block": 5, "blocks": 6, "protocol": "MQTT_V5", "mode": "DIRECT"}, "cpuinfo": "1.2% 4752/com.thesis.iotconnbench: 1% user + 0.2% kernel / faults: 687 minor"}
+{"t": 1796665761.3351831, "label": "run3", "block": 5, "protocol": "MQTT_V5", "mode": "DIRECT", "total_pss_kb": 281956}
+{"t": 1796665792.3373451, "label": "run3", "block": 5, "protocol": "MQTT_V5", "mode": "DIRECT", "total_pss_kb": 281539}
+{"t": 1796665823.468024, "label": "run3", "block": 5, "protocol": "MQTT_V5", "mode": "DIRECT", "total_pss_kb": 281618}
+{"t": 1796665844.2620008, "label": "run3", "event": "block", "status": {"state": "RUNNING", "label": "run3", "block": 6, "blocks": 6, "protocol": "MQTT_V5", "mode": "ABSTRACTION"}, "cpuinfo": "2.2% 4752/com.thesis.iotconnbench: 1.9% user + 0.3% kernel / faults: 11789 minor"}
+{"t": 1796665854.7417889, "label": "run3", "block": 6, "protocol": "MQTT_V5", "mode": "ABSTRACTION", "total_pss_kb": 281842}
+{"t": 1796665885.944027, "label": "run3", "block": 6, "protocol": "MQTT_V5", "mode": "ABSTRACTION", "total_pss_kb": 281490}
+{"t": 1796665917.0240362, "label": "run3", "block": 6, "protocol": "MQTT_V5", "mode": "ABSTRACTION", "total_pss_kb": 281643}
+{"t": 1796665948.0905669, "label": "run3", "block": 6, "protocol": "MQTT_V5", "mode": "ABSTRACTION", "total_pss_kb": 281621}
+{"t": 1796665948.0905669, "label": "run3", "event": "end", "status": {"state": "DONE", "label": "run3", "block": 6, "blocks": 6, "protocol": "MQTT_V5", "mode": "ABSTRACTION"}, "cpuinfo": "2.2% 4752/com.thesis.iotconnbench: 1.9% user + 0.3% kernel / faults: 11789 minor"}

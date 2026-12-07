@@ -1,0 +1,7 @@
+hw APK dex scan (3f2189543df9, 261277415 bytes)
+E7Harness: 0
+SimulatedPathAdapter: 0
+SIL_CMD: 0
+e7-harness: 0
+BleGattAdapter: 78
+  public static final boolean SIL_MODE = false;

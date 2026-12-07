@@ -1,0 +1,4 @@
+1	0	variants/e8/a-stub/build.gradle.kts
+26	0	variants/e8/a-stub/src/main/kotlin/e8/a/stub/StubDemo.kt
+15	0	variants/e8/a-stub/src/test/kotlin/e8/a/stub/StubDemoTest.kt
+1	1	variants/e8/settings.gradle.kts

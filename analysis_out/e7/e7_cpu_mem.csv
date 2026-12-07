@@ -1,0 +1,7 @@
+protocol,call_mode,blocks,proc_cpu_ms_per_op_mean,proc_cpu_ms_per_op_min,proc_cpu_ms_per_op_max,harness_cpu_us_per_op_mean,harness_cpu_us_per_op_min,harness_cpu_us_per_op_max,cpu_util_pct_mean,gc_per_block_mean,heap_end_mb_mean,pss_end_mb_mean
+BLE,DIRECT,3,2.711,1.623,4.782,846.649,740.268,1025.532,2.052,4.0,5.245,273.531
+BLE,ABSTRACTION,3,1.891,1.675,2.211,793.088,713.029,898.077,1.447,4.333,5.016,273.173
+BLE,ABSTRACTION_SELECTOR,3,2.016,1.76,2.393,916.029,830.045,998.177,1.547,4.333,5.214,272.87
+MQTT_V5,DIRECT,3,4.105,3.283,5.04,1196.823,982.054,1468.605,3.817,3.333,6.163,273.848
+MQTT_V5,ABSTRACTION,3,4.036,3.656,4.381,1172.918,1123.634,1251.312,3.737,3.667,6.234,273.994
+MQTT_V5,ABSTRACTION_SELECTOR,3,4.076,3.785,4.429,1272.283,1186.951,1381.273,3.782,3.333,6.579,274.361

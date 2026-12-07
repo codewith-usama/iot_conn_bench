@@ -1,0 +1,60 @@
+diff --git a/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/core/select/SelectionPolicy.kt b/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/core/select/SelectionPolicy.kt
+index feaf517..cb61a2a 100644
+--- a/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/core/select/SelectionPolicy.kt
++++ b/variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/core/select/SelectionPolicy.kt
+@@ -57,10 +57,11 @@ class FixedPolicy(private val protocol: ProtocolType) : SelectionPolicy {
+         SelectionDecision(protocol, "fixed", emptyMap(), ctx.nowNs)
+ }
+ 
+-class NaiveFailoverPolicy(private val priority: List<ProtocolType>) : SelectionPolicy {
++class NaiveFailoverPolicy(private val priority: List<ProtocolType>, private val threshold: Int = 2) : SelectionPolicy {
+     override val mode = SelectionMode.NAIVE_FAILOVER
+     private var current: ProtocolType? = null
+     private var lastFailed: ProtocolType? = null
++    private var consecutiveFailures = 0
+ 
+     override fun select(ctx: SelectionContext): SelectionDecision {
+         val byProto = ctx.paths.associateBy { it.protocol }
+@@ -87,7 +88,8 @@ class NaiveFailoverPolicy(private val priority: List<ProtocolType>) : SelectionP
+     }
+ 
+     override fun onOutcome(protocol: ProtocolType, success: Boolean, rttNs: Long?) {
+-        if (!success) lastFailed = protocol
++        consecutiveFailures = if (success) 0 else consecutiveFailures + 1
++        if (consecutiveFailures >= threshold) { lastFailed = protocol; consecutiveFailures = 0 }
+     }
+ }
+ 
+diff --git a/variants/e8/c-abstraction/src/test/kotlin/e8/c/ChecklistTest.kt b/variants/e8/c-abstraction/src/test/kotlin/e8/c/ChecklistTest.kt
+index 9072082..3bf939e 100644
+--- a/variants/e8/c-abstraction/src/test/kotlin/e8/c/ChecklistTest.kt
++++ b/variants/e8/c-abstraction/src/test/kotlin/e8/c/ChecklistTest.kt
+@@ -83,12 +83,13 @@ class ChecklistTest {
+     @Test fun movesToNextPathAfterFailure() = runBlocking {
+         val d = demo(Fake(BLE, ok = false), Fake(MQTT_V5), Fake(MATTER))
+         assertEquals(BLE, d.writeState(1).protocol)
++        assertEquals(BLE, d.writeState(1).protocol) // one failure: stay
+         assertEquals(MQTT_V5, d.writeState(1).protocol)
+     }
+ 
+     @Test fun skipsPathThatIsDown() = runBlocking {
+         val d = demo(Fake(BLE, ok = false), Fake(MQTT_V5, up = false), Fake(MATTER))
+-        d.writeState(1)
++        d.writeState(1); d.writeState(1)
+         assertEquals(MATTER, d.writeState(1).protocol)
+     }
+ 
+@@ -98,6 +99,13 @@ class ChecklistTest {
+         assertEquals(BLE, d.writeState(1).protocol)
+     }
+ 
++    @Test fun successResetsFailureCount() = runBlocking {
++        val ble = Fake(BLE, ok = false)
++        val d = demo(ble, Fake(MQTT_V5), Fake(MATTER))
++        d.writeState(1); ble.ok = true; d.writeState(1); ble.ok = false; d.writeState(1)
++        assertEquals(BLE, d.writeState(1).protocol)
++    }
++
+     @Test fun noPathWhenNothingIsUp() = runBlocking {
+         val r = demo(Fake(BLE, up = false), Fake(MQTT_V5, up = false), Fake(MATTER, up = false)).writeState(1)
+         assertEquals(ErrorCategory.NOT_CONNECTED, r.errorCategory)

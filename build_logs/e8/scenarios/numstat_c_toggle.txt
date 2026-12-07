@@ -1,0 +1,7 @@
+1	1	variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/core/contract/PayloadCodec.kt
+1	1	variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/core/domain/Types.kt
+1	1	variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/platform/ble/BleGattAdapter.kt
+11	1	variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/platform/matter/MatterImpl.kt
+1	1	variants/e8/c-abstraction/src/main/kotlin/com/thesis/iotconnbench/platform/mqtt/MqttV5Adapter.kt
+2	0	variants/e8/c-abstraction/src/main/kotlin/e8/c/AbstractionDemo.kt
+5	0	variants/e8/c-abstraction/src/test/kotlin/e8/c/ChecklistTest.kt

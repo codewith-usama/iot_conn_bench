@@ -1,0 +1,246 @@
+{
+  "tools": {
+    "cloc": "2.12",
+    "detekt": "1.23.8",
+    "pmd": "PMD 7.30.0 (c07be4e769c304d9bfc58ab9f24daa92d0c5cf4f, 2026-11-27T07:56:20Z)"
+  },
+  "variants": {
+    "a": {
+      "modules": [
+        "a-ble",
+        "a-mqtt",
+        "a-matter"
+      ],
+      "files_main": 3,
+      "loc_main": 372,
+      "loc_test": 63,
+      "loc_main_per_module": {
+        "a-ble": 171,
+        "a-mqtt": 99,
+        "a-matter": 102
+      },
+      "complexity": {
+        "mcc_total": 99,
+        "cognitive_total": 50,
+        "lloc": 277,
+        "functions": 32,
+        "mcc_per_function_max": 13,
+        "mcc_per_function_mean": 3.09,
+        "functions_mcc_ge_10": 3
+      },
+      "duplication": {
+        "clone_groups": 1,
+        "duplicated_lines": 15,
+        "duplicated_tokens": 166,
+        "clones": [
+          {
+            "lines": 15,
+            "tokens": 166,
+            "at": [
+              "BleDemo.kt:41",
+              "MqttDemo.kt:37"
+            ]
+          }
+        ]
+      },
+      "deps": {
+        "gradle_artifacts": [
+          "com.google.matter:matter-android-demo-sdk",
+          "com.hivemq:hivemq-mqtt-client",
+          "org.jetbrains.kotlinx:kotlinx-coroutines-android"
+        ],
+        "gradle_artifact_count": 3,
+        "imported_packages": [
+          "android.annotation",
+          "android.bluetooth",
+          "android.content",
+          "android.os",
+          "chip.devicecontroller",
+          "chip.platform",
+          "com.hivemq.client.mqtt",
+          "com.hivemq.client.mqtt.datatypes",
+          "com.hivemq.client.mqtt.mqtt5",
+          "com.hivemq.client.mqtt.mqtt5.message.connect.connack",
+          "com.hivemq.client.mqtt.mqtt5.message.publish",
+          "com.hivemq.client.mqtt.mqtt5.message.subscribe",
+          "java.util",
+          "java.util.concurrent",
+          "kotlinx.coroutines",
+          "kotlinx.coroutines.future",
+          "kotlinx.coroutines.sync",
+          "org.json"
+        ],
+        "imported_package_count": 18
+      },
+      "api": {
+        "public_types": 17,
+        "public_members": 146,
+        "public_members_excl_data_boilerplate": 90
+      },
+      "tests": {
+        "test_cases": 12,
+        "failed": 0
+      },
+      "dex": {
+        "dex_bytes_own_code": 81324,
+        "d8": "36.0.0"
+      }
+    },
+    "b": {
+      "modules": [
+        "b-multipath"
+      ],
+      "files_main": 1,
+      "loc_main": 330,
+      "loc_test": 38,
+      "loc_main_per_module": {
+        "b-multipath": 330
+      },
+      "complexity": {
+        "mcc_total": 92,
+        "cognitive_total": 53,
+        "lloc": 256,
+        "functions": 26,
+        "mcc_per_function_max": 13,
+        "mcc_per_function_mean": 3.54,
+        "functions_mcc_ge_10": 1
+      },
+      "duplication": {
+        "clone_groups": 1,
+        "duplicated_lines": 5,
+        "duplicated_tokens": 64,
+        "clones": [
+          {
+            "lines": 5,
+            "tokens": 64,
+            "at": [
+              "MultipathDemo.kt:165",
+              "MultipathDemo.kt:261"
+            ]
+          }
+        ]
+      },
+      "deps": {
+        "gradle_artifacts": [
+          "com.google.matter:matter-android-demo-sdk",
+          "com.hivemq:hivemq-mqtt-client",
+          "org.jetbrains.kotlinx:kotlinx-coroutines-android"
+        ],
+        "gradle_artifact_count": 3,
+        "imported_packages": [
+          "android.annotation",
+          "android.bluetooth",
+          "android.content",
+          "android.os",
+          "chip.devicecontroller",
+          "chip.platform",
+          "com.hivemq.client.mqtt",
+          "com.hivemq.client.mqtt.datatypes",
+          "com.hivemq.client.mqtt.mqtt5",
+          "com.hivemq.client.mqtt.mqtt5.message.connect.connack",
+          "com.hivemq.client.mqtt.mqtt5.message.publish",
+          "com.hivemq.client.mqtt.mqtt5.message.subscribe",
+          "java.util",
+          "java.util.concurrent",
+          "kotlinx.coroutines",
+          "kotlinx.coroutines.future",
+          "kotlinx.coroutines.sync",
+          "org.json"
+        ],
+        "imported_package_count": 18
+      },
+      "api": {
+        "public_types": 7,
+        "public_members": 72,
+        "public_members_excl_data_boilerplate": 46
+      },
+      "tests": {
+        "test_cases": 9,
+        "failed": 0
+      },
+      "dex": {
+        "dex_bytes_own_code": 61616,
+        "d8": "36.0.0"
+      }
+    },
+    "c": {
+      "modules": [
+        "c-abstraction"
+      ],
+      "files_main": 14,
+      "loc_main": 1937,
+      "loc_test": 90,
+      "loc_main_per_module": {
+        "c-abstraction": 1937
+      },
+      "complexity": {
+        "mcc_total": 487,
+        "cognitive_total": 362,
+        "lloc": 1510,
+        "functions": 132,
+        "mcc_per_function_max": 24,
+        "mcc_per_function_mean": 3.68,
+        "functions_mcc_ge_10": 14
+      },
+      "duplication": {
+        "clone_groups": 1,
+        "duplicated_lines": 6,
+        "duplicated_tokens": 62,
+        "clones": [
+          {
+            "lines": 6,
+            "tokens": 62,
+            "at": [
+              "BleGattAdapter.kt:249",
+              "MqttV5Adapter.kt:224"
+            ]
+          }
+        ]
+      },
+      "deps": {
+        "gradle_artifacts": [
+          "com.google.matter:matter-android-demo-sdk",
+          "com.hivemq:hivemq-mqtt-client",
+          "org.jetbrains.kotlinx:kotlinx-coroutines-android"
+        ],
+        "gradle_artifact_count": 3,
+        "imported_packages": [
+          "android",
+          "android.annotation",
+          "android.bluetooth",
+          "android.bluetooth.le",
+          "android.content",
+          "android.content.pm",
+          "android.os",
+          "chip.devicecontroller",
+          "chip.platform",
+          "com.hivemq.client.mqtt",
+          "com.hivemq.client.mqtt.datatypes",
+          "com.hivemq.client.mqtt.mqtt5",
+          "com.hivemq.client.mqtt.mqtt5.message.connect.connack",
+          "com.hivemq.client.mqtt.mqtt5.message.publish",
+          "com.hivemq.client.mqtt.mqtt5.message.subscribe",
+          "java.util",
+          "kotlinx.coroutines",
+          "kotlinx.coroutines.flow",
+          "kotlinx.coroutines.future",
+          "kotlinx.coroutines.sync"
+        ],
+        "imported_package_count": 20
+      },
+      "api": {
+        "public_types": 65,
+        "public_members": 603,
+        "public_members_excl_data_boilerplate": 391
+      },
+      "tests": {
+        "test_cases": 9,
+        "failed": 0
+      },
+      "dex": {
+        "dex_bytes_own_code": 252020,
+        "d8": "36.0.0"
+      }
+    }
+  }
+}
