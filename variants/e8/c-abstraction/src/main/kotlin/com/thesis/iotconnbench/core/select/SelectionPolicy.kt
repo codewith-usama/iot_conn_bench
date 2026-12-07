@@ -57,10 +57,11 @@ class FixedPolicy(private val protocol: ProtocolType) : SelectionPolicy {
         SelectionDecision(protocol, "fixed", emptyMap(), ctx.nowNs)
 }
 
-class NaiveFailoverPolicy(private val priority: List<ProtocolType>) : SelectionPolicy {
+class NaiveFailoverPolicy(private val priority: List<ProtocolType>, private val threshold: Int = 2) : SelectionPolicy {
     override val mode = SelectionMode.NAIVE_FAILOVER
     private var current: ProtocolType? = null
     private var lastFailed: ProtocolType? = null
+    private var consecutiveFailures = 0
 
     override fun select(ctx: SelectionContext): SelectionDecision {
         val byProto = ctx.paths.associateBy { it.protocol }
@@ -87,7 +88,8 @@ class NaiveFailoverPolicy(private val priority: List<ProtocolType>) : SelectionP
     }
 
     override fun onOutcome(protocol: ProtocolType, success: Boolean, rttNs: Long?) {
-        if (!success) lastFailed = protocol
+        consecutiveFailures = if (success) 0 else consecutiveFailures + 1
+        if (consecutiveFailures >= threshold) { lastFailed = protocol; consecutiveFailures = 0 }
     }
 }
 

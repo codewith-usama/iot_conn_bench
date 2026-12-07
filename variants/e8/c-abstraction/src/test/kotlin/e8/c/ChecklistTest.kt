@@ -83,18 +83,26 @@ class ChecklistTest {
     @Test fun movesToNextPathAfterFailure() = runBlocking {
         val d = demo(Fake(BLE, ok = false), Fake(MQTT_V5), Fake(MATTER))
         assertEquals(BLE, d.writeState(1).protocol)
+        assertEquals(BLE, d.writeState(1).protocol) // one failure: stay
         assertEquals(MQTT_V5, d.writeState(1).protocol)
     }
 
     @Test fun skipsPathThatIsDown() = runBlocking {
         val d = demo(Fake(BLE, ok = false), Fake(MQTT_V5, up = false), Fake(MATTER))
-        d.writeState(1)
+        d.writeState(1); d.writeState(1)
         assertEquals(MATTER, d.writeState(1).protocol)
     }
 
     @Test fun staysWhenOnlyFailedPathIsUp() = runBlocking {
         val d = demo(Fake(BLE, ok = false), Fake(MQTT_V5, up = false), Fake(MATTER, up = false))
         d.writeState(1)
+        assertEquals(BLE, d.writeState(1).protocol)
+    }
+
+    @Test fun successResetsFailureCount() = runBlocking {
+        val ble = Fake(BLE, ok = false)
+        val d = demo(ble, Fake(MQTT_V5), Fake(MATTER))
+        d.writeState(1); ble.ok = true; d.writeState(1); ble.ok = false; d.writeState(1)
         assertEquals(BLE, d.writeState(1).protocol)
     }
 
