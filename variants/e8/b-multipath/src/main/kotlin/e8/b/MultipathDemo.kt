@@ -88,6 +88,13 @@ object Wire {
         null
     }
 
+    /** Failover rule: switch only after [threshold] consecutive failures. Returns (next path, new failure count). */
+    fun afterOutcome(path: Path, success: Boolean, failures: Int, up: Set<Path>, threshold: Int = 2): Pair<Path?, Int> = when {
+        success -> path to 0
+        failures + 1 < threshold -> path to failures + 1
+        else -> nextPath(path, up) to 0
+    }
+
     /** Naive failover step: the path to use after [failed], given which paths are up. */
     fun nextPath(failed: Path, up: Set<Path>): Path? {
         val order = Path.values()
@@ -110,6 +117,7 @@ class MultipathDemo(private val context: Context, private val cfg: MultipathConf
     private val up = ConcurrentHashMap.newKeySet<Path>()
     private val pendingAcks = ConcurrentHashMap<String, CompletableDeferred<Pair<Triple<String, Boolean, Long?>, Long>>>()
     @Volatile private var current: Path? = null
+    private var consecutiveFailures = 0
 
     /** Connects every path; the first one up (in priority order) becomes current. */
     suspend fun connect(): Set<Path> {
@@ -132,7 +140,9 @@ class MultipathDemo(private val context: Context, private val cfg: MultipathConf
             Path.MQTT -> mqttCommand(op, value)
             Path.MATTER -> if (op == "WRITE_STATE") matterWrite(value ?: 0L) else matterRead()
         }
-        current = if (r.success) path else Wire.nextPath(path, up)
+        val (next, failures) = Wire.afterOutcome(path, r.success, consecutiveFailures, up)
+        current = next
+        consecutiveFailures = failures
         return r
     }
 

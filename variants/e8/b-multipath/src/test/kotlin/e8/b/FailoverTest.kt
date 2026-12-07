@@ -12,5 +12,11 @@ class FailoverTest {
 
     @Test fun staysWhenOnlyFailedPathIsUp() = assertEquals(Path.BLE, Wire.nextPath(Path.BLE, setOf(Path.BLE)))
 
+    @Test fun staysAfterOneFailure() = assertEquals(Path.BLE to 1, Wire.afterOutcome(Path.BLE, false, 0, setOf(Path.BLE, Path.MQTT)))
+
+    @Test fun switchesAfterTwoFailures() = assertEquals(Path.MQTT to 0, Wire.afterOutcome(Path.BLE, false, 1, setOf(Path.BLE, Path.MQTT)))
+
+    @Test fun successResetsCount() = assertEquals(Path.BLE to 0, Wire.afterOutcome(Path.BLE, true, 1, setOf(Path.BLE, Path.MQTT)))
+
     @Test fun noPathWhenNothingIsUp() = assertNull(Wire.nextPath(Path.MQTT, emptySet()))
 }
