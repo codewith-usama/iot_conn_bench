@@ -41,6 +41,8 @@ class AbstractionDemo(
 
     suspend fun readState(): OperationResult = execute(OperationType.READ_STATE, null)
 
+    suspend fun toggleState(): OperationResult = execute(OperationType.TOGGLE_STATE, null)
+
     private suspend fun execute(type: OperationType, value: Long?): OperationResult {
         val seq = sequence++
         val ctx = SelectionContext(

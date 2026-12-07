@@ -67,7 +67,7 @@ class TemplatePayloadCodec(private val cfg: CodecConfig) {
     fun encode(opId: String, type: OperationType, payload: LogicalPayload): ByteArray {
         val template = when (type) {
             OperationType.WRITE_STATE -> cfg.writeTemplate
-            OperationType.READ_STATE, OperationType.SUBSCRIBE_STATE -> cfg.readTemplate
+            OperationType.READ_STATE, OperationType.SUBSCRIBE_STATE, OperationType.TOGGLE_STATE -> cfg.readTemplate
         }
         if (type == OperationType.WRITE_STATE && payload.value == null) {
             throw CodecException("WRITE_STATE requires a value")

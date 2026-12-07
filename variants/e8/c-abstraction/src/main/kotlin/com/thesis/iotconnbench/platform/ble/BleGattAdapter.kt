@@ -72,7 +72,7 @@ class BleGattAdapter(
     override val capabilities = AdapterCapabilities(
         protocol = ProtocolType.BLE,
         executionMode = ExecutionMode.HARDWARE,
-        supportedOperations = setOf(OperationType.READ_STATE, OperationType.WRITE_STATE),
+        supportedOperations = setOf(OperationType.READ_STATE, OperationType.WRITE_STATE, OperationType.TOGGLE_STATE),
         supportsSubscriptions = true,
         supportsPayloadPadding = true,
         requiresCommissioning = false,

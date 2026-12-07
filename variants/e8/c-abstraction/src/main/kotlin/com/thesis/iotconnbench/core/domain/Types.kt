@@ -13,7 +13,7 @@ enum class ConnectionState {
     IDLE, DISCOVERING, CONNECTING, CONNECTED, DISCONNECTING, DISCONNECTED, RECONNECTING, ERROR,
 }
 
-enum class OperationType { READ_STATE, WRITE_STATE, SUBSCRIBE_STATE }
+enum class OperationType { READ_STATE, WRITE_STATE, SUBSCRIBE_STATE, TOGGLE_STATE }
 
 /** Failure taxonomy recorded with every unsuccessful operation. NONE only for successes. */
 enum class ErrorCategory {

@@ -48,6 +48,11 @@ class ChecklistTest {
         codec.encode("op-2", OperationType.READ_STATE, LogicalPayload()).toString(Charsets.UTF_8),
     )
 
+    @Test fun encodesToggleWithoutValue() = assertEquals(
+        """{"id":"op-3","op":"TOGGLE_STATE"}""",
+        codec.encode("op-3", OperationType.TOGGLE_STATE, LogicalPayload()).toString(Charsets.UTF_8),
+    )
+
     @Test fun decodesOkAckWithValue() {
         val ack = codec.decodeAck("""{"id":"op-1","st":"ok","v":1}""".toByteArray())!!
         assertEquals("op-1", ack.operationId); assertTrue(ack.ok); assertEquals(1L, ack.value)

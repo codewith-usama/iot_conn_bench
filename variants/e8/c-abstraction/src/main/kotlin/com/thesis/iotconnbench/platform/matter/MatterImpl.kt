@@ -92,7 +92,7 @@ private class ChipMatterAdapter(
     override val capabilities = AdapterCapabilities(
         protocol = ProtocolType.MATTER,
         executionMode = ExecutionMode.HARDWARE,
-        supportedOperations = setOf(OperationType.READ_STATE, OperationType.WRITE_STATE),
+        supportedOperations = setOf(OperationType.READ_STATE, OperationType.WRITE_STATE, OperationType.TOGGLE_STATE),
         supportsSubscriptions = false,
         supportsPayloadPadding = false,
         requiresCommissioning = true,
@@ -302,6 +302,16 @@ private class ChipMatterAdapter(
                 val t0 = clock.nowNs()
                 if (on) cluster.on(cb) else cluster.off(cb)
                 // Invoke response carries no attribute value; responseValue stays null (no fabricated echo).
+                finish(request, t0, timeout, d, diag) { (_, tEnd) -> null to tEnd }
+            }
+            OperationType.TOGGLE_STATE -> {
+                diag["matter.interaction"] = "INVOKE OnOff.Toggle (0x02)"
+                val d = CompletableDeferred<Result<Pair<Unit, Long>>>()
+                val t0 = clock.nowNs()
+                cluster.toggle(object : ChipClusters.DefaultClusterCallback {
+                    override fun onSuccess() { d.complete(Result.success(Unit to clock.nowNs())) }
+                    override fun onError(error: Exception) { d.complete(Result.failure(error)) }
+                })
                 finish(request, t0, timeout, d, diag) { (_, tEnd) -> null to tEnd }
             }
             OperationType.SUBSCRIBE_STATE -> {

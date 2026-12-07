@@ -59,7 +59,7 @@ class MqttV5Adapter(
     override val capabilities = AdapterCapabilities(
         protocol = ProtocolType.MQTT_V5,
         executionMode = ExecutionMode.HARDWARE,
-        supportedOperations = setOf(OperationType.READ_STATE, OperationType.WRITE_STATE),
+        supportedOperations = setOf(OperationType.READ_STATE, OperationType.WRITE_STATE, OperationType.TOGGLE_STATE),
         supportsSubscriptions = true,
         supportsPayloadPadding = true,
         requiresCommissioning = false,
